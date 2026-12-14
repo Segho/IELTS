@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>骨架 &amp; 主谓一致 · 卷 I 解析</title>
+<style>
+  :root{
+    --paper:#F4F2ED;
+    --ink:#1A1A18;
+    --muted:#6B6862;
+    --line:#D8D4CA;
+    --accent:#1F5C4A;
+    --accent-soft:#E4EDE9;
+    --red:#9B3A2E;
+    --red-soft:#F5E7E4;
+    --amber:#8A5A2B;
+    --amber-soft:#F6EEE1;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:40px 22px 80px;}
+  header{border-bottom:2px solid var(--ink);padding-bottom:22px;margin-bottom:30px;}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px;}
+  h1{font-size:30px;line-height:1.25;margin:0 0 10px;font-weight:700;letter-spacing:-.01em;}
+  .sub{color:var(--muted);font-size:14px;margin:0;}
+
+  .cols{display:grid;grid-template-columns:1fr;gap:34px;}
+  @media (min-width:1000px){
+    .cols{grid-template-columns:minmax(0,1fr) 330px;align-items:start;}
+    aside{position:sticky;top:24px;}
+  }
+
+  /* 分数卡 */
+  .score{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);margin-bottom:34px;
+  }
+  .score div{background:#fff;padding:16px 14px;text-align:center;}
+  .score .n{font-size:26px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums;}
+  .score .l{font-size:12px;color:var(--muted);margin-top:4px;}
+  .score .big .n{color:var(--accent);}
+  @media (max-width:520px){ .score{grid-template-columns:repeat(2,1fr);} }
+
+  section{margin-top:40px;}
+  h2{font-size:17px;margin:0 0 18px;display:flex;align-items:baseline;gap:12px;font-weight:700;}
+  .idx{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:0 0 26px;background:var(--ink);color:var(--paper);font-size:13px;line-height:1;}
+
+  .card{border:1px solid var(--line);background:#fff;margin-bottom:16px;}
+  .card-top{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);background:#FAF9F6;}
+  .qno{font-size:12px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:.05em;}
+  .tag{font-size:11px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);}
+  .verdict{margin-left:auto;font-size:12px;font-weight:700;padding:3px 10px;}
+  .v-ok{background:var(--accent-soft);color:var(--accent);}
+  .v-bad{background:var(--red-soft);color:var(--red);}
+  .v-half{background:var(--amber-soft);color:var(--amber);}
+
+  .body{padding:16px 18px 18px;}
+  .row{margin:0 0 12px;}
+  .lab{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;display:block;margin-bottom:3px;}
+  .q-en{font-size:16px;margin:0;}
+  .q-en .blank{display:inline-block;min-width:56px;border-bottom:1.5px solid var(--ink);text-align:center;font-weight:700;}
+  .yours{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14.5px;background:#FAF9F6;border-left:2px solid var(--line);padding:6px 10px;}
+  .yours.bad{border-left-color:var(--red);background:var(--red-soft);}
+  .yours.ok{border-left-color:var(--accent);background:var(--accent-soft);}
+  .yours.half{border-left-color:var(--amber);background:var(--amber-soft);}
+  .right{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14.5px;background:var(--accent-soft);border-left:2px solid var(--accent);padding:6px 10px;color:#20443A;}
+  .ana{font-size:14.5px;margin:0;}
+  .ana b{color:var(--red);}
+  .ana em{font-style:normal;background:#F0EEE7;padding:1px 5px;font-family:ui-monospace,Consolas,monospace;font-size:13.5px;}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+  .tg{font-size:11.5px;padding:3px 9px;background:var(--red-soft);color:var(--red);border:1px solid #E3C6C0;}
+  .tg.same{background:var(--amber-soft);color:var(--amber);border-color:#E0CFB4;}
+  .tg.new{background:#EFF2F0;color:#3C5A50;border-color:#CBD8D2;}
+
+  /* 侧栏 */
+  aside .box{border:1px solid var(--line);background:#fff;margin-bottom:14px;}
+  aside .box h3{margin:0;padding:12px 16px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--line);background:#FAF9F6;color:var(--ink);}
+  aside .box .in{padding:14px 16px;font-size:14px;}
+  aside .box .in p{margin:0 0 10px;}
+  aside .box .in p:last-child{margin-bottom:0;}
+  aside ul{margin:0;padding-left:18px;}
+  aside li{margin-bottom:8px;font-size:14px;}
+  aside li:last-child{margin-bottom:0;}
+  .kpi{display:flex;justify-content:space-between;font-size:13.5px;padding:5px 0;border-bottom:1px dotted var(--line);}
+  .kpi:last-child{border-bottom:0;}
+  .kpi span:last-child{font-variant-numeric:tabular-nums;font-weight:700;}
+  .hl{color:var(--red);font-weight:700;}
+  .hl2{color:var(--accent);font-weight:700;}
+
+  .note{margin-top:34px;padding:16px 18px;background:var(--accent-soft);border-left:3px solid var(--accent);font-size:14px;color:#20443A;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">P1 · 卷 I · 解析报告</div>
+    <h1>骨架 &amp; 主谓一致 — 解析</h1>
+    <p class="sub">15 题 · 得分 9.5 / 15（63%）· 识别层过关，产出层未过关</p>
+  </header>
+
+  <div class="score">
+    <div class="big"><div class="n">9.5</div><div class="l">总分 / 15</div></div>
+    <div><div class="n">3 / 5</div><div class="l">一、判断句型</div></div>
+    <div><div class="n">5 / 5</div><div class="l">二、选择填空</div></div>
+    <div><div class="n">1.5 / 5</div><div class="l">三、中译英</div></div>
+  </div>
+
+  <div class="cols">
+    <main>
+
+      <!-- ================= 一 ================= -->
+      <section>
+        <h2><span class="idx">一</span>判断句型（3 / 5）</h2>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">01</span><span class="tag">判断句型</span>
+            <span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><span class="lab">原题</span>
+              <p class="q-en">Marketing <em style="background:#F0EEE7;padding:1px 4px">enables</em> businesses <em style="background:#F0EEE7;padding:1px 4px">to reach</em> a wider audience.</p></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours bad">主谓宾</div></div>
+            <div class="row"><span class="lab">正确答案</span><div class="right">主谓宾补</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">`enables` 后面跟了两样东西：<em>businesses</em>（宾语）和 <em>to reach a wider audience</em>（宾补）。<b>宾补的作用是说明宾语"做什么"或"是什么状态"</b>。少了它句子意思不完整——"营销使企业……"后面不接东西就断了。</p>
+              <p class="ana">判断法：<b>宾语和后面的成分之间能不能加 "to be"</b>。这里 <em>businesses (are) to reach…</em> 说不通，但语义上宾补确实在补足宾语动作，所以是宾补。</p>
+            </div>
+            <div class="tags"><span class="tg new">新：宾补未识别</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">02</span><span class="tag">判断句型</span>
+            <span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><span class="lab">原题</span>
+              <p class="q-en">The company gave its employees a bonus.</p></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">主谓双宾</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">正确。<em>gave</em> + 人 + 物。改写测试也通过：<em>gave a bonus to its employees</em>。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">03</span><span class="tag">判断句型</span>
+            <span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><span class="lab">原题</span>
+              <p class="q-en">Public transport <em style="background:#F0EEE7;padding:1px 4px">has become</em> more reliable in recent years.</p></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours bad">主谓宾补</div></div>
+            <div class="row"><span class="lab">正确答案</span><div class="right">主系表</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><b>核心错误：把 <em>become</em> 当成了普通动词。</b><em>become</em> 属于「变得」类系动词（<em>get / become / turn / go / grow</em>），后面跟的是表语，不是宾语。</p>
+              <p class="ana">表语是形容词 <em>more reliable</em>，它说明主语的状态，不是动作的对象。所以是<b>主系表</b>。</p>
+              <p class="ana">记法：<b>系动词后面跟形容词 → 主系表；跟名词且能加 to be → 主谓宾补。</b>这里没有宾语，只有主语的状态。</p>
+            </div>
+            <div class="tags"><span class="tg new">新：系动词误判为普通动词</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">04</span><span class="tag">判断句型</span>
+            <span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><span class="lab">原题</span>
+              <p class="q-en">Prices rose sharply last quarter.</p></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">主谓</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">正确。<em>rose</em> 是不及物动词，后面 <em>sharply / last quarter</em> 都是状语，没有宾语。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">05</span><span class="tag">判断句型</span>
+            <span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><span class="lab">原题</span>
+              <p class="q-en">The committee rejected the proposal.</p></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">主谓宾</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">正确。<em>rejected</em> 及物，<em>the proposal</em> 是宾语。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 二 ================= -->
+      <section>
+        <h2><span class="idx">二</span>选择填空（5 / 5）</h2>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">06</span><span class="tag">主谓一致</span>
+            <span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><span class="lab">原题</span>
+              <p class="q-en">The number of applicants <span class="blank">?</span> steadily over the past five years.</p></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">C · has risen</div></div>
+            <div class="row"><span class="lab">规则</span>
+              <p class="ana"><em>the number of</em> 是主语，中心词是 <em>number</em>（单数）→ 谓语用单数。区别于 <em>a number of</em>（许多，复数）。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">07</span><span class="tag">主谓一致</span>
+            <span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><span class="lab">原题</span>
+              <p class="q-en">Neither the manager nor the employees <span class="blank">?</span> aware of the change.</p></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">D · were</div></div>
+            <div class="row"><span class="lab">规则</span>
+              <p class="ana"><em>neither…nor</em> 用<b>就近原则</b>，看离谓语最近的 <em>employees</em>（复数）→ <em>were</em>。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">08</span><span class="tag">主谓一致</span>
+            <span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><span class="lab">原题</span>
+              <p class="q-en">Each of the participants <span class="blank">?</span> required to submit a report.</p></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">B · is</div></div>
+            <div class="row"><span class="lab">规则</span>
+              <p class="ana"><em>each of</em> + 复数名词 → 谓语仍用单数。同类还有 <em>every / one of / none of</em>（正式用法）。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">09</span><span class="tag">主谓一致</span>
+            <span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><span class="lab">原题</span>
+              <p class="q-en">The teacher, together with her students, <span class="blank">?</span> visiting the museum tomorrow.</p></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">D · is</div></div>
+            <div class="row"><span class="lab">规则</span>
+              <p class="ana"><em>together with / as well as / along with</em> 引导的成分<b>不影响谓语</b>，真正的中心主语是 <em>the teacher</em>（单数）。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">10</span><span class="tag">主谓一致</span>
+            <span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><span class="lab">原题</span>
+              <p class="q-en">Twenty miles <span class="blank">?</span> a long distance to walk in one day.</p></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">C · is</div></div>
+            <div class="row"><span class="lab">规则</span>
+              <p class="ana">时间 / 距离 / 金额的复数形式<b>视为一个整体</b>，用单数。<em>Ten years is a long time.</em> 同理。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 三 ================= -->
+      <section>
+        <h2><span class="idx">三</span>中译英（1.5 / 5）</h2>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">11</span><span class="tag">中译英</span>
+            <span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><span class="lab">原题</span>
+              <p class="q-en">这个班的学生人数去年增加了。</p></div>
+            <div class="row"><span class="lab">你的答案</span>
+              <div class="yours bad">the number of students in this class is creasing than last year</div></div>
+            <div class="row"><span class="lab">参考答案</span>
+              <div class="right">The number of students in this class increased last year.</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><b>① 时态错。</b>"去年增加了"是<b>已经发生的事</b>，用一般过去时 <em>increased</em>，不是现在进行 <em>is increasing</em>。</p>
+              <p class="ana"><b>② 拼写错。</b><em>creasing</em> 少了 <em>in-</em>，应为 <em>increasing</em>。</p>
+              <p class="ana"><b>③ 比较级误用（最严重）。</b>用了 <em>than</em> 就必须有比较级（<em>more than / 比较级 + than</em>）。原句<b>没有比较对象</b>，只是说"去年增加"，所以 <em>than</em> 完全不该出现。</p>
+              <p class="ana"><b>④ 句首未大写。</b><em>the</em> → <em>The</em>。</p>
+              <p class="ana">唯一对的：<em>the number of</em> 用对了，没有写成 <em>a number of</em>。</p>
+            </div>
+            <div class="tags">
+              <span class="tg same">一致：时态/动词形式（与诊断 B1 同类）</span>
+              <span class="tg new">新：than 无比较级</span>
+              <span class="tg new">新：拼写漏字母</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">12</span><span class="tag">中译英</span>
+            <span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><span class="lab">原题</span>
+              <p class="q-en">他和他的父母都不喜欢这个计划。</p></div>
+            <div class="row"><span class="lab">你的答案</span>
+              <div class="yours bad">Neither her parents nor her doesn't like this plan</div></div>
+            <div class="row"><span class="lab">参考答案</span>
+              <div class="right">Neither he nor his parents like this plan.</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><b>① 代词格错 + 性别错。</b>"他"是<em>he</em>，不是<em>her</em>。主语位置用<b>主格</b>：<em>Neither he nor his parents</em>。</p>
+              <p class="ana"><b>② 否定叠加（最严重）。</b><em>neither…nor</em> 本身已经是"两者都不"，后面必须用<b>肯定形式</b> <em>like</em>，不能再加 <em>doesn't</em>。你这句变成了三重否定，意思反了。</p>
+              <p class="ana"><b>③ 就近原则漏了。</b>离谓语最近的是 <em>his parents</em>（复数）→ 谓语用 <em>like</em>，不用 <em>likes</em>。</p>
+              <p class="ana">注意：你在第 07 题用对了就近原则（<em>were</em>），但在写作时没有调出来——<b>这就是识别与产出的断层。</b></p>
+            </div>
+            <div class="tags">
+              <span class="tg same">一致：主谓一致规则在产出时未激活（同 07 题知识点）</span>
+              <span class="tg new">新：neither 后双重否定</span>
+              <span class="tg new">新：代词主格/宾格</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">13</span><span class="tag">中译英</span>
+            <span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><span class="lab">原题</span>
+              <p class="q-en">每个学生都必须按时交作业。</p></div>
+            <div class="row"><span class="lab">你的答案</span>
+              <div class="yours bad">each of students needs to commit jobs on time</div></div>
+            <div class="row"><span class="lab">参考答案</span>
+              <div class="right">Each student has to hand in his or her assignment on time.</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><b>① 冠词缺失。</b><em>each of students</em> 错，应为 <em>each of the students</em>。<em>of</em> 后面接特指名词必须加 <em>the</em>。或直接用 <em>Each student</em>。</p>
+              <p class="ana"><b>② 词义错。</b><em>commit</em> 是"犯（罪）/ 承诺"，不是"提交"。交作业用 <em>hand in</em> 或 <em>submit</em>。</p>
+              <p class="ana"><b>③ 名词数。</b><em>jobs</em> → <em>assignment</em>（作业），且单复数要看主语：each student → 单数。</p>
+              <p class="ana"><b>④ 句首未大写。</b></p>
+              <p class="ana">对的：<em>needs</em> 用了单数，主谓一致正确。</p>
+            </div>
+            <div class="tags">
+              <span class="tg same">一致：冠词缺失（同诊断 A5 &quot;Company 缺 the&quot;）</span>
+              <span class="tg same">一致：词义误判（同 &quot;investigate / invest&quot;）</span>
+              <span class="tg new">新：commit ≠ 提交</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">14</span><span class="tag">中译英</span>
+            <span class="verdict v-half">半对</span></div>
+          <div class="body">
+            <div class="row"><span class="lab">原题</span>
+              <p class="q-en">桌上的书以及两支笔都是我的。</p></div>
+            <div class="row"><span class="lab">你的答案</span>
+              <div class="yours half">The books and two pen on the table are mine</div></div>
+            <div class="row"><span class="lab">参考答案</span>
+              <div class="right">The books and the two pens on the table are mine.</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><b>① 名词复数（唯一硬错）。</b><em>two pen</em> → <em>two pens</em>。数词 two 后面必须复数。</p>
+              <p class="ana"><b>② 冠词。</b><em>the two pens</em> 更准确（特指桌上那两支）。</p>
+              <p class="ana"><b>③ 句末标点。</b>句子要有句号。</p>
+              <p class="ana">对的部分：<em>and</em> 连接复数主语 → <em>are</em>，主谓一致正确；语序也对。</p>
+            </div>
+            <div class="tags">
+              <span class="tg same">一致：名词缺复数（同诊断 A4 &quot;looking for job&quot;）</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">15</span><span class="tag">中译英</span>
+            <span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><span class="lab">原题</span>
+              <p class="q-en">十年是一段很长的时间。</p></div>
+            <div class="row"><span class="lab">你的答案</span>
+              <div class="yours ok">Ten years is a long span</div></div>
+            <div class="row"><span class="lab">参考答案</span>
+              <div class="right">Ten years is a long time.</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">语法正确。<b>这是本卷最漂亮的一题</b>——你在第 10 题刚学过"时间视为整体用单数"，这里自己写出来了，说明这一条已经能产出。</p>
+              <p class="ana"><em>a long span</em> 语法没问题（span 可数、有冠词）。<em>a long time</em> 更自然，但那是用词问题，不扣分。</p>
+              <p class="ana">缺句号，属标点，下次注意。</p>
+            </div>
+            <div class="tags"><span class="tg new">词形/标点：缺句号</span></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="note">
+        <b>这份报告怎么用：</b>先看右侧侧栏的三条重点，再回到上面只看你做错的那几题。
+        做对的题（02 / 04 / 05 / 06–10）可以跳过，不用重读。
+      </div>
+
+    </main>
+
+    <!-- ================= 侧栏 ================= -->
+    <aside>
+      <div class="box">
+        <h3>成绩分解</h3>
+        <div class="in">
+          <div class="kpi"><span>一、判断句型（识别）</span><span>3 / 5</span></div>
+          <div class="kpi"><span>二、选择填空（识别）</span><span class="hl2">5 / 5</span></div>
+          <div class="kpi"><span>三、中译英（产出）</span><span class="hl">1.5 / 5</span></div>
+          <div class="kpi"><span>识别层合计</span><span>8 / 10</span></div>
+          <div class="kpi"><span>产出层合计</span><span class="hl">1.5 / 5</span></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>核心结论</h3>
+        <div class="in">
+          <p><b>主谓一致的规则你会，但你写不出正确句子。</b></p>
+          <p>选择题 5/5 全对——12 条规则里的 5 条你都能准确判断。但同样的知识点放到翻译题里，第 12 题（就近原则）就直接错了。</p>
+          <p>差距是 <span class="hl">识别 100% → 产出 30%</span>。</p>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>三条重点（只记这三条）</h3>
+        <div class="in">
+          <ul>
+            <li><b>系动词后面跟形容词 = 主系表。</b><em>become / get / turn / go / grow</em> 不是普通动词，第 03 题错在这。</li>
+            <li><b><em>neither…nor</em> 后面是肯定形式。</b>它本身已否定，再加 <em>doesn't</em> 意思就反了。</li>
+            <li><b>写英文时先定谓语，再检查单复数。</b>你的错不在"不知道规则"，在"写完没回头查"。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>缺陷清单（按严重度）</h3>
+        <div class="in">
+          <ul>
+            <li><span class="hl">① 产出时不自我检查</span><br>5 句翻译里，4 句有明显硬错（双重否定、than 无比较级、two pen）。写完不回头读一遍。</li>
+            <li><span class="hl">② 时态随手选</span><br>第 11 题"去年"用了现在进行时。</li>
+            <li>③ 系动词识别弱<br>第 03 题。</li>
+            <li>④ 冠词与复数<br>第 13、14 题，与既往问题一致。</li>
+            <li>⑤ 词义边界<br><em>commit</em> 当"提交"用。</li>
+            <li>⑥ 标点习惯<br>三句缺句号、句首小写。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>与既往问题一致的部分</h3>
+        <div class="in">
+          <ul>
+            <li><b>时态/动词形式</b> — 同诊断 B1（<em>have went</em>）</li>
+            <li><b>冠词缺失</b> — 同诊断 A5（<em>Company</em> 缺 the）</li>
+            <li><b>名词缺复数</b> — 同诊断 A4（<em>looking for job</em>）</li>
+            <li><b>词义误判</b> — 同诊断（<em>investigate / invest</em>）</li>
+          </ul>
+          <p style="margin-top:10px;color:var(--amber)">这四类反复出现，说明不是"没学过"，是<b>"写的时候不用"</b>。</p>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>下一步：卷 II 出什么</h3>
+        <div class="in">
+          <ul>
+            <li><b>题型改为「以产出为主」</b>：中译英 10 题 + 纠错 5 题，取消选择填空（已经证明你会了，再练是浪费时间）。</li>
+            <li><b>纠错题专挑"看不见的错"</b>：<em>have went / After finished / neither…nor + 否定</em> 这类。</li>
+            <li><b>加入「写完自查」环节</b>：每句后面加一栏，让你自己勾"主语单复数 / 谓语时态 / 冠词"三项检查过没有。</li>
+            <li><b>补 2 题系动词</b>：<em>become / turn / remain</em> 各造一句。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>是否进入 P2</h3>
+        <div class="in">
+          <p><b>建议：P1 规则层算通过，但不进 P2。</b></p>
+          <p>理由：P1 的门槛是"主谓一致连对 10"，你选择题 5/5 说明规则懂了；但产出 1.5/5 说明还没迁移。现在进 P2（时态）会把两个问题叠在一起。</p>
+          <p>先做 <b>卷 II（纯产出）</b>，产出到 4/5 再进 P2。</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+</div>
+</body>
+</html>

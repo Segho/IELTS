@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>读写判官 · 双端原型 v1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F4F2ED; --surface:#FFFFFF;
+  --ink:#141110; --ink-2:#4A443E; --muted:#8A837A;
+  --line:#E3DED4; --line-2:#F0ECE4;
+  --accent:#1F5C4A; --accent-soft:#E6F0EC;
+  --error:#B3261E; --error-soft:#FBEAE8;
+  --warn:#96600A; --warn-soft:#FAF0DC;
+  --r:3px;
+  --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --read:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--paper); color:var(--ink); font-family:var(--sans);
+  font-size:15px; line-height:1.6; -webkit-font-smoothing:antialiased; text-wrap:pretty;
+}
+
+/* ---------- chrome ---------- */
+.bar{
+  position:sticky; top:0; z-index:40; display:flex; align-items:center; gap:20px;
+  padding:14px 26px; border-bottom:1px solid var(--line);
+  background:rgba(244,242,237,.9); backdrop-filter:blur(10px);
+}
+.brand{font-family:var(--serif); font-weight:700; font-size:17px; letter-spacing:.02em; white-space:nowrap}
+.brand span{font-family:var(--mono); font-size:11px; color:var(--muted); font-weight:400; margin-left:8px; letter-spacing:.06em}
+.seg{display:flex; border:1px solid var(--line); background:var(--surface); border-radius:var(--r); overflow:hidden}
+.seg button{font-family:var(--sans); font-size:13px; padding:7px 18px; border:0; background:transparent; color:var(--ink-2); cursor:pointer; transition:background .16s,color .16s}
+.seg button:hover{background:var(--line-2)}
+.seg button.on{background:var(--ink); color:#fff}
+.spacer{flex:1}
+.hint{font-family:var(--mono); font-size:11px; color:var(--muted); letter-spacing:.04em; white-space:nowrap}
+
+.tabs{display:flex; gap:2px; padding:10px 26px 0; flex-wrap:wrap}
+.tabs button{font-family:var(--sans); font-size:13px; color:var(--muted); background:transparent; border:0; border-bottom:2px solid transparent; padding:7px 12px; cursor:pointer; transition:color .16s,border-color .16s}
+.tabs button:hover{color:var(--ink)}
+.tabs button.on{color:var(--ink); border-bottom-color:var(--accent)}
+
+.stage{padding:24px 26px 70px; display:flex; justify-content:center}
+
+/* ---------- device frames ---------- */
+.phone{
+  width:390px; height:800px; background:var(--surface);
+  border:1px solid var(--line); border-radius:26px; overflow:hidden; position:relative;
+  box-shadow:0 22px 60px -28px rgba(20,17,16,.34);
+  display:flex; flex-direction:column;
+}
+.notch{position:absolute; top:8px; left:50%; transform:translateX(-50%); width:88px; height:5px; border-radius:99px; background:#DED9CF; z-index:5}
+.m-app{flex:1; overflow:auto; position:relative}
+.m-app::-webkit-scrollbar{width:0}
+
+.desk-wrap{display:flex; justify-content:center; width:100%; overflow:hidden}
+.desktop{
+  width:1280px; height:800px; background:var(--surface);
+  border:1px solid var(--line); border-radius:8px; overflow:hidden; flex:0 0 auto;
+  box-shadow:0 26px 70px -30px rgba(20,17,16,.34);
+  transform-origin:top center; display:flex; flex-direction:column;
+}
+.hidden{display:none !important}
+
+/* ---------- shared bits ---------- */
+.eyebrow{font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+h1{font-family:var(--serif); font-size:25px; font-weight:600; letter-spacing:.01em; line-height:1.3}
+h2{font-family:var(--serif); font-size:17px; font-weight:600}
+h3{font-family:var(--sans); font-size:14px; font-weight:700}
+.sub{color:var(--muted); font-size:13px}
+.rule{height:1px; background:var(--line); border:0; margin:18px 0}
+.pad{padding:22px}
+.card{border:1px solid var(--line); background:var(--surface); border-radius:var(--r)}
+.card.pad{padding:18px}
+.chip{display:inline-flex; align-items:center; gap:6px; font-size:12px; padding:3px 9px; border:1px solid var(--line); border-radius:2px; font-family:var(--mono); letter-spacing:.02em; color:var(--ink-2)}
+.chip.ok{color:var(--accent); border-color:#C6DCD3; background:var(--accent-soft)}
+.chip.bad{color:var(--error); border-color:#EBC7C3; background:var(--error-soft)}
+.chip.warn{color:var(--warn); border-color:#E8D6AF; background:var(--warn-soft)}
+.chip.solid{background:var(--ink); color:#fff; border-color:var(--ink)}
+.btn{font-family:var(--sans); font-size:14px; padding:11px 18px; border-radius:2px; border:1px solid var(--ink); background:var(--ink); color:#fff; cursor:pointer; transition:opacity .16s,transform .12s}
+.btn:hover{opacity:.86}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent; color:var(--ink)}
+.btn.ghost:hover{background:var(--line-2)}
+.kv{display:flex; justify-content:space-between; align-items:baseline; padding:9px 0; border-bottom:1px solid var(--line-2)}
+.kv:last-child{border-bottom:0}
+.kv span{font-size:13px; color:var(--muted)}
+.kv b{font-family:var(--mono); font-size:14px; font-weight:500}
+.note{border-left:2px solid var(--accent); padding:10px 0 10px 14px; font-size:13px; color:var(--ink-2); background:linear-gradient(90deg,var(--accent-soft),transparent 60%); margin-top:16px}
+.note b{font-weight:700}
+
+/* ---------- mobile ---------- */
+.mscr{display:none}
+.mscr.on{display:block}
+
+.m-head{padding:32px 22px 0}
+.m-bar{
+  display:flex; align-items:center; gap:12px; padding:30px 18px 12px;
+  border-bottom:1px solid var(--line);
+}
+.m-bar .back{
+  width:30px; height:30px; border:1px solid var(--line); background:var(--surface);
+  border-radius:2px; cursor:pointer; font-size:15px; line-height:1; color:var(--ink-2);
+}
+.m-bar .ttl{font-family:var(--serif); font-size:16px; font-weight:600; flex:1}
+.m-bar .cnt{font-family:var(--mono); font-size:11.5px; color:var(--muted)}
+
+.m-stat{display:flex; align-items:baseline; gap:8px; margin-top:6px}
+.m-stat b{font-family:var(--serif); font-size:38px; font-weight:600; line-height:1}
+.m-stat span{font-size:13px; color:var(--muted)}
+.progress{height:3px; background:var(--line); margin:16px 0 0; border-radius:99px; overflow:hidden}
+.progress i{display:block; height:100%; background:var(--accent); width:40%}
+
+.todo{list-style:none; margin-top:6px}
+.todo li{
+  display:flex; align-items:center; gap:12px; padding:15px 2px; cursor:pointer;
+  border-bottom:1px solid var(--line-2); transition:background .15s;
+}
+.todo li:hover{background:#FCFBF8}
+.todo li.done{opacity:.62}
+.todo li .body{flex:1}
+.todo li b{display:block; font-size:14.5px; font-weight:500}
+.todo li em{font-style:normal; color:var(--muted); font-size:12px; display:block; margin-top:1px}
+.todo li .tk-m{font-family:var(--mono); font-size:11.5px; color:var(--muted)}
+.todo li .arrow{color:var(--line); font-size:15px}
+.dot{width:7px; height:7px; border-radius:99px; background:var(--line); flex:0 0 auto}
+.dot.done{background:var(--accent)}
+.dot.now{background:var(--warn); box-shadow:0 0 0 3px var(--warn-soft)}
+
+.word-big{font-family:var(--read); font-size:30px; font-weight:600; letter-spacing:-.01em; margin-top:10px}
+.phon{font-family:var(--mono); font-size:13.5px; color:var(--ink-2); letter-spacing:.02em}
+.ex{font-family:var(--read); font-size:16px; line-height:1.85; color:#26221F}
+.ex .w{cursor:pointer; border-bottom:1px dotted #C9C2B6; transition:background .12s,color .12s}
+.ex .w:hover{background:var(--accent-soft); color:var(--accent); border-bottom-color:var(--accent)}
+.ex .en-target{color:var(--accent); font-weight:600; border-bottom:1px solid var(--accent)}
+
+.answer{border:1px solid var(--line); border-radius:2px; padding:14px; margin-top:12px; font-family:var(--read); font-size:15.5px; line-height:1.7; color:var(--ink-2); background:#FCFBF8}
+
+.article{font-family:var(--read); font-size:15.5px; line-height:1.85; color:#26221F}
+.article p+p{margin-top:12px}
+.article .hi{background:var(--warn-soft); box-shadow:0 0 0 2px var(--warn-soft)}
+.q{font-family:var(--read); font-size:16px; font-weight:600; line-height:1.5; margin:6px 0 12px}
+.opt{display:flex; gap:10px; padding:11px 12px; border:1px solid var(--line); border-radius:2px; margin-bottom:8px; font-family:var(--read); font-size:15px; cursor:pointer; transition:.15s; align-items:center}
+.opt:hover{border-color:#C9C2B6}
+.opt .k{font-family:var(--mono); font-size:12px; color:var(--muted); flex:0 0 auto; width:14px}
+.opt.wrong{border-color:#EBC7C3; background:var(--error-soft)}
+.opt.wrong .k{color:var(--error)}
+
+#popover{
+  position:absolute; z-index:30; background:var(--ink); color:#fff; padding:8px 12px;
+  border-radius:2px; font-size:12.5px; line-height:1.5; max-width:230px; display:none;
+  pointer-events:none; box-shadow:0 8px 24px -10px rgba(0,0,0,.5);
+}
+#popover b{display:block; font-family:var(--read); font-size:14px; margin-bottom:1px}
+#popover span{display:block; font-family:var(--mono); font-size:10.5px; opacity:.7; margin-bottom:2px}
+
+/* bottom nav */
+.m-nav{
+  display:flex; border-top:1px solid var(--line); background:var(--surface);
+  padding:8px 6px 12px; flex:0 0 auto;
+}
+.m-nav button{
+  flex:1; border:0; background:transparent; cursor:pointer; padding:4px 0;
+  font-family:var(--sans); font-size:11px; color:var(--muted);
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+}
+.m-nav button i{width:18px; height:18px; border:1px solid currentColor; border-radius:2px; display:block}
+.m-nav button.on{color:var(--ink)}
+.m-nav button.on i{background:var(--ink); border-color:var(--ink)}
+
+.m-bottom{border-top:1px solid var(--line); padding:12px 22px; display:flex; gap:10px; align-items:center; background:var(--surface); position:sticky; bottom:0}
+
+/* ---------- desktop ---------- */
+.scr{display:none; flex:1; overflow:auto; padding:0}
+.scr.on{display:block}
+.scr::-webkit-scrollbar{width:0}
+.d-body{display:flex; flex:1; overflow:hidden}
+.d-side{width:264px; flex:0 0 auto; border-right:1px solid var(--line); padding:26px 20px; overflow:auto; background:#FBFAF7}
+.d-main{flex:1; padding:26px 30px; overflow:auto}
+.d-top{display:flex; align-items:center; gap:14px; padding:0 0 18px; border-bottom:1px solid var(--line); margin-bottom:22px}
+.d-top .date{font-family:var(--mono); font-size:11.5px; color:var(--muted); letter-spacing:.06em}
+.side-nav{list-style:none; margin-top:14px}
+.side-nav li{display:flex; align-items:center; gap:10px; padding:9px 0; font-size:13.5px; color:var(--ink-2)}
+.side-nav li.done{color:var(--muted); text-decoration:line-through; text-decoration-color:var(--line)}
+
+.score-row{display:flex; gap:14px}
+.score{flex:1; border:1px solid var(--line); border-radius:2px; padding:14px 16px}
+.score .lb{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; color:var(--muted); text-transform:uppercase}
+.score .vl{font-family:var(--serif); font-size:29px; font-weight:600; margin-top:3px}
+.score .vl i{font-style:normal; font-size:13px; color:var(--muted); font-family:var(--sans)}
+.bar-mini{height:3px; background:var(--line); margin-top:10px; border-radius:99px; overflow:hidden}
+.bar-mini i{display:block; height:100%; background:var(--accent)}
+.cols{display:grid; grid-template-columns:1fr 1fr; gap:22px}
+.pane{border:1px solid var(--line); border-radius:2px; padding:16px 18px; background:#FCFBF8}
+.pane .lb{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; color:var(--muted); text-transform:uppercase; margin-bottom:9px}
+.pane p{font-size:14.5px; line-height:1.75}
+.pane.en p{font-family:var(--read); font-size:15px; line-height:1.8}
+.dim-row{display:flex; align-items:center; gap:14px; padding:11px 0; border-bottom:1px solid var(--line-2)}
+.dim-row:last-child{border-bottom:0}
+.dim-row .nm{width:96px; font-size:13.5px; flex:0 0 auto}
+.dim-row .track{flex:1; height:6px; background:var(--line-2); border-radius:99px; overflow:hidden}
+.dim-row .track i{display:block; height:100%; background:var(--accent)}
+.dim-row .num{width:38px; text-align:right; font-family:var(--mono); font-size:13px}
+.tagrow{display:flex; align-items:center; gap:12px; padding:8px 0}
+.tagrow .code{font-family:var(--mono); font-size:12px; width:38px; color:var(--muted)}
+.tagrow .nm{flex:1; font-size:13.5px}
+.tagrow .heat{width:120px; height:5px; background:var(--line-2); border-radius:99px; overflow:hidden}
+.tagrow .heat i{display:block; height:100%; background:var(--error); opacity:.75}
+.spark{display:flex; align-items:flex-end; gap:4px; height:64px; margin-top:8px}
+.spark i{flex:1; background:var(--line); border-radius:1px 1px 0 0}
+.spark i.on{background:var(--accent)}
+.upload-tabs{display:flex; gap:1px; border:1px solid var(--line); border-radius:2px; overflow:hidden; width:max-content; margin-bottom:18px}
+.upload-tabs button{border:0; background:var(--surface); padding:8px 16px; font-family:var(--sans); font-size:13px; color:var(--ink-2); cursor:pointer}
+.upload-tabs button.on{background:var(--ink); color:#fff}
+.field{margin-bottom:14px}
+.field label{display:block; font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; color:var(--muted); text-transform:uppercase; margin-bottom:6px}
+.field input,.field textarea,.field select{width:100%; border:1px solid var(--line); border-radius:2px; padding:10px 12px; font-family:var(--sans); font-size:14px; color:var(--ink); background:#FCFBF8; resize:vertical}
+.field textarea{font-family:var(--read); font-size:14.5px; line-height:1.7}
+.field input:focus,.field textarea:focus,.field select:focus{outline:2px solid var(--accent-soft); border-color:var(--accent)}
+table.list{width:100%; border-collapse:collapse; font-size:13.5px}
+table.list th{text-align:left; font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:400; padding:8px 10px; border-bottom:1px solid var(--line)}
+table.list td{padding:11px 10px; border-bottom:1px solid var(--line-2)}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="brand">读写判官<span>PROTOTYPE v1</span></div>
+  <div class="seg" id="deviceSeg">
+    <button data-dev="m" class="on">手机</button>
+    <button data-dev="d">电脑</button>
+  </div>
+  <div class="spacer"></div>
+  <div class="hint">静态原型 · 无后端 · 数据为示意</div>
+</div>
+
+<nav class="tabs hidden" id="tabs"></nav>
+
+<main class="stage">
+  <!-- ================= MOBILE ================= -->
+  <div class="phone" id="frameM">
+    <div class="notch"></div>
+
+    <div class="m-app" id="mApp">
+
+      <!-- 今日待办 -->
+      <section class="mscr on" data-mscr="home">
+        <div class="m-head">
+          <div class="eyebrow">12 月 10 日 · 周三</div>
+          <div class="m-stat"><b>40</b><span>分钟 · 已完成 2 / 5</span></div>
+          <div class="progress"><i></i></div>
+        </div>
+        <div class="pad" style="padding-top:18px">
+          <div class="eyebrow">今日待办</div>
+          <ul class="todo">
+            <li class="done" data-go="vocab">
+              <i class="dot done"></i>
+              <div class="body"><b>词汇产出</b><em>10 词 · 已完成</em></div>
+              <span class="tk-m">10′</span><span class="arrow">›</span>
+            </li>
+            <li data-go="vocab">
+              <i class="dot now"></i>
+              <div class="body"><b>词汇复习</b><em>8 项到期 · 现在做</em></div>
+              <span class="tk-m">10′</span><span class="arrow">›</span>
+            </li>
+            <li data-go="read">
+              <i class="dot"></i>
+              <div class="body"><b>阅读</b><em>1 篇 · 3 题</em></div>
+              <span class="tk-m">20′</span><span class="arrow">›</span>
+            </li>
+            <li>
+              <i class="dot"></i>
+              <div class="body"><b>翻译 / 改错</b><em>需键盘 · 请在电脑端完成</em></div>
+              <span class="tk-m">25′</span><span class="arrow">›</span>
+            </li>
+            <li data-go="me">
+              <i class="dot"></i>
+              <div class="body"><b>复盘</b><em>只看数字，不评价</em></div>
+              <span class="tk-m">5′</span><span class="arrow">›</span>
+            </li>
+          </ul>
+          <div class="note">
+            手机端只放 <b>不需要键盘</b> 的三环：复习、词汇、阅读。翻译与写作刻意留在电脑端，避免通勤时被跳过。
+          </div>
+        </div>
+      </section>
+
+      <!-- 词汇 -->
+      <section class="mscr" data-mscr="vocab">
+        <div class="m-bar">
+          <button class="back" data-go="home">←</button>
+          <span class="ttl">词汇</span>
+          <span class="cnt">3 / 10</span>
+        </div>
+
+        <div class="m-head" style="padding-top:16px">
+          <div class="word-big">alleviate</div>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap">
+            <span class="phon">/əˈliːvieɪt/</span>
+            <span class="chip">美</span>
+            <span class="sub">v. 减轻；缓解（痛苦、问题）</span>
+          </div>
+          <div class="sub" style="margin-top:6px;font-size:12px">词条来自本地词库 · 不经过 AI</div>
+        </div>
+
+        <div class="pad" style="padding-top:16px">
+          <div class="eyebrow">例句 · 点击任意词查义</div>
+          <p class="ex" style="margin-top:8px">
+            <span class="w" data-w="The">The</span> <span class="w" data-w="new">new</span>
+            <span class="w" data-w="policy">policy</span> <span class="w" data-w="is">is</span>
+            <span class="w" data-w="intended">intended</span> <span class="w" data-w="to">to</span>
+            <span class="w en-target" data-w="alleviate">alleviate</span>
+            <span class="w" data-w="traffic">traffic</span>
+            <span class="w" data-w="congestion">congestion</span>
+            <span class="w" data-w="in">in</span> <span class="w" data-w="the">the</span>
+            <span class="w" data-w="city">city</span> <span class="w" data-w="center">center</span>.
+          </p>
+          <p class="ex" style="margin-top:12px;color:var(--ink-2)">
+            <span class="w" data-w="Nothing">Nothing</span> <span class="w" data-w="could">could</span>
+            <span class="w en-target" data-w="alleviate">alleviate</span> <span class="w" data-w="the">the</span>
+            <span class="w" data-w="pain">pain</span>.
+          </p>
+
+          <hr class="rule" />
+
+          <div class="eyebrow">用这个词翻译</div>
+          <p style="font-size:16px;margin-top:6px">这项措施有效缓解了交通拥堵。</p>
+          <div class="answer">This measure effectively alleviated the traffic congestion.</div>
+
+          <div class="eyebrow" style="margin-top:18px">批改</div>
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+            <span class="chip ok">准确 ✓</span>
+            <span class="chip ok">语法 ✓</span>
+            <span class="chip warn">地道 △</span>
+          </div>
+          <div class="card" style="margin-top:12px;padding:14px">
+            <div class="eyebrow">可选升级（不扣分）</div>
+            <p style="font-family:var(--read);font-size:15px;margin-top:6px;line-height:1.7">
+              This measure <b>went a long way toward easing</b> the congestion.
+            </p>
+          </div>
+        </div>
+
+        <div class="m-bottom">
+          <button class="btn ghost" style="flex:1">跳过</button>
+          <button class="btn" style="flex:2">下一个</button>
+        </div>
+      </section>
+
+      <!-- 阅读 -->
+      <section class="mscr" data-mscr="read">
+        <div class="m-bar">
+          <button class="back" data-go="home">←</button>
+          <span class="ttl">阅读</span>
+          <span class="cnt">12:40</span>
+        </div>
+
+        <div class="m-head" style="padding-top:14px">
+          <h1 style="font-size:19px">Why Cities Are Rebuilding Their Waterfronts</h1>
+          <div class="sub" style="margin-top:4px">412 words · 难度 3 / 5 · Question 2 of 3</div>
+        </div>
+
+        <div class="pad" style="padding-top:14px">
+          <div class="article">
+            <p>For most of the twentieth century, the river running through the city was treated as infrastructure rather than amenity. Factories lined the banks, and public access was <span class="hi">restricted until 2019</span>, when the last of the industrial leases expired.</p>
+            <p>Planners now argue that the value of a waterfront lies less in the land itself than in the behaviour it permits…</p>
+          </div>
+
+          <hr class="rule" />
+
+          <div class="eyebrow">Question 2</div>
+          <p class="q">According to the passage, when did public access to the waterfront become possible?</p>
+          <div class="opt"><span class="k">A</span><span>Around 1990</span></div>
+          <div class="opt wrong"><span class="k">B</span><span>Gradually from 2010 onwards</span></div>
+          <div class="opt"><span class="k">C</span><span>After 2019</span></div>
+          <div class="opt"><span class="k">D</span><span>It has not opened yet</span></div>
+
+          <div class="card" style="margin-top:16px;padding:14px;border-color:#EBC7C3;background:#FEFAF9">
+            <div style="display:flex;gap:8px;align-items:center">
+              <span class="chip bad">F2 细节混淆</span>
+              <span class="sub">错项陷阱</span>
+            </div>
+            <p style="font-size:13.5px;margin-top:10px;line-height:1.7">
+              原文是 <b>restricted until 2019</b>，2010 在文中不存在。你把“限制年份”和“开放起点”记混了。
+            </p>
+          </div>
+          <div class="note" style="font-size:12.5px">
+            题干与选项均为 <b>原题英文原样</b>，不做翻译。翻译过的题会污染归因。
+          </div>
+        </div>
+
+        <div class="m-bottom">
+          <button class="btn ghost" style="flex:1">标为已懂</button>
+          <button class="btn" style="flex:2">下一题</button>
+        </div>
+      </section>
+
+      <!-- 我的 / 复盘 -->
+      <section class="mscr" data-mscr="me">
+        <div class="m-bar">
+          <span class="ttl" style="padding-left:4px">我的</span>
+          <span class="cnt">只读</span>
+        </div>
+        <div class="pad" style="padding-top:18px">
+          <div class="card pad">
+            <div class="eyebrow">今日</div>
+            <div class="kv" style="margin-top:8px"><span>复习完成率</span><b>8 / 8</b></div>
+            <div class="kv"><span>旧错复发（7 天内）</span><b style="color:var(--error)">1</b></div>
+            <div class="kv"><span>新增错误标签</span><b>3</b></div>
+            <div class="kv"><span>有效证据</span><b style="color:var(--accent)">12 条</b></div>
+          </div>
+
+          <div class="eyebrow" style="margin-top:22px">明日主攻</div>
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+            <span class="chip solid">C3 非谓语</span>
+            <span class="chip">F2 细节混淆</span>
+          </div>
+
+          <div class="eyebrow" style="margin-top:22px">进步的定义</div>
+          <p class="sub" style="margin-top:6px">
+            同一标签两周内命中次数下降，且材料难度未下调。不按天算。
+          </p>
+
+          <div class="note">
+            这一页由代码计算，<b>不经过 AI</b>。没有“今天进步了”这类话。
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <nav class="m-nav" id="mNav">
+      <button data-go="home" class="on"><i></i>今日</button>
+      <button data-go="vocab"><i></i>词汇</button>
+      <button data-go="read"><i></i>阅读</button>
+      <button data-go="me"><i></i>我的</button>
+    </nav>
+
+    <div id="popover"><b></b><span></span></div>
+  </div>
+
+  <!-- ================= DESKTOP ================= -->
+  <div class="desk-wrap hidden" id="deskWrap">
+  <div class="desktop" id="frameD">
+
+    <section class="scr on" data-scr="d-today">
+      <div class="d-body">
+        <aside class="d-side">
+          <div class="eyebrow">今日 · 12 月 10 日</div>
+          <h2 style="margin-top:6px">周三任务</h2>
+          <ul class="side-nav">
+            <li class="done"><i class="dot done"></i><span>词汇复习 · 10′</span></li>
+            <li class="done"><i class="dot done"></i><span>词汇产出 · 10′</span></li>
+            <li class="done"><i class="dot done"></i><span>阅读 · 20′</span></li>
+            <li><i class="dot now"></i><span>输出题 · 25′</span></li>
+            <li><i class="dot"></i><span>复盘 · 5′</span></li>
+          </ul>
+          <hr class="rule" />
+          <div class="eyebrow">今日证据</div>
+          <div style="font-family:var(--serif);font-size:30px;font-weight:600;margin-top:4px">12</div>
+          <div class="sub">条不可复现的都不算</div>
+        </aside>
+
+        <div class="d-main">
+          <div class="d-top">
+            <h1 style="font-size:22px">输出题 · 翻译</h1>
+            <span class="chip">第 4 / 5 环</span>
+            <div class="spacer"></div>
+            <span class="date">25 MIN · 键盘输入</span>
+          </div>
+
+          <div class="cols">
+            <div class="pane">
+              <div class="lb">原文</div>
+              <p>这项措施并没能解决问题，反而加重了财政负担。</p>
+            </div>
+            <div class="pane en">
+              <div class="lb">你的译文</div>
+              <p>This measure did not solve the problem, but <span style="border-bottom:2px solid var(--error);color:var(--error)">want aggravate</span> the financial burden.</p>
+            </div>
+          </div>
+
+          <div class="note">
+            切到「批改」查看三项分开打分与逐点证据。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scr" data-scr="d-review">
+      <div class="d-body">
+        <aside class="d-side">
+          <div class="eyebrow">批改结果</div>
+          <h2 style="margin-top:6px">三项分开打分</h2>
+          <p class="sub" style="margin-top:8px">合成一个总分的翻译批改等于没有批改。</p>
+          <hr class="rule" />
+          <div class="eyebrow">本次标签</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+            <span class="chip bad">C3 非谓语</span>
+            <span class="chip bad">C1 时态</span>
+            <span class="chip warn">D1 中式直译</span>
+          </div>
+          <hr class="rule" />
+          <div class="eyebrow">反馈延迟</div>
+          <div style="font-family:var(--serif);font-size:26px;font-weight:600;margin-top:4px">1.2s</div>
+          <div class="sub">AI 唯一不可替代的价值</div>
+        </aside>
+
+        <div class="d-main">
+          <div class="d-top">
+            <h1 style="font-size:22px">翻译批改</h1>
+            <div class="spacer"></div>
+            <span class="date">ITEM #4821 · 难度 3</span>
+          </div>
+
+          <div class="score-row">
+            <div class="score">
+              <div class="lb">准确 Accuracy</div>
+              <div class="vl">34<i> / 40</i></div>
+              <div class="bar-mini"><i style="width:85%"></i></div>
+            </div>
+            <div class="score">
+              <div class="lb">语法 Grammar</div>
+              <div class="vl">21<i> / 30</i></div>
+              <div class="bar-mini"><i style="width:70%"></i></div>
+            </div>
+            <div class="score">
+              <div class="lb">地道 Naturalness</div>
+              <div class="vl">26<i> / 30</i></div>
+              <div class="bar-mini"><i style="width:87%"></i></div>
+            </div>
+          </div>
+
+          <div class="cols" style="margin-top:22px">
+            <div class="pane">
+              <div class="lb">原文</div>
+              <p>这项措施并没能解决问题，反而加重了财政负担。</p>
+            </div>
+            <div class="pane en">
+              <div class="lb">你的译文 · 已标注</div>
+              <p>This measure did not solve the problem, but <span style="border-bottom:2px solid var(--error);color:var(--error)">want aggravate</span> the financial burden.</p>
+            </div>
+          </div>
+
+          <div class="card pad" style="margin-top:18px">
+            <h3>逐点归因</h3>
+            <div style="margin-top:12px;display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;gap:12px">
+                <span class="chip bad" style="flex:0 0 auto">C3</span>
+                <div>
+                  <p style="font-size:14px"><b>want aggravate</b> —— 两个动词直接相接，缺 to 或 -ing。</p>
+                  <p class="sub" style="margin-top:3px">证据片段：<code style="font-family:var(--mono);font-size:12.5px">want aggravate</code></p>
+                </div>
+              </div>
+              <div style="display:flex;gap:12px">
+                <span class="chip bad" style="flex:0 0 auto">C1</span>
+                <div>
+                  <p style="font-size:14px">前句用 <b>did not solve</b>，后句应保持一致，用 <b>aggravated</b> 而非原形。</p>
+                  <p class="sub" style="margin-top:3px">证据片段：<code style="font-family:var(--mono);font-size:12.5px">but want</code></p>
+                </div>
+              </div>
+              <div style="display:flex;gap:12px">
+                <span class="chip warn" style="flex:0 0 auto">D1</span>
+                <div>
+                  <p style="font-size:14px">「反而」用 <b>but</b> 承接偏弱，可用 <b>only to</b> 或 <b>and worse,</b>。</p>
+                  <p class="sub" style="margin-top:3px">地道性问题只给建议，不扣分。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card pad" style="margin-top:16px;background:#FCFBF8">
+            <h3>改写建议</h3>
+            <p style="font-family:var(--read);font-size:15.5px;line-height:1.75;margin-top:8px">
+              This measure failed to solve the problem; worse, it <b>added to</b> the financial burden.
+            </p>
+            <p style="font-family:var(--read);font-size:15.5px;line-height:1.75;margin-top:6px;color:var(--ink-2)">
+              Rather than easing the problem, the measure <b>put further strain on</b> public finances.
+            </p>
+          </div>
+
+          <div class="note">
+            分数只用于<b>相对比较</b>，不会告诉你“相当于雅思几分”。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scr" data-scr="d-profile">
+      <div class="d-body">
+        <aside class="d-side">
+          <div class="eyebrow">能力画像</div>
+          <h2 style="margin-top:6px">五维</h2>
+          <p class="sub" style="margin-top:8px">读与写分开看。听、说不进画像。</p>
+          <hr class="rule" />
+          <div class="eyebrow">数据来源</div>
+          <p class="sub" style="margin-top:6px">全部来自项目内任务，没有外部摄入。</p>
+        </aside>
+
+        <div class="d-main">
+          <div class="d-top">
+            <h1 style="font-size:22px">画像看板</h1>
+            <div class="spacer"></div>
+            <span class="date">更新于 12 月 10 日 21:04</span>
+          </div>
+
+          <h3 style="margin-bottom:6px">五维</h3>
+          <div class="dim-row"><span class="nm">阅读理解</span><span class="track"><i style="width:72%"></i></span><span class="num">72</span></div>
+          <div class="dim-row"><span class="nm">词汇资源</span><span class="track"><i style="width:64%"></i></span><span class="num">64</span></div>
+          <div class="dim-row"><span class="nm">语法准确度</span><span class="track"><i style="width:46%"></i></span><span class="num">46</span></div>
+          <div class="dim-row"><span class="nm">搭配精确度</span><span class="track"><i style="width:53%"></i></span><span class="num">53</span></div>
+          <div class="dim-row"><span class="nm">篇章与表达</span><span class="track"><i style="width:41%"></i></span><span class="num">41</span></div>
+
+          <div class="cols" style="margin-top:26px">
+            <div>
+              <h3>标签热度 · 近 7 天</h3>
+              <div style="margin-top:10px">
+                <div class="tagrow"><span class="code">C3</span><span class="nm">非谓语</span><span class="heat"><i style="width:88%"></i></span></div>
+                <div class="tagrow"><span class="code">B3</span><span class="nm">冠词</span><span class="heat"><i style="width:62%"></i></span></div>
+                <div class="tagrow"><span class="code">F2</span><span class="nm">细节混淆</span><span class="heat"><i style="width:54%"></i></span></div>
+                <div class="tagrow"><span class="code">D3</span><span class="nm">逻辑断层</span><span class="heat"><i style="width:47%"></i></span></div>
+                <div class="tagrow"><span class="code">A4</span><span class="nm">语域不当</span><span class="heat"><i style="width:29%"></i></span></div>
+              </div>
+            </div>
+            <div>
+              <h3>14 天证据量</h3>
+              <div class="spark">
+                <i style="height:36%"></i><i style="height:52%"></i><i style="height:44%"></i>
+                <i style="height:61%"></i><i style="height:38%"></i><i style="height:70%"></i>
+                <i style="height:58%"></i><i style="height:66%"></i><i style="height:49%"></i>
+                <i style="height:73%"></i><i style="height:57%"></i><i style="height:81%"></i>
+                <i class="on" style="height:68%"></i><i class="on" style="height:77%"></i>
+              </div>
+              <p class="sub" style="margin-top:10px">看的是<b>每天有没有留下证据</b>，不是每天有没有变强。</p>
+              <p class="sub" style="margin-top:6px;color:var(--ink-2)">进步定义：同一标签两周内命中次数下降，且材料难度未下调。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scr" data-scr="d-upload">
+      <div class="d-body">
+        <aside class="d-side">
+          <div class="eyebrow">素材库</div>
+          <h2 style="margin-top:6px">上传</h2>
+          <p class="sub" style="margin-top:8px">上传即 draft，人工确认后才进任务池。</p>
+          <hr class="rule" />
+          <div class="kv"><span>已确认</span><b>38</b></div>
+          <div class="kv"><span>待确认</span><b style="color:var(--warn)">4</b></div>
+          <div class="kv"><span>被拒收</span><b style="color:var(--muted)">2</b></div>
+        </aside>
+
+        <div class="d-main">
+          <div class="d-top">
+            <h1 style="font-size:22px">素材上传</h1>
+            <div class="spacer"></div>
+            <span class="date">AI 只估难度与话题</span>
+          </div>
+
+          <div class="upload-tabs">
+            <button class="on">阅读文本</button>
+            <button>中文句对</button>
+            <button>批量粘贴</button>
+          </div>
+
+          <div class="cols">
+            <div>
+              <div class="field">
+                <label>标题</label>
+                <input value="Why Cities Are Rebuilding Their Waterfronts" />
+              </div>
+              <div class="field">
+                <label>来源</label>
+                <select><option>雅思阅读 Passage</option><option>外刊短篇</option><option>新概念</option></select>
+              </div>
+              <div class="field">
+                <label>正文 / 或上传 .txt .md</label>
+                <textarea rows="6">For most of the twentieth century, the river running through the city was treated as infrastructure rather than amenity…</textarea>
+              </div>
+              <button class="btn">提交为 draft</button>
+            </div>
+
+            <div>
+              <div class="card pad" style="background:#FCFBF8">
+                <div class="eyebrow">AI 预估 · 需人工确认</div>
+                <div class="kv" style="margin-top:10px"><span>难度</span><b>3 / 5</b></div>
+                <div class="kv"><span>话题</span><b style="font-family:var(--sans);font-size:13px">城市 · 基础设施</b></div>
+                <div class="kv"><span>词数</span><b>412</b></div>
+                <p class="sub" style="margin-top:12px">AI 只做难度和话题估计，这属于文本分析，不越界。</p>
+              </div>
+
+              <h3 style="margin-top:22px">最近上传</h3>
+              <table class="list">
+                <thead><tr><th>标题</th><th>难度</th><th>状态</th></tr></thead>
+                <tbody>
+                  <tr><td>The Future of Remote Work</td><td>4</td><td><span class="chip ok">verified</span></td></tr>
+                  <tr><td>Waterfront（本篇）</td><td>3</td><td><span class="chip warn">draft</span></td></tr>
+                  <tr><td>A Short History of Tea</td><td>2</td><td><span class="chip ok">verified</span></td></tr>
+                  <tr><td>未命名片段</td><td>—</td><td><span class="chip bad">拒收 · 少于 300 词</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+  </div>
+</main>
+
+<script>
+const DICT = {
+  The:['art.','定冠词，特指'],
+  new:['adj.','新的'],
+  policy:['n.','政策；方针'],
+  is:['v.','be 的第三人称单数'],
+  intended:['adj.','打算的；预期的'],
+  to:['prep.','到；向（也可作不定式标记）'],
+  alleviate:['v.','减轻；缓解（痛苦、问题）'],
+  traffic:['n.','交通；流量'],
+  congestion:['n.','拥堵；堵塞'],
+  in:['prep.','在……里'],
+  the:['art.','定冠词'],
+  city:['n.','城市'],
+  center:['n.','中心'],
+  Nothing:['pron.','没有什么'],
+  could:['v.','能够（can 的过去式）'],
+  pain:['n.','疼痛；痛苦']
+};
+
+/* ---------- desktop tabs ---------- */
+const DESKTOP_SCREENS = [
+  {id:'d-today',  label:'今日'},
+  {id:'d-review', label:'批改'},
+  {id:'d-profile',label:'画像'},
+  {id:'d-upload', label:'素材上传'},
+];
+
+let dev = 'm';
+let curD = 'd-today';
+let curM = 'home';
+
+const tabsEl  = document.getElementById('tabs');
+const frameM  = document.getElementById('frameM');
+const frameD  = document.getElementById('frameD');
+const deskWrap= document.getElementById('deskWrap');
+const mApp    = document.getElementById('mApp');
+const pop     = document.getElementById('popover');
+
+function renderTabs(){
+  tabsEl.innerHTML = '';
+  DESKTOP_SCREENS.forEach(s=>{
+    const b = document.createElement('button');
+    b.textContent = s.label;
+    if(s.id === curD) b.classList.add('on');
+    b.onclick = ()=>{ curD = s.id; renderTabs(); renderDesktop(); };
+    tabsEl.appendChild(b);
+  });
+}
+
+function renderDesktop(){
+  document.querySelectorAll('.scr').forEach(el=>{
+    el.classList.toggle('on', el.dataset.scr === curD);
+    el.scrollTop = 0;
+  });
+}
+
+function showMobile(id){
+  curM = id;
+  document.querySelectorAll('.mscr').forEach(el=>{
+    el.classList.toggle('on', el.dataset.mscr === id);
+  });
+  document.querySelectorAll('#mNav button').forEach(b=>{
+    b.classList.toggle('on', b.dataset.go === id);
+  });
+  mApp.scrollTop = 0;
+  hidePop();
+}
+
+function renderDevice(){
+  frameM.classList.toggle('hidden', dev !== 'm');
+  deskWrap.classList.toggle('hidden', dev !== 'd');
+  tabsEl.classList.toggle('hidden', dev !== 'd');
+  document.querySelectorAll('#deviceSeg button').forEach(b=>{
+    b.classList.toggle('on', b.dataset.dev === dev);
+  });
+  if(dev === 'd'){ renderTabs(); renderDesktop(); fitDesktop(); }
+  else { showMobile(curM); }
+}
+
+function fitDesktop(){
+  const avail = Math.min(window.innerWidth - 80, 1320);
+  const s = Math.min(1, avail / 1280);
+  frameD.style.transform = `scale(${s})`;
+  deskWrap.style.height = (800 * s + 8) + 'px';
+}
+
+document.querySelectorAll('#deviceSeg button').forEach(b=>{
+  b.onclick = ()=>{ dev = b.dataset.dev; renderDevice(); };
+});
+
+/* ---------- mobile navigation ---------- */
+document.querySelectorAll('[data-go]').forEach(el=>{
+  el.addEventListener('click', ()=> showMobile(el.dataset.go));
+});
+
+/* ---------- word lookup ---------- */
+function hidePop(){ pop.style.display = 'none'; }
+
+document.querySelectorAll('.ex .w').forEach(w=>{
+  w.addEventListener('click', (e)=>{
+    e.stopPropagation();
+    const key = w.dataset.w;
+    const d = DICT[key];
+    if(!d) return;
+    pop.innerHTML = `<b>${key}</b><span>${d[0]}</span>${d[1]}`;
+    pop.style.display = 'block';
+
+    const phoneRect = frameM.getBoundingClientRect();
+    const r = w.getBoundingClientRect();
+    let left = r.left - phoneRect.left + r.width/2 - 100;
+    left = Math.max(10, Math.min(left, frameM.clientWidth - 210));
+    let top = r.bottom - phoneRect.top + 8;
+    pop.style.left = left + 'px';
+    pop.style.top = top + 'px';
+  });
+});
+
+document.addEventListener('click', hidePop);
+mApp.addEventListener('scroll', hidePop);
+
+window.addEventListener('resize', ()=>{ if(dev === 'd') fitDesktop(); });
+
+renderDevice();
+fitDesktop();
+</script>
+</body>
+</html>

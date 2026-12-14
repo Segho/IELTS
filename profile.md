@@ -148,3 +148,17 @@
 | 日期 | 题目 | 词数 | C 类错误 | 主要错因 |
 |---|---|---|---|---|
 | — | — | — | — | 尚未开始 |
+
+---
+
+## 九、仓库状态
+
+| 项 | 内容 |
+|---|---|
+| 仓库地址 | https://github.com/Segho/IELTS.git |
+| 分支 | `master` |
+| 首次提交 | `74e6fba` chore: 初始化语法训练工程 |
+| 原仓库内容 | README → `archive/原始-README.md`；词表 → `archive/IELTS Word List.txt` |
+| 教材 PDF | **不入库**，被 `.gitignore` 排除（版权） |
+
+**换设备后第一件事：`git pull`，然后读本文件的「三、模块进度」和「四、错因累积」。**

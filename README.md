@@ -77,10 +77,12 @@ SEGHOeng/
 
 ## 四、设备切换
 
+**仓库地址：** https://github.com/Segho/IELTS.git （分支 `master`）
+
 ### 第一次在新电脑上
 
 ```bash
-git clone <你的仓库地址>
+git clone https://github.com/Segho/IELTS.git
 ```
 
 ### 之后每次开始学习前

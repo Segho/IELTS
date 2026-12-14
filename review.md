@@ -46,6 +46,14 @@
 | R-08 | 2026-12-15 | 0 | 非谓语否定写成 `doesn't` | P7 预练 |
 | R-09 | 2026-12-15 | 0 | 非谓语主动/被动判断错 | P7 预练 |
 | R-10 | 2026-12-15 | 0 | 一句两谓语（非谓语位置填了谓语） | P7 预练 |
+| R-11 | 2026-12-15 | 0 | `there be` 就近原则（`There are a book`） | P1 |
+| R-12 | 2026-12-15 | 0 | `neither of + 复数` 误当复数、误改肯定 | P1 |
+| R-13 | 2026-12-15 | 0 | 百分数 + `of` + 名词未看名词 | P1 |
+| R-14 | 2026-12-15 | 0 | `police` 当单数 | P1 |
+| R-15 | 2026-12-15 | 0 | 数词后 `hundred` 加 s | P1 |
+| R-16 | 2026-12-15 | 0 | 漏谓语（整句无动词，缺 `is`） | P1 |
+| R-17 | 2026-12-15 | 0 | 形容词误作动词（`to responsible`） | P1 |
+| R-18 | 2026-12-15 | 0 | 不及物动词误用被动（`be arrived`） | P1 |
 
 ---
 
@@ -223,6 +231,128 @@ sales 是**被比较**的对象，不是自己比。补全成从句即可看出�
 - `to be discussed`（将要讨论）
 
 **规则：句子里已经有谓语，其他地方出现的动词一律必须是非谓语。**
+</details>
+
+---
+
+### R-11 · `there be` 就近原则
+
+**自测**：改正 `There are a book and two pens on the desk.`
+
+<details><summary>答案</summary>
+
+**There is a book and two pens on the desk.**
+
+`there be` 的谓语看<b>离它最近</b>的名词：`a book` 单数 → `is`。不是看总数「三样东西」。
+
+规则：there be 就近原则，只认第一个名词。
+</details>
+
+---
+
+### R-12 · `neither of` 是单数
+
+**自测**：改正 `Neither of the two answers are correct.`（保持「两个都不对」的意思，不许改成肯定）
+
+<details><summary>答案</summary>
+
+**Neither of the two answers is correct.**
+
+`neither` 本身是单数，`neither of + 复数名词` 谓语仍用单数 `is`。
+
+纠错<b>只能改错的那一处</b>，不许把 `neither`（都不）改成 `both`（都）——那样原意就反了。
+</details>
+
+---
+
+### R-13 · 百分数看 `of` 后的名词
+
+**自测**：填空 `Sixty percent of the students ___ (live / lives) on campus.`
+
+<details><summary>答案</summary>
+
+**live。**
+
+百分数 / 分数 + `of` + 名词 → 谓语<b>看 `of` 后面的名词</b>：`students` 复数 → `live`。
+
+对比：`Sixty percent of the water is polluted.`（water 不可数 → is）
+</details>
+
+---
+
+### R-14 · `police` 永远是复数
+
+**自测**：改正 `The police is investigating the case.`
+
+<details><summary>答案</summary>
+
+**The police are investigating the case.**
+
+`police` 永远是复数，谓语用 `are`。同类：`people`、`cattle` 也是复数。
+
+（单个警察要说 `a police officer`）
+</details>
+
+---
+
+### R-15 · 数词后 `hundred` 不加 s
+
+**自测**：填空 `Two ___ (hundred / hundreds) kilometers is too far.`
+
+<details><summary>答案</summary>
+
+**hundred。**
+
+具体数词后面的 `hundred / thousand / million` 不加 s：`two hundred`、`five thousand`。
+
+只有 `hundreds of`（成百上千）这种不确指时才加 s。
+</details>
+
+---
+
+### R-16 · 句子必须有谓语
+
+**自测**：改正 `Neither he nor his sister in here.`
+
+<details><summary>答案</summary>
+
+**Neither he nor his sister is here.**
+
+原句<b>没有动词</b>。`in here` 不是谓语，需要补一个系动词 `is`。
+
+就近原则：离谓语最近的是 `his sister`（单数）→ `is`。
+
+<b>写英文第一件事：确认这句话的谓语动词是什么。没有谓语就不是句子。</b>
+</details>
+
+---
+
+### R-17 · 形容词不能直接当动词
+
+**自测**：改正 `You or he needs to responsible for this.`
+
+<details><summary>答案</summary>
+
+**Either you or he is responsible for this.**
+
+`responsible` 是形容词，不能跟在 `to` 后当动词。要写成 `be responsible for`。
+
+另补 `either`：要么……要么是 `either…or`，不能只写一半。
+</details>
+
+---
+
+### R-18 · 不及物动词没有被动
+
+**自测**：改正 `The number of students has been arrived forty.`
+
+<details><summary>答案</summary>
+
+**The number of students has reached forty.**
+
+`arrive` 是不及物动词，<b>没有被动语态</b>，不能说 `be arrived`。
+
+改用及物动词 `reach`：`has reached`（且 `the number of` → 单数 `has`）。
 </details>
 
 ---

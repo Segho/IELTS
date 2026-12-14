@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>骨架 &amp; 主谓一致 · 卷 II 解析</title>
+<style>
+  :root{
+    --paper:#F4F2ED;
+    --ink:#1A1A18;
+    --muted:#6B6862;
+    --line:#D8D4CA;
+    --accent:#1F5C4A;
+    --accent-soft:#E4EDE9;
+    --red:#9B3A2E;
+    --red-soft:#F5E7E4;
+    --amber:#8A5A2B;
+    --amber-soft:#F6EEE1;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:40px 22px 80px;}
+  header{border-bottom:2px solid var(--ink);padding-bottom:22px;margin-bottom:30px;}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px;}
+  h1{font-size:30px;line-height:1.25;margin:0 0 10px;font-weight:700;letter-spacing:-.01em;}
+  .sub{color:var(--muted);font-size:14px;margin:0;}
+
+  .cols{display:grid;grid-template-columns:1fr;gap:34px;}
+  @media (min-width:1000px){
+    .cols{grid-template-columns:minmax(0,1fr) 330px;align-items:start;}
+    aside{position:sticky;top:24px;}
+  }
+
+  .score{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);margin-bottom:34px;
+  }
+  .score div{background:#fff;padding:16px 14px;text-align:center;}
+  .score .n{font-size:26px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums;}
+  .score .l{font-size:12px;color:var(--muted);margin-top:4px;}
+  .score .big .n{color:var(--accent);}
+  @media (max-width:520px){ .score{grid-template-columns:repeat(2,1fr);} }
+
+  section{margin-top:40px;}
+  h2{font-size:17px;margin:0 0 18px;display:flex;align-items:baseline;gap:12px;font-weight:700;}
+  .idx{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:0 0 26px;background:var(--ink);color:var(--paper);font-size:13px;line-height:1;}
+
+  .card{border:1px solid var(--line);background:#fff;margin-bottom:16px;}
+  .card-top{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);background:#FAF9F6;}
+  .qno{font-size:12px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:.05em;}
+  .tag{font-size:11px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);}
+  .verdict{margin-left:auto;font-size:12px;font-weight:700;padding:3px 10px;}
+  .v-ok{background:var(--accent-soft);color:var(--accent);}
+  .v-bad{background:var(--red-soft);color:var(--red);}
+  .v-half{background:var(--amber-soft);color:var(--amber);}
+
+  .body{padding:16px 18px 18px;}
+  .row{margin:0 0 12px;}
+  .lab{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;display:block;margin-bottom:3px;}
+  .q-cn{font-size:16px;margin:0;}
+  .orig{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14.5px;background:#FAF9F6;border-left:2px solid var(--line);padding:6px 10px;}
+  .yours{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14.5px;background:#FAF9F6;border-left:2px solid var(--line);padding:6px 10px;}
+  .yours.bad{border-left-color:var(--red);background:var(--red-soft);}
+  .yours.ok{border-left-color:var(--accent);background:var(--accent-soft);}
+  .yours.half{border-left-color:var(--amber);background:var(--amber-soft);}
+  .right{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14.5px;background:var(--accent-soft);border-left:2px solid var(--accent);padding:6px 10px;color:#20443A;}
+  .ana{font-size:14.5px;margin:0 0 8px;}
+  .ana:last-child{margin-bottom:0;}
+  .ana b{color:var(--red);}
+  .ana em{font-style:normal;background:#F0EEE7;padding:1px 5px;font-family:ui-monospace,Consolas,monospace;font-size:13.5px;}
+  .check{font-size:13px;color:var(--muted);margin-top:4px;}
+  .check .no{color:var(--red);font-weight:700;}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+  .tg{font-size:11.5px;padding:3px 9px;background:var(--red-soft);color:var(--red);border:1px solid #E3C6C0;}
+  .tg.same{background:var(--amber-soft);color:var(--amber);border-color:#E0CFB4;}
+  .tg.new{background:#EFF2F0;color:#3C5A50;border-color:#CBD8D2;}
+
+  aside .box{border:1px solid var(--line);background:#fff;margin-bottom:14px;}
+  aside .box h3{margin:0;padding:12px 16px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--line);background:#FAF9F6;color:var(--ink);}
+  aside .box .in{padding:14px 16px;font-size:14px;}
+  aside .box .in p{margin:0 0 10px;}
+  aside .box .in p:last-child{margin-bottom:0;}
+  aside ul{margin:0;padding-left:18px;}
+  aside li{margin-bottom:8px;font-size:14px;}
+  aside li:last-child{margin-bottom:0;}
+  .kpi{display:flex;justify-content:space-between;font-size:13.5px;padding:5px 0;border-bottom:1px dotted var(--line);}
+  .kpi:last-child{border-bottom:0;}
+  .kpi span:last-child{font-variant-numeric:tabular-nums;font-weight:700;}
+  .hl{color:var(--red);font-weight:700;}
+  .hl2{color:var(--accent);font-weight:700;}
+
+  .note{margin-top:34px;padding:16px 18px;background:var(--accent-soft);border-left:3px solid var(--accent);font-size:14px;color:#20443A;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">P1 · 卷 II · 解析报告</div>
+    <h1>骨架 &amp; 主谓一致 — 产出卷解析</h1>
+    <p class="sub">15 题 · 得分 3 / 15（20%）· 纯产出卷，自查无效是最大问题</p>
+  </header>
+
+  <div class="score">
+    <div class="big"><div class="n">3</div><div class="l">总分 / 15</div></div>
+    <div><div class="n">1 / 10</div><div class="l">一、中译英</div></div>
+    <div><div class="n">2 / 5</div><div class="l">二、纠错</div></div>
+    <div><div class="n">0 / 7</div><div class="l">自查真正命中</div></div>
+  </div>
+
+  <div class="cols">
+    <main>
+
+      <!-- ================= 一、中译英 ================= -->
+      <section>
+        <h2><span class="idx">一</span>中译英（1 / 10）</h2>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">01</span><span class="tag">中译英</span>
+            <span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><span class="lab">原题</span>
+              <p class="q-cn">学校里的每个学生都有一张借书卡。</p></div>
+            <div class="row"><span class="lab">你的答案</span>
+              <div class="yours bad">each student in the school hold a book barrow card</div>
+              <div class="check">自查：主语✓ 时态✓ 冠词✓ —— <span class="no">勾了「查过主语」却仍错</span></div></div>
+            <div class="row"><span class="lab">参考答案</span>
+              <div class="right">Each student in the school has a library card.</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><b>① 主谓一致（本卷反复出现的核心）。</b><em>each</em> 作主语 → 单数，谓语用 <em>has</em>，不是 <em>hold</em>（既不是三单，也不是「拥有」的正确动词）。</p>
+              <p class="ana"><b>② 词义。</b>「借书卡」是 <em>library card</em>（或 borrowing card），<em>book barrow card</em> 不存在。</p>
+              <p class="ana">你在卷 I 第 08 题识别层能选对 <em>each of … is</em>，但这里自己写就用了 <em>hold</em> —— <b>识别会、产出废。</b></p>
+            </div>
+            <div class="tags">
+              <span class="tg same">一致：each→单数，识别层已过、产出未激活（卷I题08）</span>
+              <span class="tg new">新：借书卡 = library card（词义）</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">02</span><span class="tag">中译英</span>
+            <span class="verdict v-half">半对</span></div>
+          <div class="body">
+            <div class="row"><span class="lab">原题</span>
+              <p class="q-cn">我父母，还有我哥哥，都同意这个决定。</p></div>
+            <div class="row"><span class="lab">你的答案</span>
+              <div class="yours half">both my parents and my brother agree this decision</div></div>
+            <div class="row"><span class="lab">参考答案</span>
+              <div class="right">My parents, as well as my brother, agree with this decision.</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><b>① 缺介词（硬错）。</b><em>agree</em> 后面跟「决定/计划」要加 <em>with</em> 或 <em>to</em>：<em>agree with this decision</em>。你写成 <em>agree this decision</em>。</p>
+              <p class="ana"><b>② 考点绕开。</b>原句「还有」想考的是 <em>as well as / together with</em> 后面名词<b>不影响谓语</b>。你用 <em>both…and</em> 也能表达、动词 <em>agree</em> 复数也对，算对了一半——但没踩到这个考点。</p>
+              <p class="ana">对的部分：主语复数 → <em>agree</em>（复数），主谓一致正确。</p>
+            </div>
+            <div class="tags">
+              <span class="tg new">新：agree 后缺介词 with</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">03</span><span class="tag">中译英</span>
+            <span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><span class="lab">原题</span>
+              <p class="q-cn">要么你，要么他，要负责这件事。</p></div>
+            <div class="row"><span class="lab">你的答案</span>
+              <div class="yours bad">you or he needs to responsible for this thing</div></div>
+            <div class="row"><span class="lab">参考答案</span>
+              <div class="right">Either you or he is responsible for this matter.</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><b>① 形容词误作动词（硬错）。</b><em>responsible</em> 是形容词，不能直接跟在 <em>to</em> 后面当动词。要用 <em>be responsible for</em>：<em>is responsible for</em>。若用 <em>need</em>，也得是 <em>needs to be responsible for</em>。</p>
+              <p class="ana"><b>② 结构缺一半。</b>「要么…要么」是 <em>either…or</em>，你漏了 <em>either</em>。</p>
+              <p class="ana"><b>③ 就近原则。</b><em>either…or</em> 看离谓语最近的 <em>he</em> → 单数 <em>is</em>。</p>
+              <p class="ana"><b>④ 用词。</b>「这件事」写成 <em>this matter</em> 比 <em>this thing</em> 更正式。</p>
+            </div>
+            <div class="tags">
+              <span class="tg new">新：形容词 responsible 不能当动词</span>
+              <span class="tg new">新：either…or 漏 either</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">04</span><span class="tag">中译英</span>
+            <span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><span class="lab">原题</span>
+              <p class="q-cn">这个班的学生人数已经达到四十人。</p></div>
+            <div class="row"><span class="lab">你的答案</span>
+              <div class="yours bad">the number of students in this class have been arrived fourty</div></div>
+            <div class="row"><span class="lab">参考答案</span>
+              <div class="right">The number of students in this class has reached forty.</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><b>① 主谓一致（硬错）。</b><em>the number of</em> → 单数，谓语 <em>has</em>，不是 <em>have</em>。这题你在下面纠错第 12 题却改对了——<b>识别会、产出废</b>。</p>
+              <p class="ana"><b>② 被动误用（硬错）。</b><em>arrive</em> 是不及物动词，<b>没有被动</b>，不能说 <em>be arrived</em>。改用及物的 <em>reach</em>：<em>has reached forty</em>。</p>
+              <p class="ana"><b>③ 拼写。</b><em>fourty</em> → <em>forty</em>。</p>
+              <p class="ana"><b>④ 句首未大写。</b></p>
+            </div>
+            <div class="tags">
+              <span class="tg same">一致：the number of→单数，产出未激活（纠错12题却对）</span>
+              <span class="tg new">新：arrive 不及物、无被动</span>
+              <span class="tg new">新：fourty 拼写</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">05</span><span class="tag">中译英</span>
+            <span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><span class="lab">原题</span>
+              <p class="q-cn">百分之六十的学生住在校内。</p></div>
+            <div class="row"><span class="lab">你的答案</span>
+              <div class="yours bad">sixty percent of students is living in school</div></div>
+            <div class="row"><span class="lab">参考答案</span>
+              <div class="right">Sixty percent of the students live on campus.</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><b>① 百分数看名词（硬错）。</b>百分数/分数 + <em>of</em> + 名词 → 谓语<b>看 of 后面的名词</b>。<em>students</em> 复数 → <em>live</em>（或 <em>are living</em>），不是 <em>is</em>。这是主谓一致 12 条里的第 8 条。</p>
+              <p class="ana"><b>② 用词。</b>「住在校内」= <em>live on campus</em>（campus 校园）。<em>in school</em> 是「在上学/在校读书」。</p>
+              <p class="ana"><b>③ 句首未大写、of 后特指加 the。</b></p>
+            </div>
+            <div class="tags">
+              <span class="tg new">新：百分数 + of + 名词 → 看名词</span>
+              <span class="tg new">新：校内 = on campus</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">06</span><span class="tag">中译英</span>
+            <span class="verdict v-half">半对</span></div>
+          <div class="body">
+            <div class="row"><span class="lab">原题</span>
+              <p class="q-cn">两百公里对一天来说太远了。</p></div>
+            <div class="row"><span class="lab">你的答案</span>
+              <div class="yours half">the distance of two hundreds miles for one day is too far</div></div>
+            <div class="row"><span class="lab">参考答案</span>
+              <div class="right">Two hundred kilometers is too far for one day.</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><b>① 数词（硬错）。</b>具体数词后的 <em>hundred</em> 不加 s：<em>two hundred</em>，不是 <em>two hundreds</em>。（只有 <em>hundreds of</em> 才加 s）</p>
+              <p class="ana"><b>② 单位用词。</b>「公里」是 <em>kilometers</em>，不是 <em>miles</em>（英里）。</p>
+              <p class="ana">对的部分：把「距离」当整体、谓语 <em>is</em> 用对了——主谓一致这条你掌握得不错。</p>
+            </div>
+            <div class="tags">
+              <span class="tg new">新：数词后 hundred 不加 s</span>
+              <span class="tg same">一致：公里/英里 词义</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">07</span><span class="tag">中译英</span>
+            <span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><span class="lab">原题</span>
+              <p class="q-cn">他和他的妹妹都不在。</p></div>
+            <div class="row"><span class="lab">你的答案</span>
+              <div class="yours bad">Neither he nor his sister in here</div></div>
+            <div class="row"><span class="lab">参考答案</span>
+              <div class="right">Neither he nor his sister is here.</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><b>① 漏谓语（硬错，最严重的一类）。</b>这句话<b>没有动词</b>。「在」需要一个系动词 <em>is</em>：<em>Neither he nor his sister <b>is</b> here.</em></p>
+              <p class="ana"><b>② 就近原则。</b>离谓语最近的是 <em>his sister</em>（单数）→ <em>is</em>。</p>
+              <p class="ana"><b>③ 用词。</b>「不在」直接 <em>is here</em>；<em>in here</em> 是口语「在这里面」，且仍缺 is。</p>
+            </div>
+            <div class="tags">
+              <span class="tg new">新：漏谓语（缺系动词 is）</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">08</span><span class="tag">中译英</span>
+            <span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><span class="lab">原题</span>
+              <p class="q-cn">他是那些通过考试的学生之一。</p></div>
+            <div class="row"><span class="lab">你的答案</span>
+              <div class="yours bad">shi is the student who passed the exam</div></div>
+            <div class="row"><span class="lab">参考答案</span>
+              <div class="right">He is one of the students who passed the exam.</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><b>① 漏译「之一」（核心考点）。</b>「之一」是 <em>one of</em>。你写成了「那个通过考试的学生」（<em>the student who passed</em>），意思少了「之一」。正确结构：<em>one of the students who passed</em> —— 这是主谓一致 12 条里的第 10 条。</p>
+              <p class="ana"><b>② 拼音输入。</b><em>shi</em> → <em>He</em>（句首大写，且不是拼音）。</p>
+            </div>
+            <div class="tags">
+              <span class="tg new">新：漏译 one of（之一）</span>
+              <span class="tg same">一致：句首大写 / 拼音</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">09</span><span class="tag">中译英</span>
+            <span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><span class="lab">原题</span>
+              <p class="q-cn">他说的话听起来有道理。</p></div>
+            <div class="row"><span class="lab">你的答案</span>
+              <div class="yours bad">his words seems like reasonal</div></div>
+            <div class="row"><span class="lab">参考答案</span>
+              <div class="right">What he said sounds reasonable.</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><b>① 主谓不一致（硬错）。</b><em>his words</em>（复数）+ <em>seems</em>（单数）→ 冲突。要么 <em>His words seem…</em>，要么改用主语从句 <em>What he said sounds…</em>（从句作主语 → 单数）。</p>
+              <p class="ana"><b>② seem 用法。</b><em>seem</em> 后直接跟形容词 <em>reasonable</em>，不加 <em>like</em>。</p>
+              <p class="ana"><b>③ 拼写。</b><em>reasonal</em> → <em>reasonable</em>。</p>
+              <p class="ana"><b>④ 句末缺句号。</b></p>
+            </div>
+            <div class="tags">
+              <span class="tg same">一致：主谓单复数（words…seems）</span>
+              <span class="tg new">新：seem + 形容词，不加 like</span>
+              <span class="tg new">新：reasonal 拼写</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">10</span><span class="tag">中译英</span>
+            <span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><span class="lab">原题</span>
+              <p class="q-cn">书桌上有一本书和两支笔。</p></div>
+            <div class="row"><span class="lab">你的答案</span>
+              <div class="yours bad">There are a book and two pen on the booktable</div></div>
+            <div class="row"><span class="lab">参考答案</span>
+              <div class="right">There is a book and two pens on the desk.</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><b>① there be 就近原则（硬错）。</b><em>there be</em> 看<b>离它最近的</b>名词：<em>a book</em> 单数 → <em>There is</em>，不是 <em>There are</em>。这是主谓一致 12 条里的第 11 条。</p>
+              <p class="ana"><b>② 名词缺复数（老错因）。</b><em>two pen</em> → <em>two pens</em>。这和你卷 I 第 14 题一模一样。</p>
+              <p class="ana"><b>③ 用词。</b>「书桌」是 <em>desk</em>；<em>booktable</em> 不是词。</p>
+            </div>
+            <div class="tags">
+              <span class="tg new">新：there be 就近原则</span>
+              <span class="tg same">一致：名词缺复数 two pen（同卷I题14）</span>
+              <span class="tg new">新：书桌 = desk</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 二、纠错 ================= -->
+      <section>
+        <h2><span class="idx">二</span>纠错（2 / 5）</h2>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">11</span><span class="tag">纠错</span>
+            <span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><span class="lab">原题</span>
+              <div class="orig">She have been working here since 2019.</div></div>
+            <div class="row"><span class="lab">你的答案</span>
+              <div class="yours bad">She have been working in here since 2019.　错因：不确定</div></div>
+            <div class="row"><span class="lab">正确答案</span>
+              <div class="right">She has been working here since 2019.</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><b>核心错误没改。</b>这里的错是 <em>have</em> → <em>has</em>（<em>She</em> 是第三人称单数）。你原样保留了 <em>have</em>，反而把本来就对的 <em>here</em> 改成了 <em>in here</em> —— 改错地方了。</p>
+              <p class="ana">说明：<em>She have</em> 这种最基础的三单，你连「纠错」时都认不出，这不是不会，是<b>根本没聚焦看动词</b>。</p>
+            </div>
+            <div class="tags">
+              <span class="tg same">一致：三单 have→has（产出/纠错都未落实）</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">12</span><span class="tag">纠错</span>
+            <span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><span class="lab">原题</span>
+              <div class="orig">The number of cars in the city have doubled in ten years.</div></div>
+            <div class="row"><span class="lab">你的答案</span>
+              <div class="yours ok">The number of cars in the city has doubled in ten years.</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">改对了。<em>the number of</em> → 单数 <em>has</em>。错因写「数量/距离/时间用第三人称单数」方向对，可以更精确成「<em>the number of</em> 中心词是 <em>number</em>，用单数」。</p>
+              <p class="ana"><b>但注意：</b>同样这条规则，你在上面中译英第 04 题写成了 <em>have</em>。同一张卷，识别对、产出错——这就是问题本身。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">13</span><span class="tag">纠错</span>
+            <span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><span class="lab">原题</span>
+              <div class="orig">Neither of the two answers are correct.</div></div>
+            <div class="row"><span class="lab">你的答案</span>
+              <div class="yours bad">both of the two answers are correct.　错因：neither nor 只用于否定</div></div>
+            <div class="row"><span class="lab">正确答案</span>
+              <div class="right">Neither of the two answers is correct.</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><b>① 改错了方向（最严重）。</b>这题的错只是 <em>are</em> → <em>is</em>（<em>neither of</em> 是单数）。你却把 <em>neither</em> 改成了 <em>both</em>，把句子意思从「两个都不对」<b>彻底反成「两个都对」</b>——纠错不允许改原意。</p>
+              <p class="ana"><b>② 概念混淆。</b><em>neither…nor</em> 和 <em>neither of…</em> 是两个结构，别混。这里考的是<b>主谓一致</b>：<em>neither</em> 单数 → <em>is</em>，不是「否定」问题。</p>
+            </div>
+            <div class="tags">
+              <span class="tg new">新：neither of + 复数 → 单数 is</span>
+              <span class="tg new">新：纠错不能改原意（否定改肯定）</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">14</span><span class="tag">纠错</span>
+            <span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><span class="lab">原题</span>
+              <div class="orig">The police is investigating the case.</div></div>
+            <div class="row"><span class="lab">你的答案</span>
+              <div class="yours bad">（未作答）</div></div>
+            <div class="row"><span class="lab">正确答案</span>
+              <div class="right">The police are investigating the case.</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><b><em>police</em> 永远是复数</b>，谓语用 <em>are</em>。同类：<em>people / cattle</em> 也是复数。这个知识点你不熟、直接没答，属于「主谓一致 12 条」里集体名词的延伸特例，需单点补。</p>
+            </div>
+            <div class="tags">
+              <span class="tg new">新：police 是复数（are）</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">15</span><span class="tag">纠错</span>
+            <span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><span class="lab">原题</span>
+              <div class="orig">Physics are my favourite subject.</div></div>
+            <div class="row"><span class="lab">你的答案</span>
+              <div class="yours ok">Physics is my favourite subject.</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">改对了。学科名（<em>physics / mathematics / economics</em>）虽以 -s 结尾，但<b>作单数</b>，用 <em>is</em>。错因表述正确。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="note">
+        <b>这份报告怎么用：</b>先读右侧「核心结论」和「三条重点」，再回头看错题。
+        最该停下来想的是那个数字——<b>你勾了「查过主语单复数」，但 7 道主谓一致的题还是错的</b>。勾选动作本身已经失效。
+      </div>
+
+    </main>
+
+    <!-- ================= 侧栏 ================= -->
+    <aside>
+      <div class="box">
+        <h3>成绩分解</h3>
+        <div class="in">
+          <div class="kpi"><span>一、中译英（产出）</span><span class="hl">1 / 10</span></div>
+          <div class="kpi"><span>二、纠错</span><span>2 / 5</span></div>
+          <div class="kpi"><span>总分</span><span class="hl">3 / 15（20%）</span></div>
+          <div class="kpi"><span>对比：卷 I</span><span>9.5 / 15（63%）</span></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>核心结论</h3>
+        <div class="in">
+          <p><b>去掉选择题后，产出层彻底崩了。</b>卷 I 识别 8/10，卷 II 纯产出却只有 3/15。</p>
+          <p>最致命的是 <span class="hl">自查勾选无效</span>：10 道中译英你全勾了「查过主语单复数」，但其中 7 题主谓一致仍然错（01/04/05/07/08/09/10）。</p>
+          <p>结论很直接：<b>你不是不知道规则，是勾完没有真回头读一遍句子。</b></p>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>自查有效性统计</h3>
+        <div class="in">
+          <div class="kpi"><span>勾「查过主语」题数</span><span>10</span></div>
+          <div class="kpi"><span>实际有主谓错误</span><span class="hl">7</span></div>
+          <div class="kpi"><span>自查真正拦住错误</span><span class="hl">0</span></div>
+          <p style="margin-top:10px;color:var(--red)">自查有效率 = 0%。这比「不知道规则」更麻烦，因为它给了你「我已经查过」的假安全感。</p>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>三条重点（只记这三条）</h3>
+        <div class="in">
+          <ul>
+            <li><b>写完必须真正读一遍，重点是找谓语。</b>缺谓语（第 07 题）、谓语单复数（第 01/04/05/09/10 题）是你最密集的错。读的时候先问：这句话的动词是什么？单复数对不对？</li>
+            <li><b>句子里一定要有谓语动词。</b><em>responsible / in here</em> 都不是动词。形容词和副词不能撑起一个句子。</li>
+            <li><b>纠错只改错的那一处，不许改原意。</b>第 13 题把「都不对」改成「都对」，直接 0 分。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>缺陷清单（按严重度）</h3>
+        <div class="in">
+          <ul>
+            <li><span class="hl">① 自查无效（0 命中）</span><br>勾完不真看，是最根上的问题。</li>
+            <li><span class="hl">② 漏谓语 / 谓语动词缺失</span><br>第 07 题整句没动词。</li>
+            <li><span class="hl">③ 主谓一致产出未激活</span><br>each / the number of / percent of / there be / neither of 全都识别过、全都写错。</li>
+            <li>④ 词义与拼写<br>library card、on campus、forty、reasonable 等。</li>
+            <li>⑤ 纠错改原意<br>第 13 题。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>是否进入 P2</h3>
+        <div class="in">
+          <p><b>不进 P2。</b></p>
+          <p>P1 门槛（中译英 8/10、纠错 4/5、自查有效）<b>三条一条都没达标</b>。</p>
+          <p>下一轮<b>不出新卷</b>，先做两件事：① 明天起做 review.md 到期复现题；② 我针对「主谓一致产出」单独补一组<b>只写动词/谓语</b>的单点题，先把「写句子先定谓语」练成条件反射。</p>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>下一步出题方向</h3>
+        <div class="in">
+          <ul>
+            <li><b>单点「谓语填空」</b>：只给主语和中文，让你写正确谓语（不给整句，逼你先定动词）。</li>
+            <li><b>纠错改为「只圈动词」</b>：先只判断谓语对错，不要求写完整句，降低负担、聚焦动词。</li>
+            <li><b>自查项改成「写出这句话的谓语是哪个」</b>：把勾选变成必须写实词，否则还会空勾。</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+</div>
+</body>
+</html>

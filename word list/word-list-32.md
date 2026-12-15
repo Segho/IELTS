@@ -1,0 +1,78 @@
+# Word List 32
+
+> 《雅思词汇词根+联想记忆法（乱序便携版）》 ｜ 本单元 72 词 ｜ 单词后的 * 为原表标记
+
+| # | 单词 | 音标 | 释义 |
+| --- | --- | --- | --- |
+| 1 | involve* | /ɪnˈvɔlv/ | vt. 使卷入，使参与；牵涉，陷入，连累；包含，含有 |
+| 2 | dairy | /ˈdeərɪ/ | n. 奶制品；乳品店 a. 乳制品的 |
+| 3 | confirm* | /kənˈfɜːm/ | vt. 证实，确定；肯定；批准，使有效 |
+| 4 | hinge* | /hɪndʒ/ | n. 合叶；铰链 v. 依……而定 |
+| 5 | hurricane | /ˈhʌrɪkən/ | n. 飓风 |
+| 6 | subsidise* | {ˈsʌbsɪdaɪz} | vt. 津贴，资助 |
+| 7 | stain | /steɪn/ | vt. 染污；给……着色 n. 污点 |
+| 8 | unload* | /ˌʌnˈləud/ | v. 从……卸下货物；摆脱 |
+| 9 | conversion | /kənˈvɜːʃn/ | n. 转化；转变，变换；兑换；改变信仰，皈依 |
+| 10 | irrelevant* | /ɪˈreləvənt/ | a. 不相关的；离题的 |
+| 11 | thrill | /θrɪl/ | v. （使）非常激动；（使）发抖 |
+| 12 | trial* | /ˈtraɪəl/ | n. 审讯；试验 a. 试验性的 |
+| 13 | extol* | /ɪkˈstəul/ | vt. 赞颂，赞美，颂扬 |
+| 14 | albeit | /ˌɔːlˈbiːɪt/ | conj. 虽然，尽管 |
+| 15 | obstacle | /ˈɔbstəkl/ | n. 障碍，妨碍物，干扰 |
+| 16 | meagre | /ˈmiːgə(r)/ | a. 少量的，粗劣的 |
+| 17 | precipitation | /prɪˌsɪpɪˈteɪʃn/ | n. 降雨（量），降水（量）；仓促，急躁； [化]沉淀作用 |
+| 18 | precarious | /prɪˈkeərɪəs/ | a. 不安全的，充满危险的；不牢靠的，不稳固的 |
+| 19 | autonomy | [ɔːˈtɒnəmi] | n. 自治，自治权；人身自由，自主权 |
+| 20 | credibility | [ˌkredəˈbɪləti] | n. 可信性，可靠性 |
+| 21 | onslaught | /ˈɔnslɔːt/ | n. 猛攻，猛袭 |
+| 22 | curtail | /kɜːˈteɪl/ | vt. 缩短，消减；剥夺 |
+| 23 | correlation | [ˌkɒrəˈleɪʃn] | n. 相互关系，相关（性） |
+| 24 | afflicting | [əˈflɪktɪŋ] | a. 痛苦的 |
+| 25 | simulation | [ˌsɪmjuˈleɪʃn] | n. 假装；模拟 |
+| 26 | incongruous | /ɪnˈkɔŋgruəs/ | a. 不协调的，不一致的；不适宜的 |
+| 27 | remuneration | [rɪˌmjuːnəˈreɪʃn] | n. 报酬 |
+| 28 | intermix | /ˌɪntəˈmɪks/ | v. 混入，混杂 |
+| 29 | paramount | /ˈpærəmaunt/ | a. 最重要的，决定性的 n. 最高统治者 |
+| 30 | hypnotic | [hɪpˈnɒtɪk] | a. 催眠的 n. 催眠药 |
+| 31 | suffice | /səˈfaɪs/ | v. （使）满足，（使）满意；足够 |
+| 32 | technician | /tekˈnɪʃn/ | n. 技术员，技师 |
+| 33 | apart | /əˈpɑːt/ | ad. 相间隔；分离；除去 a. 分离的 |
+| 34 | mainstream* | [ˈmeɪnstriːm] | n. 主要倾向，主要趋势，主流；主流派爵士乐（介乎传统与现代之间者） a. 主流的 |
+| 35 | flush | /flʌʃ/ | v. 冲洗，清除；（使）发红；（使）脸红；奔流 n. 脸红，红光 a. 齐平的，同高的 |
+| 36 | stir | /stɜː(r)/ | v./n. 搅动；摇动；激动 |
+| 37 | odd | /ɔd/ | a. 奇特的；临时的；奇数的 |
+| 38 | inject | /ɪnˈdʒekt/ | vt. 注射；注入，灌输 |
+| 39 | demand* | /dɪˈmɑːnd/ | n. 要求；需求（量） v. 需求；需要；询问 |
+| 40 | unsatisfactory* | [ˌʌnˌsætɪsˈfæktəri] | a. 不能令人满意的 |
+| 41 | grid* | /grɪd/ | n. 格子，栅格；地图上的坐标方向；输电网，煤气输送网 |
+| 42 | aeroplane | /ˈeərəpleɪn/ | n. 飞机 |
+| 43 | controversial | /ˌkɔntrəˈvɜːʃl/ | a. 争论的 |
+| 44 | wagon* | /ˈwægən/ | n. 四轮马车；大篷车 |
+| 45 | reputation* | /ˌrepjuˈteɪʃn/ | n. 名誉，名声 |
+| 46 | tag | /tæg/ | n. 标签；附加语 v. 跟随；给……加标签；添加 |
+| 47 | excursion | /ɪkˈskɜːʃn/ | n. 远足，短途旅游；[物] 偏移，漂移 |
+| 48 | dizzy | /ˈdɪzɪ/ | a. 头晕目眩的，眩晕的；（使）人头晕的 |
+| 49 | immune | /ɪˈmjuːn/ | a. 免疫的，有免疫力的；有抵抗力的；不受影响的；免除的，免除惩罚的，豁免的 |
+| 50 | carve | /kɑːv/ | v. 切；雕刻 |
+| 51 | canoe* | /kəˈnuː/ | n. 独木舟 |
+| 52 | geology | /dʒɪˈɔlədʒɪ/ | n. 地质学；地质概况 |
+| 53 | directory | [dəˈrektəri] | n. 人名地址录；（电话）号码簿 |
+| 54 | mall | /mɔːl/ | n. 购物中心 |
+| 55 | vital* | /ˈvaɪtl/ | a. 生死攸关的；极其重要的；有生命力的 |
+| 56 | droplet | [ˈdrɒplət] | n. 小滴 |
+| 57 | reveal* | /rɪˈviːl/ | vt. 揭露；泄露；展现 |
+| 58 | visible* | /ˈvɪzəbl/ | a. 可见的，看得见的；有形的；明显的，显而易见的 |
+| 59 | conference | /ˈkɔnfərəns/ | n. （正式）会议 |
+| 60 | cholesterol | /kəˈlestərɔl/ | n. 胆固醇 |
+| 61 | cube | /kjuːb/ | n. 立方形；立方 |
+| 62 | construct* | /kənˈstrʌkt/ | vt. 建造；构思，构筑；创立 {ˈkɒnstrʌkt} n. 构想，观念 |
+| 63 | calcium | /ˈkælsɪəm/ | n. 钙 |
+| 64 | interval | /ˈɪntəvl/ | n. 间隔，幕间休息；间距 |
+| 65 | advent* | /ˈædvənt/ | n. 到来；出现 |
+| 66 | aggressiveness* | [əˈɡresɪvnəs] | n. 侵略；争斗；攻击 |
+| 67 | category | /ˈkætəgərɪ/ | n. 种类；类别；范畴 |
+| 68 | fault | /fɔːlt/ | n. 缺点，瑕疵，毛病 |
+| 69 | confusion | /kənˈfjuːʒn/ | n. 困惑，糊涂；混淆；混乱，杂乱，无秩序状态，骚乱 |
+| 70 | wrinkle | /ˈrɪŋkl/ | n. 皱纹 v. （使）起皱纹 |
+| 71 | huddle | /ˈhʌdl/ | vi. 聚焦在一起 n. 杂乱的一堆；拥挤 |
+| 72 | clash* | /klæʃ/ | v. 发生冲突；不协调；砰地相撞，发出刺耳的撞击声 n. 冲突；不协调；（金属等的）刺耳的撞击声 |

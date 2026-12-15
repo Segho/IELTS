@@ -52,11 +52,16 @@
   .yours.ok{border-left-color:var(--accent);background:var(--accent-soft);}
   .yours.half{border-left-color:var(--amber);background:var(--amber-soft);}
   .right{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px;background:var(--accent-soft);border-left:2px solid var(--accent);padding:6px 10px;color:#20443A;}
+  .orig{font-size:14.5px;background:#FAF9F6;border-left:2px solid var(--line);padding:8px 12px;}
+  .para{font-size:14.5px;background:#FAF9F6;border-left:2px solid var(--line);padding:8px 12px;line-height:1.75;}
+  .err{color:var(--red);text-decoration:line-through;}
+  .fix{color:var(--accent);font-weight:700;}
   .ana{font-size:14.5px;margin:0 0 7px;}
   .ana:last-child{margin-bottom:0;}
   .ana b{color:var(--red);}
   .ana em{font-style:normal;background:#F0EEE7;padding:1px 5px;font-family:ui-monospace,Consolas,monospace;font-size:13.5px;}
   .ana .fix{color:var(--accent);font-weight:700;}
+  .ana b.ok{color:var(--accent);}
   .chk{font-size:12.5px;color:var(--muted);margin-top:4px;background:#FAF9F6;padding:4px 10px;border-left:2px solid var(--line);}
   aside .box{border:1px solid var(--line);background:#fff;margin-bottom:14px;}
   aside .box h3{margin:0;padding:11px 16px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--line);background:#FAF9F6;}
@@ -337,17 +342,22 @@
         <div class="card">
           <div class="card-top"><span class="qno">19</span><span class="tag">段落改错</span><span class="verdict v-bad">2 / 5</span></div>
           <div class="body">
-            <div class="row"><span class="lab">你的修改</span><div class="yours bad">I have good news for you. Last week I visited <b>an</b> university in Shanghai. …The teacher gave me <b>many advice</b>… I also received information… All the <b>furniture</b> in the library are new. I think <b>these information</b> will help you.</div></div>
+            <div class="row"><span class="lab">原段</span>
+              <div class="para">I have a good news for you. Last week I visited a university in Shanghai. It is a modern university with a long history. The teacher gave me many advices about how to apply. I also received an information about the scholarship. All the furnitures in the library are new. I think these informations will help you. Please write back soon.</div>
+            </div>
+            <div class="row"><span class="lab">你的修改</span>
+              <div class="yours">I have <span class="fix">good news</span> for you. Last week I visited <del class="err">an university</del> in Shanghai. It is a modern university with a long history. The teacher gave me <del class="err">many advice</del> about how to apply. I also received <span class="fix">information</span> about the scholarship. All the <span class="fix">furniture</span> in the library are new. I think <del class="err">these information</del> will help you. Please write back soon.</div>
+            </div>
             <div class="row"><span class="lab">五处答案</span>
-              <div class="right">① a good news → good news<br>② many advices → a lot of advice<br>③ an information → information<br>④ furnitures → furniture<br>⑤ these informations → this information</div>
+              <div class="right">① <del class="err">a good news</del> → <span class="fix">good news</span><br>② <del class="err">many advices</del> → <span class="fix">a lot of advice</span><br>③ <del class="err">an information</del> → <span class="fix">information</span><br>④ <del class="err">furnitures</del> → <span class="fix">furniture</span><br>⑤ <del class="err">these informations</del> → <span class="fix">this information</span></div>
             </div>
             <div class="row"><span class="lab">逐处判定</span>
-              <p class="ana"><b>① 改对</b>（删掉 a）。</p>
-              <p class="ana"><b>② 没改对。</b>只删了 <em>s</em>，<em>many</em> 还在。应为 <em>much / a lot of advice</em>。</p>
-              <p class="ana"><b>③ 改对</b>（删掉 an）。</p>
-              <p class="ana"><b>④ 改对</b>（furnitures → furniture）。</p>
-              <p class="ana"><b>⑤ 没改对。</b>只删了 <em>s</em>，<em>these</em> 还在。应为 <em>this information</em>。</p>
-              <p class="ana"><b>额外：把对的改错了。</b>原文 <em>a university</em> 本来正确，你改成了 <em>an university</em>。</p>
+              <p class="ana"><b class="ok">① 改对</b>（删掉 a）。</p>
+              <p class="ana"><b>② 没改对。</b>只删了 <em>s</em>，<em>many</em> 还在。应为 <span class="fix">much / a lot of advice</span>。</p>
+              <p class="ana"><b class="ok">③ 改对</b>（删掉 an）。</p>
+              <p class="ana"><b class="ok">④ 改对</b>（<span class="fix">furnitures → furniture</span>）。</p>
+              <p class="ana"><b>⑤ 没改对。</b>只删了 <em>s</em>，<em>these</em> 还在。应为 <span class="fix">this information</span>。</p>
+              <p class="ana"><b>额外：把对的改错了。</b>原文 <span class="fix">a university</span> 本来正确，你改成了 <del class="err">an university</del>。</p>
             </div>
             <div class="row"><span class="lab">扣分明细</span>
               <div class="chk">改对 3 处（3 分）－ 引入 1 处新错（−1 分）＝ 2 分</div>

@@ -138,6 +138,20 @@ def check_content(path: Path, html: str) -> list[str]:
     return errs, warns
 
 
+def check_analysis(html: str) -> list[str]:
+    """解析报告：每张题卡必须带原题（stem / q-cn / para / orig 之一）。"""
+    errs = []
+    markers = ('class="stem"', 'class="q-cn"', 'class="para"', 'class="orig"')
+    starts = [m.start() for m in re.finditer(r'<div class="card">', html)]
+    if not starts:
+        return ['解析里找不到题目卡片（<div class="card">），无法核对原题']
+    for i, s in enumerate(starts):
+        e = starts[i + 1] if i + 1 < len(starts) else len(html)
+        if not any(m in html[s:e] for m in markers):
+            errs.append(f'第 {i + 1} 张卡片缺少原题（需含 stem / q-cn / para / orig 之一）')
+    return errs
+
+
 def check(path: Path) -> bool:
     print(f"\n=== {rel(path)} ===")
     if not path.is_file():
@@ -148,7 +162,8 @@ def check(path: Path) -> bool:
     errs = check_location(path)
 
     if "解析" in path.stem:
-        print("  解析报告：只做路径检查")
+        print("  解析报告：路径 + 原题完整性")
+        errs += check_analysis(html)
         warns = []
     else:
         e, warns = check_content(path, html)

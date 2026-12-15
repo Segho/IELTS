@@ -52,11 +52,18 @@
   .yours.ok{border-left-color:var(--accent);background:var(--accent-soft);}
   .yours.half{border-left-color:var(--amber);background:var(--amber-soft);}
   .right{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px;background:var(--accent-soft);border-left:2px solid var(--accent);padding:6px 10px;color:#20443A;}
+  .orig{font-size:14.5px;background:#FAF9F6;border-left:2px solid var(--line);padding:8px 12px;}
+  .orig p{margin:0 0 8px;}
+  .orig p:last-child{margin-bottom:0;}
+  .para{font-size:14.5px;background:#FAF9F6;border-left:2px solid var(--line);padding:8px 12px;line-height:1.75;}
+  .err{color:var(--red);text-decoration:line-through;}
+  .fix{color:var(--accent);font-weight:700;}
   .ana{font-size:14.5px;margin:0 0 6px;}
   .ana:last-child{margin-bottom:0;}
   .ana b{color:var(--red);}
   .ana em{font-style:normal;background:#F0EEE7;padding:1px 5px;font-family:ui-monospace,Consolas,monospace;font-size:13.5px;}
   .ana .fix{color:var(--accent);font-weight:700;}
+  .ana b.ok{color:var(--accent);}
   .chk{font-size:12.5px;color:var(--muted);margin-top:3px;background:#FAF9F6;padding:4px 10px;border-left:2px solid var(--line);}
   aside .box{border:1px solid var(--line);background:#fff;margin-bottom:14px;}
   aside .box h3{margin:0;padding:11px 16px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--line);background:#FAF9F6;}
@@ -100,7 +107,17 @@
         <div class="card">
           <div class="card-top"><span class="qno">01–05</span><span class="tag">时态判断</span><span class="verdict v-ok">全对</span></div>
           <div class="body">
+            <div class="row"><span class="lab">原题</span>
+              <div class="orig">
+                <p><b>01</b> I ______ in Beijing for ten years, and I still live here.<br>A. lived　B. have lived　C. had lived　D. live</p>
+                <p><b>02</b> When I arrived at the station, the train ______.<br>A. has left　B. had left　C. left　D. leaves</p>
+                <p><b>03</b> He said he ______ the book the week before.<br>A. has read　B. had read　C. reads　D. will read</p>
+                <p><b>04</b> Look! The children ______ football in the yard.<br>A. play　B. played　C. are playing　D. have played</p>
+                <p><b>05</b> By the end of last month, they ______ three reports.<br>A. finished　B. have finished　C. had finished　D. finish</p>
+              </div>
+            </div>
             <div class="row"><span class="lab">你的答案</span><div class="yours ok">1 B　2 B　3 B　4 C　5 C</div></div>
+            <div class="row"><span class="lab">正确答案</span><div class="right">01 B　02 B　03 B　04 C　05 C</div></div>
             <div class="row"><span class="lab">逐题</span>
               <p class="ana"><b>01</b> <em>for ten years + still live</em> → <em>have lived</em> ✓ 理由写「have done 完成时」正确。</p>
               <p class="ana"><b>02</b> <em>arrived</em> 是过去参照点，火车更早走 → <em>had left</em> ✓。</p>
@@ -304,16 +321,22 @@
         <div class="card">
           <div class="card-top"><span class="qno">20</span><span class="tag">段落改错</span><span class="verdict v-bad">2 / 6</span></div>
           <div class="body">
+            <div class="row"><span class="lab">原段</span>
+              <div class="para">Last year I visit my uncle in Shanghai. He has lived there for twenty years. When I arrived, he waited for me at the station. He told me that he will take me to the Bund the next day. We go there by taxi and spend the whole afternoon. Since then, I have never forget that trip. I am planning to go back next summer.</div>
+            </div>
+            <div class="row"><span class="lab">你的修改</span>
+              <div class="yours">Last year I <span class="fix">visited</span> my uncle in Shanghai. He has lived there for twenty years. When I arrived, he <del class="err">had waited</del> for me at the station. He told me that he <del class="err">will take</del> me to the Bund the next day. We <del class="err">go</del> there by taxi and <span class="fix">spent</span> the whole afternoon. Since then, I <del class="err">had never forget</del> that trip. I am planning to go back next summer.</div>
+            </div>
             <div class="row"><span class="lab">六处答案</span>
-              <div class="right">① visit → visited　② waited → <b>was waiting</b>　③ will take → <b>would take</b><br>④ go → <b>went</b>　⑤ spend → spent　⑥ forget → <b>forgotten</b></div>
+              <div class="right">① <del class="err">visit</del> → <span class="fix">visited</span>　② <del class="err">waited</del> → <span class="fix">was waiting</span><br>③ <del class="err">will take</del> → <span class="fix">would take</span>　④ <del class="err">go</del> → <span class="fix">went</span>　⑤ <del class="err">spend</del> → <span class="fix">spent</span><br>⑥ <del class="err">forget</del> → <span class="fix">have never forgotten</span></div>
             </div>
             <div class="row"><span class="lab">逐处判定</span>
-              <p class="ana"><b>① 改对</b> <em>visit → visited</em>。</p>
-              <p class="ana"><b>② 改错</b> 你写 <em>had waited</em>，应为 <em>was waiting</em>。他到站时我正在等 → 过去进行，不是过去完成。</p>
-              <p class="ana"><b>③ 没改</b> <em>he will take</em> 还在，应为 <em>he would take</em>（时态呼应）。</p>
-              <p class="ana"><b>④ 没改</b> <em>We go there</em> 还在，应为 <em>went</em>。</p>
-              <p class="ana"><b>⑤ 改对</b> <em>spend → spent</em>。</p>
-              <p class="ana"><b>⑥ 改错</b> 你写 <em>had never forget</em>，<b>三重错</b>：时态应现在完成、动词要过去分词、<em>had</em> 位置也不对。正确是 <em>have never forgotten</em>。</p>
+              <p class="ana"><b class="ok">① 改对</b> <span class="fix">visit → visited</span>。</p>
+              <p class="ana"><b>② 改错</b> 你写 <del class="err">had waited</del>，应为 <span class="fix">was waiting</span>。他到站时我正在等 → 过去进行，不是过去完成。</p>
+              <p class="ana"><b>③ 没改</b> <del class="err">he will take</del> 还在，应为 <span class="fix">he would take</span>（时态呼应）。</p>
+              <p class="ana"><b>④ 没改</b> <del class="err">We go there</del> 还在，应为 <span class="fix">We went there</span>。</p>
+              <p class="ana"><b class="ok">⑤ 改对</b> <span class="fix">spend → spent</span>。</p>
+              <p class="ana"><b>⑥ 改错</b> 你写 <del class="err">had never forget</del>，<b>三重错</b>：时态应现在完成、动词要过去分词、<em>had</em> 位置也不对。正确是 <span class="fix">have never forgotten</span>。</p>
             </div>
             <div class="row"><span class="lab">计分</span>
               <div class="chk">改对 2 处 = 2 分；未引入全新错误（原文那两处本来就是错的），不额外扣分</div>

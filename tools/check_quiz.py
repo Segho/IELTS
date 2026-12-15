@@ -148,7 +148,7 @@ def check_analysis(html: str) -> list[str]:
     for i, s in enumerate(starts):
         e = starts[i + 1] if i + 1 < len(starts) else len(html)
         if not any(m in html[s:e] for m in markers):
-            errs.append(f'第 {i + 1} 张卡片缺少原题（需含 stem / q-cn / para / orig 之一）')
+            errs.append(f'第 {i + 1} 张卡片缺少题干/原段（需含 stem / q-cn / para / orig 之一）')
     return errs
 
 

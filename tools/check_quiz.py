@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""出卷自检脚本。
+
+用法：
+    python tools/check_quiz.py quiz/X-补丁/可数性与a-an/可数性与a-an-1.html
+    python tools/check_quiz.py --all          # 检查 quiz/ 下所有卷
+
+它只做机械判断，不做教学判断。教学规则见 README 第五节。
+解析报告（*解析.html）只做轻量检查，不出题量类结论。
+"""
+
+import argparse
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+QUIZ = ROOT / "quiz"
+
+ANSWER_LEAK = ["参考答案", "正确答案", "标准答案", "答案：", "解析："]
+TOPIC_MIN_RATIO = 0.40          # 单一考点最多占 40%
+TRANSLATION_MIN_RATIO = 1 / 3   # 中译英不低于 1/3
+MIN_QUESTIONS = 15
+
+# 已结案的历史卷不追溯（2026-12-15 之前出的卷）
+GRANDFATHERED = (
+    "P1-骨架&主谓一致",
+    "D-诊断/综合诊断-1",
+)
+
+
+def rel(p: Path) -> str:
+    try:
+        return str(p.relative_to(ROOT))
+    except ValueError:
+        return str(p)
+
+
+def check_location(path: Path) -> list[str]:
+    errs = []
+    try:
+        parts = path.relative_to(QUIZ).parts
+    except ValueError:
+        return [f"不在 quiz/ 目录下：{rel(path)}"]
+
+    if len(parts) < 2:
+        errs.append("卷必须放在子目录里，不能直接躺在 quiz/ 下")
+        return errs
+
+    folder = parts[0]
+    ok = re.match(r"^P\d+-.+", folder) or folder in ("X-补丁", "D-诊断")
+    if not ok:
+        errs.append(f"目录名不合规：{folder}（只允许 P{{n}}-名称 / X-补丁 / D-诊断）")
+    if folder == "X-补丁" and len(parts) < 3:
+        errs.append("X-补丁 下必须再有一层主题目录，例如 X-补丁/可数性与a-an/")
+    if folder == "D-诊断" and len(parts) > 2:
+        errs.append("D-诊断 下不要再建子目录，体检卷直接放平")
+
+    name = path.stem
+    if not re.search(r"-\d+$", name) and not re.search(r"-\d+解析$", name):
+        errs.append(f"卷次必须用阿拉伯数字：{path.name}（形如 名称-1.html / 名称-1解析.html）")
+    if re.search(r"-[IVXLCDM]+(解析)?$", name):
+        errs.append(f"检测到罗马数字卷次：{path.name}")
+    return errs
+
+
+def split_sections(html: str) -> list[tuple[str, str]]:
+    """返回 [(section 标题, section 正文)]。"""
+    out = []
+    for m in re.finditer(r"<section>(.*?)</section>", html, re.S):
+        body = m.group(1)
+        h = re.search(r"<h2[^>]*>(.*?)</h2>", body, re.S)
+        title = re.sub(r"<[^>]+>", "", h.group(1)).strip() if h else "（无标题）"
+        out.append((title, body))
+    return out
+
+
+def check_content(path: Path, html: str) -> list[str]:
+    errs, warns = [], []
+
+    sections = split_sections(html)
+    total = len(re.findall(r'data-q="', html))
+    if total < MIN_QUESTIONS:
+        errs.append(f"题量不足：{total} 题（下限 {MIN_QUESTIONS}）")
+    if not sections:
+        errs.append("找不到 <section> 结构，无法校验题型分布")
+
+    # 中译英占比
+    trans = 0
+    for title, body in sections:
+        if "中译英" in title or "翻译" in title:
+            trans += len(re.findall(r'data-q="', body))
+    if total:
+        ratio = trans / total
+        if ratio < TRANSLATION_MIN_RATIO - 1e-9:
+            errs.append(
+                f"中译英占比不足：{trans}/{total} = {ratio:.0%}（要求 ≥33%）"
+            )
+
+    # 考点集中度（依赖 data-topic）；补丁卷与诊断卷天然只考一个主题，豁免
+    folder = path.relative_to(QUIZ).parts[0]
+    exempt_topic = folder in ("X-补丁", "D-诊断")
+    topics = re.findall(r'data-topic="([^"]+)"', html)
+    if exempt_topic:
+        warns.append("补丁/诊断卷：豁免「单一考点 ≤40%」校验")
+    elif not topics:
+        warns.append("没有 data-topic 属性，无法校验「单一考点 ≤40%」。P 主干卷必须补上")
+    elif total:
+        from collections import Counter
+        top, cnt = Counter(topics).most_common(1)[0]
+        if cnt / total > TOPIC_MIN_RATIO:
+            errs.append(
+                f"考点过于集中：「{top}」占 {cnt}/{total} = {cnt/total:.0%}（上限 40%）"
+            )
+        if len(topics) != total:
+            warns.append(f"data-topic 数量 {len(topics)} 与题数 {total} 不一致，有题没标考点")
+
+    # 答案泄漏
+    for kw in ANSWER_LEAK:
+        if kw in html:
+            errs.append(f"页面疑似泄漏答案：出现「{kw}」")
+
+    # 外部依赖
+    if re.search(r"<script[^>]+src=", html) or re.search(r"<link[^>]+href=[\"']https?:", html):
+        errs.append("存在外部脚本或样式引用，必须离线可用")
+    if re.search(r"@import\s+url\(\s*[\"']?https?:", html):
+        errs.append("样式里有 @import 外链，必须离线可用")
+
+    # 必备功能
+    for kw, msg in [
+        ("localStorage", "缺少本地保存（localStorage）"),
+        ("复制答案", "缺少「复制答案」按钮"),
+        ("清空", "缺少「清空」按钮"),
+    ]:
+        if kw not in html:
+            warns.append(msg)
+
+    return errs, warns
+
+
+def check(path: Path) -> bool:
+    print(f"\n=== {rel(path)} ===")
+    if not path.is_file():
+        print("  [FAIL] 文件不存在")
+        return False
+
+    html = path.read_text(encoding="utf-8", errors="replace")
+    errs = check_location(path)
+
+    if "解析" in path.stem:
+        print("  解析报告：只做路径检查")
+        warns = []
+    else:
+        e, warns = check_content(path, html)
+        errs += e
+
+    posix = path.as_posix()
+    if any(("quiz/" + g) in posix for g in GRANDFATHERED):
+        warns = [f"历史卷不追溯 · {m}" for m in errs] + warns
+        errs = []
+
+    for m in errs:
+        print(f"  [FAIL] {m}")
+    for m in warns:
+        print(f"  [WARN] {m}")
+    if not errs:
+        print("  [PASS] 机械检查全部通过")
+    return not errs
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="出卷自检")
+    ap.add_argument("files", nargs="*", help="要检查的 html 路径")
+    ap.add_argument("--all", action="store_true", help="检查 quiz/ 下全部卷")
+    args = ap.parse_args()
+
+    if args.all:
+        targets = sorted(QUIZ.rglob("*.html"))
+    elif args.files:
+        targets = [Path(f).resolve() for f in args.files]
+    else:
+        ap.print_help()
+        return 2
+
+    if not targets:
+        print("没有找到要检查的文件")
+        return 2
+
+    ok = True
+    for p in targets:
+        if not check(p):
+            ok = False
+    print("\n" + ("全部通过" if ok else "存在未通过项，请按 [FAIL] 逐条修正"))
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>可数性与 a/an · 卷 1 解析</title>
+<style>
+  :root{
+    --paper:#F4F2ED; --ink:#1A1A18; --muted:#6B6862; --line:#D8D4CA;
+    --accent:#1F5C4A; --accent-soft:#E4EDE9; --red:#9B3A2E; --red-soft:#F5E7E4;
+    --amber:#8A5A2B; --amber-soft:#F6EEE1;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1160px;margin:0 auto;padding:40px 22px 80px;}
+  header{border-bottom:2px solid var(--ink);padding-bottom:22px;margin-bottom:28px;}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px;}
+  h1{font-size:30px;line-height:1.25;margin:0 0 10px;font-weight:700;letter-spacing:-.01em;}
+  .sub{color:var(--muted);font-size:14px;margin:0;}
+  .cols{display:grid;grid-template-columns:1fr;gap:34px;}
+  @media (min-width:1000px){
+    .cols{grid-template-columns:minmax(0,1fr) 330px;align-items:start;}
+    aside{position:sticky;top:24px;}
+  }
+  .score{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:34px;}
+  .score div{background:#fff;padding:16px 12px;text-align:center;}
+  .score .n{font-size:24px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums;}
+  .score .l{font-size:12px;color:var(--muted);margin-top:4px;}
+  .score .big .n{color:var(--accent);}
+  @media (max-width:600px){ .score{grid-template-columns:repeat(2,1fr);} }
+  section{margin-top:40px;}
+  h2{font-size:17px;margin:0 0 18px;display:flex;align-items:baseline;gap:12px;font-weight:700;}
+  .idx{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:0 0 26px;background:var(--ink);color:var(--paper);font-size:13px;line-height:1;}
+  .card{border:1px solid var(--line);background:#fff;margin-bottom:14px;}
+  .card-top{display:flex;align-items:center;gap:10px;padding:9px 16px;border-bottom:1px solid var(--line);background:#FAF9F6;}
+  .qno{font-size:12px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:.05em;}
+  .tag{font-size:11px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);}
+  .verdict{margin-left:auto;font-size:12px;font-weight:700;padding:3px 10px;}
+  .v-ok{background:var(--accent-soft);color:var(--accent);}
+  .v-bad{background:var(--red-soft);color:var(--red);}
+  .v-half{background:var(--amber-soft);color:var(--amber);}
+  .body{padding:14px 18px 16px;}
+  .row{margin:0 0 10px;}
+  .lab{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;display:block;margin-bottom:3px;}
+  .q-cn{font-size:15.5px;margin:0;}
+  .stem{font-size:15px;background:#FAF9F6;border-left:2px solid var(--line);padding:6px 10px;}
+  .yours{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px;background:#FAF9F6;border-left:2px solid var(--line);padding:6px 10px;}
+  .yours.bad{border-left-color:var(--red);background:var(--red-soft);}
+  .yours.ok{border-left-color:var(--accent);background:var(--accent-soft);}
+  .yours.half{border-left-color:var(--amber);background:var(--amber-soft);}
+  .right{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px;background:var(--accent-soft);border-left:2px solid var(--accent);padding:6px 10px;color:#20443A;}
+  .ana{font-size:14.5px;margin:0 0 7px;}
+  .ana:last-child{margin-bottom:0;}
+  .ana b{color:var(--red);}
+  .ana em{font-style:normal;background:#F0EEE7;padding:1px 5px;font-family:ui-monospace,Consolas,monospace;font-size:13.5px;}
+  .ana .fix{color:var(--accent);font-weight:700;}
+  .chk{font-size:12.5px;color:var(--muted);margin-top:4px;background:#FAF9F6;padding:4px 10px;border-left:2px solid var(--line);}
+  aside .box{border:1px solid var(--line);background:#fff;margin-bottom:14px;}
+  aside .box h3{margin:0;padding:11px 16px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--line);background:#FAF9F6;}
+  aside .box .in{padding:14px 16px;font-size:14px;}
+  aside .box .in p{margin:0 0 9px;}
+  aside .box .in p:last-child{margin-bottom:0;}
+  aside ul{margin:0;padding-left:18px;}
+  aside li{margin-bottom:7px;font-size:14px;}
+  aside li:last-child{margin-bottom:0;}
+  .kpi{display:flex;justify-content:space-between;font-size:13.5px;padding:5px 0;border-bottom:1px dotted var(--line);}
+  .kpi:last-child{border-bottom:0;}
+  .kpi span:last-child{font-variant-numeric:tabular-nums;font-weight:700;}
+  .hl{color:var(--red);font-weight:700;}
+  .hl2{color:var(--accent);font-weight:700;}
+  .note{margin-top:30px;padding:16px 18px;background:var(--accent-soft);border-left:3px solid var(--accent);font-size:14px;color:#20443A;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">X-补丁 · 可数性与 a/an · 卷 1 · 解析</div>
+    <h1>规则会了，计数结构没跟上</h1>
+    <p class="sub">19 题 · 14.5 / 23（63%）· 不追加第 2 卷，转复现条目后回 P2</p>
+  </header>
+
+  <div class="score">
+    <div class="big"><div class="n">14.5</div><div class="l">总分 / 23</div></div>
+    <div><div class="n">4 / 5</div><div class="l">一、选择</div></div>
+    <div><div class="n">3 / 5</div><div class="l">二、填空</div></div>
+    <div><div class="n">5.5 / 8</div><div class="l">三、中译英</div></div>
+    <div><div class="n">2 / 5</div><div class="l">四、段落改错</div></div>
+  </div>
+
+  <div class="cols">
+    <main>
+
+      <section>
+        <h2><span class="idx">一</span>选择（4 / 5）</h2>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">01</span><span class="tag">a/an</span><span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">She is ______ honest person.</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">B an —— 理由：看音标第一个是否为元音</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">完全正确，而且理由说到点上了。<b>这条规则你已经掌握。</b></p>
+              <p class="ana">但下面的第 02 题和第 19 题，同一个规则你用反了两次——问题不在规则，在音标判断。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">02</span><span class="tag">a/an · 反例</span><span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">He studies at ______ university in Beijing.</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours bad">B an —— 理由：音标第一个</div></div>
+            <div class="row"><span class="lab">正确答案</span><div class="right">A a</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><em>university</em> 的音标是 <em>/ˌjuːnɪˈvɜːsəti/</em>，第一个音是 <em>/j/</em>——<b>辅音</b>，所以是 <em>a university</em>。</p>
+              <p class="ana">你写了「音标第一个」，说明方法对，但把 <em>/j/</em> 当成了元音。</p>
+              <p class="ana"><span class="fix">对照记忆：</span><em>a university / a European / a useful book</em>（/juː/ 开头）｜<em>an hour / an honest man / an MBA</em>（真元音开头）</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">03</span><span class="tag">the</span><span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">______ sun rises in ______ east.</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">B The / the —— 理由：独一无二都用the，方位前面必用the</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">正确，两条规则都说对了。上次综合诊断第 06 题你在同一位置写了 <em>th / -</em>，这次完全修正。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">04</span><span class="tag">零冠词 · 反例</span><span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">She goes to ______ school every morning.</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">D 不填 —— 理由：忘了</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">答案对，但理由写「忘了」——<b>这题是蒙对的，不算掌握。</b></p>
+              <p class="ana">规则：<em>go to school / go to bed / go to work</em> 表示<b>从事该活动本身</b>，不加冠词；说<b>具体那栋建筑</b>时才加，<em>go to the school to meet the teacher</em>。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">05</span><span class="tag">the</span><span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">This is ______ most useful piece of advice I have ever received.</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">C the —— 理由：最高级 好像都是 the</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">正确。最高级前用 <em>the</em>。理由里的「好像」可以去掉——这条是确定的。</p>
+              <p class="ana">顺带：这题里你还把 <em>advice</em> 配了 <em>piece of</em>，这个结构是对的。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2><span class="idx">二</span>填空（3 / 5）</h2>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">06</span><span class="tag">可数性</span><span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">I need some ______ (information) about the course.</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">information</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">正确。上次综合诊断第 11 题这里写成 <em>Informations</em>，这次改对了。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">07</span><span class="tag">计数结构</span><span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">He gave me two ______ (advice).</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours bad">advice</div></div>
+            <div class="row"><span class="lab">正确答案</span><div class="right">two pieces of advice</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><b>你知道 <em>advice</em> 不能加 s，但不知道「两条」怎么说。</b></p>
+              <p class="ana">不可数名词不能直接接数词，必须借容器：<em>two <b>pieces of</b> advice</em>。</p>
+              <p class="ana"><span class="fix">同类搭配：</span><em>a piece of advice / a bit of information / an item of furniture / two pieces of luggage</em></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">08</span><span class="tag">可数性 + 谓语</span><span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">All the ______ (furniture) in the room ______ new.</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">furniture / is</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">两空都对。<em>All the furniture</em> 整体不可数 → <em>is</em>。</p>
+              <p class="ana"><b>这题说明「不可数 → 谓语单数」这条链你是通的。</b>断的是下面「说数量」那一环。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">09</span><span class="tag">不可数 + a</span><span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">We bought ______ new equipment yesterday.</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours bad">a</div></div>
+            <div class="row"><span class="lab">正确答案</span><div class="right">—（不填）</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><em>equipment</em> 不可数，<b>不能加 a</b>。这条是 R-20，上次综合诊断第 17 题 <em>a good news</em> 也是同一个错。</p>
+              <p class="ana">要么不填，要么 <em>a piece of new equipment</em>。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">10</span><span class="tag">可数性 + 谓语</span><span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">Her ______ (luggage) ______ very heavy.</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">luggage / is</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">两空都对。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2><span class="idx">三</span>中译英（5.5 / 8）</h2>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">11</span><span class="tag">翻译</span><span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><p class="q-cn">这些信息对我很有用。</p></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">This information is useful to me</div></div>
+            <div class="chk">自查：information ✓</div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">完全正确。上次这里写的是 <em>These Informations are</em>，这次指示词、名词、谓语三个位置全改对。<b>连锁判断你已经会了。</b></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">12</span><span class="tag">翻译</span><span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><p class="q-cn">他给了我一条好建议。</p></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">He has given me a good suggestion</div></div>
+            <div class="chk">自查：无</div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">语法正确，判对。但<b>这题你绕开了考点</b>：换成可数的 <em>suggestion</em> 就不需要 <em>piece of</em> 了。</p>
+              <p class="ana">参考译法仍是 <em>a good piece of advice</em>。下次别换词，正面写。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">13</span><span class="tag">翻译 · 计数</span><span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><p class="q-cn">房间里有多少家具？</p></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours bad">How many furniture is there in room</div></div>
+            <div class="row"><span class="lab">参考答案</span><div class="right">How much furniture is there in the room?</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><b>两处错。</b></p>
+              <p class="ana">① 不可数用 <em>How <b>much</b></em>，不是 <em>How many</em>。</p>
+              <p class="ana">② <em>in the room</em> 缺 <em>the</em>（R-24 复发）。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">14</span><span class="tag">翻译 · 被动</span><span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><p class="q-cn">这座桥建于 1990 年。</p></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">The bridge was built in 1990.</div></div>
+            <div class="chk">自查：无 ✓</div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">完全正确：被动 <em>was built</em>、过去时、<em>the</em> 都有，句号也补上了。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">15</span><span class="tag">翻译 · 比较</span><span class="verdict v-half">半对</span></div>
+          <div class="body">
+            <div class="row"><p class="q-cn">我收到的建议比你多。</p></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours half">The advice I received is more than you</div></div>
+            <div class="row"><span class="lab">参考答案</span><div class="right">I received more advice than you did.</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><b>advice 用对，比较对象错。</b></p>
+              <p class="ana"><em>more than <b>you</b></em> 变成「建议比你这个人多」——<b>比较对象不对等</b>（R-22 复发）。</p>
+              <p class="ana"><span class="fix">补法：</span>补出对方做过的事 → <em>than you did</em>；或直接比物 → <em>than yours</em>。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">16</span><span class="tag">翻译 · 从句</span><span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><p class="q-cn">他告诉我的一切都是真的。</p></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">All the things he said to me are true</div></div>
+            <div class="chk">自查：wu（句中无不可数名词，判对）</div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">语法成立：<em>All the things</em> 复数 → <em>are</em>。</p>
+              <p class="ana">更简洁的写法是 <em>What he told me is true.</em>，但不是错。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">17</span><span class="tag">翻译</span><span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><p class="q-cn">桌子上的设备是新的。</p></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">The equipment on the desk is new</div></div>
+            <div class="chk">自查：equipment ✓</div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">完全正确。<em>equipment</em> 不可数 → <em>is</em>，<em>the</em> 也加了。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">18</span><span class="tag">翻译 · 计数</span><span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><p class="q-cn">我上周买了两件家具。</p></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours bad">I bought two furniture last week</div></div>
+            <div class="row"><span class="lab">参考答案</span><div class="right">I bought two pieces of furniture last week.</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><b>和第 07 题是同一个错。</b>自查栏你都写了 <em>furniture</em>，说明知道它不可数，但一说到「两件」就退回 <em>two + 名词</em>。</p>
+              <p class="ana"><span class="fix">这就是本卷的核心问题：</span>名词判断对，数量结构错。自查写出了名词，却没拦住结构。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2><span class="idx">四</span>段落改错（2 / 5）</h2>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">19</span><span class="tag">段落改错</span><span class="verdict v-bad">2 / 5</span></div>
+          <div class="body">
+            <div class="row"><span class="lab">你的修改</span><div class="yours bad">I have good news for you. Last week I visited <b>an</b> university in Shanghai. …The teacher gave me <b>many advice</b>… I also received information… All the <b>furniture</b> in the library are new. I think <b>these information</b> will help you.</div></div>
+            <div class="row"><span class="lab">五处答案</span>
+              <div class="right">① a good news → good news<br>② many advices → a lot of advice<br>③ an information → information<br>④ furnitures → furniture<br>⑤ these informations → this information</div>
+            </div>
+            <div class="row"><span class="lab">逐处判定</span>
+              <p class="ana"><b>① 改对</b>（删掉 a）。</p>
+              <p class="ana"><b>② 没改对。</b>只删了 <em>s</em>，<em>many</em> 还在。应为 <em>much / a lot of advice</em>。</p>
+              <p class="ana"><b>③ 改对</b>（删掉 an）。</p>
+              <p class="ana"><b>④ 改对</b>（furnitures → furniture）。</p>
+              <p class="ana"><b>⑤ 没改对。</b>只删了 <em>s</em>，<em>these</em> 还在。应为 <em>this information</em>。</p>
+              <p class="ana"><b>额外：把对的改错了。</b>原文 <em>a university</em> 本来正确，你改成了 <em>an university</em>。</p>
+            </div>
+            <div class="row"><span class="lab">扣分明细</span>
+              <div class="chk">改对 3 处（3 分）－ 引入 1 处新错（−1 分）＝ 2 分</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="note">
+          <b>② 和 ⑤ 是同一个动作没做完：</b>只删名词的 <em>s</em>，不回头改修饰它的词。
+          名词一变，<b>many → much</b>、<b>these → this</b> 必须跟着变。改完要重读整句，不是改完那个词就走。
+        </div>
+      </section>
+
+    </main>
+
+    <aside>
+      <div class="box">
+        <h3>分项得分</h3>
+        <div class="in">
+          <div class="kpi"><span>一、选择</span><span class="hl2">4 / 5</span></div>
+          <div class="kpi"><span>二、填空</span><span>3 / 5</span></div>
+          <div class="kpi"><span>三、中译英</span><span class="hl2">5.5 / 8</span></div>
+          <div class="kpi"><span>四、段落改错</span><span class="hl">2 / 5</span></div>
+          <div class="kpi"><span>合计</span><span>14.5 / 23（63%）</span></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>已经通了</h3>
+        <div class="in">
+          <ul>
+            <li><b>a/an 看读音</b>（第 01 题理由完全正确）</li>
+            <li><b>不可数名词识别</b>（自查 8/8 都写对了词）</li>
+            <li><b>不可数 → 谓语单数</b>（第 08、10、17 题全对）</li>
+            <li><b>连锁改法</b>（第 11 题 <em>These Informations are</em> 一次修好）</li>
+            <li><b>the 的固定用法</b>（独一无二、方位、最高级）</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>断在哪一环</h3>
+        <div class="in">
+          <p><b>名词判断对 → 数量结构错。</b></p>
+          <p>四处同型错误：<em>two advice</em>、<em>two furniture</em>、<em>many advice</em>、<em>How many furniture</em>。</p>
+          <p>不可数名词的计数只有三个入口：<b>piece of</b> / 量词短语 / <b>much·a lot of</b>。</p>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>自查为什么没拦住</h3>
+        <div class="in">
+          <p>自查栏 8/8 全填，但只问「哪个词不可数」，<b>没问「你怎么表示数量」</b>。</p>
+          <p>第 18 题自查写了 <em>furniture</em>，同句仍是 <em>two furniture</em>。</p>
+          <p><b>改法：以后自查栏改问「这个不可数名词后面跟的什么」。</b></p>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>处理决定</h3>
+        <div class="in">
+          <p><b>不追加第 2 卷。</b>错误已收敛到 3 个可命名的点，做成复现题更省时间。</p>
+          <p>新增 R-30（计数结构）、R-31（指示词不匹配）；R-20、R-22、R-24、R-27 复发。</p>
+          <p><b>下一站：P2 时态。</b></p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+</div>
+</body>
+</html>

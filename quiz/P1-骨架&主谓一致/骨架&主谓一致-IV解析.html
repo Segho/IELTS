@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>骨架 &amp; 主谓一致 · 卷 IV 解析</title>
+<style>
+  :root{
+    --paper:#F4F2ED; --ink:#1A1A18; --muted:#6B6862; --line:#D8D4CA;
+    --accent:#1F5C4A; --accent-soft:#E4EDE9; --bad:#8C2F1F; --bad-soft:#F6E7E3;
+    --ok:#1F5C4A; --warn:#8A5A2B; --warn-soft:#F6EEE1;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:15.5px;line-height:1.75;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:36px 22px 64px;display:grid;grid-template-columns:1fr 300px;gap:32px;align-items:start;}
+  header{border-bottom:2px solid var(--ink);padding-bottom:20px;margin-bottom:6px;}
+  .kicker{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:8px;}
+  h1{font-size:26px;line-height:1.3;margin:0 0 10px;font-weight:700;letter-spacing:-.01em;}
+  .sub{color:var(--muted);font-size:13.5px;margin:0;}
+  h2{font-size:16px;margin:38px 0 12px;font-weight:700;border-left:4px solid var(--ink);padding-left:10px;}
+  .scoreboard{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px;}
+  .sc{background:#fff;border:1px solid var(--line);padding:14px 16px;}
+  .sc .k{font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-weight:700;}
+  .sc .v{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;}
+  .sc.hi .v{color:var(--accent);}
+  .sc.lo .v{color:var(--bad);}
+
+  .q{border-top:1px solid var(--line);padding:18px 0 16px;}
+  .qhead{display:flex;gap:10px;align-items:baseline;margin-bottom:10px;}
+  .num{flex:0 0 24px;color:var(--accent);font-weight:700;font-size:13.5px;font-variant-numeric:tabular-nums;}
+  .qtext{margin:0;font-size:15.5px;}
+  .tag{font-size:11.5px;font-weight:700;padding:1px 7px;margin-left:8px;vertical-align:2px;}
+  .tag.ok{background:var(--accent-soft);color:var(--ok);}
+  .tag.bad{background:var(--bad-soft);color:var(--bad);}
+  .tag.half{background:var(--warn-soft);color:var(--warn);}
+  .tag.na{background:#E9E6DE;color:var(--muted);}
+
+  .row{margin-left:34px;margin-bottom:8px;font-size:14.5px;}
+  .row .lab{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;display:block;margin-bottom:2px;}
+  code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13.5px;background:#fff;padding:1px 5px;border:1px solid var(--line);}
+  .yours code{background:var(--bad-soft);border-color:#E2C9C2;}
+  .right code{background:var(--accent-soft);border-color:#C6DCD3;}
+  .why{color:#33322E;}
+
+  aside{position:sticky;top:28px;background:#fff;border:1px solid var(--line);padding:18px 18px 20px;}
+  aside h3{margin:0 0 10px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700;}
+  aside p{margin:0 0 10px;font-size:13.5px;line-height:1.7;color:#33322E;}
+  aside ul{margin:0 0 12px;padding-left:18px;font-size:13.5px;}
+  aside li{margin-bottom:6px;}
+  aside .div{border-top:1px solid var(--line);margin:14px 0;}
+  .pill{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 7px;background:var(--accent-soft);color:var(--ok);margin-right:4px;}
+  .pill.bad{background:var(--bad-soft);color:var(--bad);}
+  .callout{margin-top:28px;padding:14px 18px;background:var(--warn-soft);border-left:3px solid var(--warn);font-size:13.5px;color:#5E421F;}
+
+  @media (max-width:900px){
+    .wrap{grid-template-columns:1fr;padding:26px 16px 56px;}
+    aside{position:static;order:-1;}
+    h1{font-size:22px;}
+    .row{margin-left:0;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<main>
+  <header>
+    <div class="kicker">P1 · 卷 IV · 解析报告</div>
+    <h1>骨架 &amp; 主谓一致 · 纯产出卷解析</h1>
+    <p class="sub">10 题 · 门槛 8/10 · 2026-12-15</p>
+  </header>
+
+  <div class="scoreboard">
+    <div class="sc hi"><div class="k">主谓一致</div><div class="v">8 / 10</div></div>
+    <div class="sc lo"><div class="k">整句正确</div><div class="v">2 / 10</div></div>
+  </div>
+
+  <p style="margin-top:16px;color:#33322E;">这一卷出现了很典型的分裂：<b>主谓一致你已经能在产出时用对了，但句子里的其他部分还在出错</b>。所以判定要分两轨看——单点过关，整句未过关。</p>
+
+  <h2>逐题</h2>
+
+  <div class="q">
+    <div class="qhead"><span class="num">01</span><p class="qtext">今年申请这个项目的人数比去年多。<span class="tag ok">主谓 ✓</span><span class="tag bad">整句 ✗</span></p></div>
+    <div class="row yours"><span class="lab">你的</span><code>the number of the applicants is more than last year</code></div>
+    <div class="row right"><span class="lab">参考</span><code>The number of people applying for this program this year is higher than last year.</code></div>
+    <div class="row why"><b>主谓一致对</b>：`the number of` → 单数 `is`，这条你已经稳了。<br><b>错在比较结构</b>：`is more than last year` 是拿「数字」和「年份」比，对象不对等。要么 `higher than last year`，要么 `higher than last year's`。<br>另外漏了「申请这个项目」——`the applicants` 不等于「申请者」。</div>
+  </div>
+
+  <div class="q">
+    <div class="qhead"><span class="num">02</span><p class="qtext">要么你去，要么你的同事们去。<span class="tag na">考点未体现</span></p></div>
+    <div class="row yours"><span class="lab">你的</span><code>Either you or your colleges should go</code></div>
+    <div class="row right"><span class="lab">参考</span><code>Either you or your colleagues are going.</code></div>
+    <div class="row why"><b>考点被绕过了</b>：`should go` 是情态动词，没有单复数变化，所以「就近原则」根本没被考到。想真正验证，必须用实义动词：`Either you or your colleagues <b>are going</b>`。<br><b>拼写</b>：`colleges`（学院）≠ `colleagues`（同事）。这个词错了会改变句意。</div>
+  </div>
+
+  <div class="q">
+    <div class="qhead"><span class="num">03</span><p class="qtext">这些学生中每一个都必须在周五前交作业。<span class="tag ok">主谓 ✓</span><span class="tag bad">整句 ✗</span></p></div>
+    <div class="row yours"><span class="lab">你的</span><code>each students has to hand in the assignment before Friday</code></div>
+    <div class="row right"><span class="lab">参考</span><code>Each of the students has to hand in the assignment before Friday.</code></div>
+    <div class="row why"><b>`each students` 不成立。</b>`each` 后面只能接单数名词（`each student`），指代一群里的个体时必须用 `each of the + 复数`。<br>这条和卷 I 第 13 题的 `each of students`（缺 `the`）是同一个位置，两次都没修好。</div>
+  </div>
+
+  <div class="q">
+    <div class="qhead"><span class="num">04</span><p class="qtext">这位老师，连同他的学生们，正在为比赛做准备。<span class="tag ok">主谓 ✓</span><span class="tag bad">整句 ✗</span></p></div>
+    <div class="row yours"><span class="lab">你的</span><code>the teacher, as well as her students, is preparing for match</code></div>
+    <div class="row right"><span class="lab">参考</span><code>The teacher, as well as her students, is preparing for the match.</code></div>
+    <div class="row why"><b>主谓一致完全正确</b>：`as well as` 不影响谓语，看 `the teacher` → `is`。这是本卷最干净的一题思路。<br><b>错在冠词</b>：`for match` 缺 `the`。特指这场比赛，必须加。</div>
+  </div>
+
+  <div class="q">
+    <div class="qhead"><span class="num">05</span><p class="qtext">五万美元对他来说是一大笔钱。<span class="tag ok">主谓 ✓</span><span class="tag bad">整句 ✗</span></p></div>
+    <div class="row yours"><span class="lab">你的</span><code>fifty thousand dollars is a big money for him</code></div>
+    <div class="row right"><span class="lab">参考</span><code>Fifty thousand dollars is a large sum of money to him.</code></div>
+    <div class="row why"><b>主谓一致对</b>：金额视为整体 → `is`。<br><b>`a big money` 是硬错</b>：`money` 不可数，永远不能加 `a`。想说「一大笔钱」用 `a large sum of money` / `a lot of money`。这是 P4 名词与数量的内容，提前暴露了。</div>
+  </div>
+
+  <div class="q">
+    <div class="qhead"><span class="num">06</span><p class="qtext">警方已经逮捕了两名嫌疑人。<span class="tag ok">主谓 ✓</span><span class="tag bad">整句 ✗</span></p></div>
+    <div class="row yours"><span class="lab">你的</span><code>Police have arrested two suicion</code></div>
+    <div class="row right"><span class="lab">参考</span><code>The police have arrested two suspects.</code></div>
+    <div class="row why"><b>主谓一致对</b>：`police` 永远复数 → `have`，而且现在完成时用对了。<br><b>两处错</b>：`Police` 前缺 `the`（`the police` 是固定形式）；`suicion` 拼写错，应为 `suspects`。</div>
+  </div>
+
+  <div class="q">
+    <div class="qhead"><span class="num">07</span><p class="qtext">他和他的父母都不喜欢这个计划。<span class="tag ok">主谓 ✓</span><span class="tag bad">整句 ✗</span></p></div>
+    <div class="row yours"><span class="lab">你的</span><code>Neither he or his parents like this plan</code></div>
+    <div class="row right"><span class="lab">参考</span><code>Neither he nor his parents like this plan.</code></div>
+    <div class="row why"><b>这题是本卷最重要的收获：</b>卷 I 里你写成 `Neither her parents nor her doesn't like`，三个错全犯。<br>这次：代词格 `he` ✓（R-04 修复）、没加 `doesn't` ✓（R-03 修复）、`like` 就近 ✓。<br><b>只剩一个错</b>：`neither…or` 应为 `neither…nor`——`or` 和 `neither` 不配对。</div>
+  </div>
+
+  <div class="q">
+    <div class="qhead"><span class="num">08</span><p class="qtext">这个班百分之六十的学生通过了考试。<span class="tag ok">全对</span></p></div>
+    <div class="row yours"><span class="lab">你的</span><code>sixty percent of the students in this class passed the exam</code></div>
+    <div class="row why">完全正确。百分数 + `of` + 复数名词 → 复数谓语 `passed`，`the exam` 冠词也对。这条和卷 III 的表现一致，已经稳定。</div>
+  </div>
+
+  <div class="q">
+    <div class="qhead"><span class="num">09</span><p class="qtext">桌子上有一本书和两支笔。<span class="tag ok">主谓 ✓</span><span class="tag ok">整句 ✓</span></p></div>
+    <div class="row yours"><span class="lab">你的</span><code>there is one book and two pens</code></div>
+    <div class="row why"><b>`there be` 就近原则用对了</b>：靠近的是 `one book` → `is`。这一条从卷 II 错到卷 III 反序题还错，这次修好了。<br>唯一缺的是地点状语 `on the desk`，不算语法错。</div>
+  </div>
+
+  <div class="q">
+    <div class="qhead"><span class="num">10</span><p class="qtext">是什么让你改变了主意？<span class="tag bad">主谓 ✗</span><span class="tag bad">整句 ✗</span></p></div>
+    <div class="row yours"><span class="lab">你的</span><code>what have made your decision</code></div>
+    <div class="row right"><span class="lab">参考</span><code>What made you change your mind?</code></div>
+    <div class="row why"><b>两处错：</b><br>① `what` 作主语时视为单数 → 应 `has made`，不是 `have made`。<br>② `make your decision` 是「自己做决定」，不是「让你改变主意」。`make sb do` 才是「让某人做」。</div>
+  </div>
+
+  <div class="callout">
+    <b>缺的其实是「冠词 + 可数性」这一组，不是主谓一致。</b>
+    本卷 10 题里有 4 题错在冠词或可数性（03/04/05/06），3 题错在固定搭配（02/07/10）。P1 已经可以收口，下一步该直接做 P4 和 P5，而不是继续推 P2。
+  </div>
+</main>
+
+<aside>
+  <h3>总结</h3>
+  <p><b>主谓一致 8/10 → P1 通过。</b>产出层终于用对了，不再是「认得但写不出」。</p>
+  <p><b>整句 2/10</b> 说明句子里的其它位置还在漏——冠词、可数性、搭配。</p>
+
+  <div class="div"></div>
+  <h3>修好了的 4 个</h3>
+  <ul>
+    <li><span class="pill">R-04</span>代词格（`Neither <b>he</b>`）</li>
+    <li><span class="pill">R-03</span>`neither…nor` 不再加否定</li>
+    <li><span class="pill">R-11</span>`there be` 就近</li>
+    <li><span class="pill">R-14</span>`police` 用复数</li>
+  </ul>
+  <p style="font-size:12.5px;color:var(--muted);">R-04 是连续三卷都没修好的老大难，这次终于对了。</p>
+
+  <div class="div"></div>
+  <h3>新暴露的 5 个</h3>
+  <ul>
+    <li><span class="pill bad">R-19</span>`neither…or` 搭配错</li>
+    <li><span class="pill bad">R-20</span>不可数名词加 `a`</li>
+    <li><span class="pill bad">R-21</span>`each` 直接接复数</li>
+    <li><span class="pill bad">R-22</span>比较对象不对等</li>
+    <li><span class="pill bad">R-23</span>`what` 作主语用复数谓语</li>
+  </ul>
+
+  <div class="div"></div>
+  <h3>下一步</h3>
+  <p>P1 收口。按数据，应该先插 <b>P4 名词与数量</b> 和 <b>P5 冠词</b>，再回 P2 时态。</p>
+  <p>理由：本卷 4 题错在冠词/可数性，时态一题没错。</p>
+</aside>
+</div>
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>插页 · 可数性与 a/an · 卷 1</title>
+<style>
+  :root{
+    --paper:#F4F2ED; --ink:#1A1A18; --muted:#6B6862; --line:#D8D4CA;
+    --accent:#1F5C4A; --accent-soft:#E4EDE9; --warn:#8A5A2B; --warn-soft:#F6EEE1;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:16px;line-height:1.75;padding-bottom:96px;-webkit-font-smoothing:antialiased;
+  }
+  main{max-width:760px;margin:0 auto;padding:40px 22px 0;}
+  header{border-bottom:2px solid var(--ink);padding-bottom:22px;margin-bottom:8px;}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px;}
+  h1{font-size:30px;line-height:1.25;margin:0 0 12px;font-weight:700;letter-spacing:-.01em;}
+  .sub{color:var(--muted);font-size:14px;margin:0;}
+
+  section{margin-top:44px;}
+  h2{font-size:17px;margin:0 0 6px;display:flex;align-items:baseline;gap:12px;font-weight:700;}
+  .idx{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:0 0 26px;background:var(--ink);color:var(--paper);font-size:13px;line-height:1;margin-top:2px;}
+  .hint{color:var(--muted);font-size:13.5px;margin:0 0 20px;padding-left:38px;}
+
+  .q{border-top:1px solid var(--line);padding:20px 0 18px;}
+  .qhead{display:flex;gap:12px;margin-bottom:12px;}
+  .num{flex:0 0 22px;color:var(--accent);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;padding-top:2px;}
+  .qtext{margin:0;font-size:16.5px;}
+
+  .stem{margin-left:34px;background:#fff;border-left:3px solid var(--line);padding:9px 14px;margin-bottom:12px;font-size:15.5px;}
+  .para{margin-left:34px;background:#fff;border-left:3px solid var(--line);padding:12px 16px;margin-bottom:12px;font-size:15.5px;line-height:1.9;}
+  .opts{margin-left:34px;display:grid;gap:8px;margin-bottom:10px;}
+  .opt{display:flex;gap:9px;align-items:flex-start;background:#fff;border:1px solid var(--line);padding:9px 12px;cursor:pointer;font-size:15.5px;}
+  .opt:hover{border-color:var(--accent);}
+  .opt input{margin:5px 0 0;accent-color:var(--accent);}
+  .opt.on{border-color:var(--accent);background:var(--accent-soft);}
+
+  input[type=text], textarea{
+    font:inherit;font-size:15.5px;line-height:1.7;color:var(--ink);background:#fff;
+    border:1px solid var(--line);border-radius:0;padding:10px 12px;width:100%;
+  }
+  textarea{min-height:62px;resize:vertical;}
+  input:focus, textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;}
+
+  .field{margin-left:34px;margin-bottom:10px;}
+  .sub-lab{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;display:block;margin-bottom:5px;}
+  .field.mini{max-width:340px;}
+  .field.chk .sub-lab{color:var(--accent);}
+
+  .bar{position:fixed;left:0;right:0;bottom:0;padding:14px 22px;background:rgba(244,242,237,.96);border-top:1px solid var(--line);}
+  .bar .inner{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;}
+  #progress{font-size:13.5px;color:var(--muted);margin-right:auto;font-variant-numeric:tabular-nums;}
+  .btn{font:inherit;font-size:14px;font-weight:600;border-radius:0;padding:10px 18px;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--paper);}
+  .btn.ghost{background:transparent;color:var(--ink);}
+  .btn:active{transform:translateY(1px);}
+
+  .note{margin-top:34px;padding:16px 18px;background:var(--accent-soft);border-left:3px solid var(--accent);font-size:14px;color:#20443A;}
+  .note b{color:var(--accent);}
+  .warnbox{margin-top:16px;padding:14px 18px;background:var(--warn-soft);border-left:3px solid var(--warn);font-size:13.5px;color:#5E421F;}
+
+  @media (max-width:480px){
+    h1{font-size:24px;} main{padding:28px 16px 0;}
+    .hint{padding-left:0;} .field,.stem,.opts,.para{margin-left:0;}
+    .bar{padding:12px 16px;}
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="kicker">插页 · 可数性与 a/an · 卷 1</div>
+    <h1>名词能不能数，冠词怎么加</h1>
+    <p class="sub">23 分 · 选择 5 + 填空 5 + 中译英 8 + 段落改错 5 · 不计模块，做完回 P2</p>
+  </header>
+
+  <div class="note">
+    <b>这卷不判模块通过。</b>它只解决三份卷子反复暴露的一件事：<b>名词可数性判断</b>，以及跟着它走的 <b>a / an / the / 零冠词</b>。
+  </div>
+
+  <div class="warnbox">
+    <b>规则：</b>不查词典、不用翻译软件、不问 AI。不会就写「不会」，不要猜。
+    中译英每题下面有一栏<b>必填</b>的自查，请按实际写出你句中的不可数名词。
+  </div>
+
+  <!-- ============ 一、选择 ============ -->
+  <section>
+    <h2><span class="idx">一</span>选择（5 题）</h2>
+    <p class="hint">每题选一个，并写一句「为什么」。理由比答案更能说明问题。</p>
+
+    <div class="q" data-q="c1">
+      <div class="qhead"><span class="num">01</span><p class="qtext">选择正确的冠词：</p></div>
+      <div class="stem">She is ______ honest person.</div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="c1" value="A"><span>A. a</span></label>
+        <label class="opt"><input type="radio" name="c1" value="B"><span>B. an</span></label>
+        <label class="opt"><input type="radio" name="c1" value="C"><span>C. the</span></label>
+        <label class="opt"><input type="radio" name="c1" value="D"><span>D. 不填</span></label>
+      </div>
+      <div class="field mini"><span class="sub-lab">理由</span><input type="text" data-r placeholder="一句话"></div>
+    </div>
+
+    <div class="q" data-q="c2">
+      <div class="qhead"><span class="num">02</span><p class="qtext">选择正确的冠词：</p></div>
+      <div class="stem">He studies at ______ university in Beijing.</div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="c2" value="A"><span>A. a</span></label>
+        <label class="opt"><input type="radio" name="c2" value="B"><span>B. an</span></label>
+        <label class="opt"><input type="radio" name="c2" value="C"><span>C. the</span></label>
+        <label class="opt"><input type="radio" name="c2" value="D"><span>D. 不填</span></label>
+      </div>
+      <div class="field mini"><span class="sub-lab">理由</span><input type="text" data-r placeholder="一句话"></div>
+    </div>
+
+    <div class="q" data-q="c3">
+      <div class="qhead"><span class="num">03</span><p class="qtext">选择正确的一组冠词（两空）：</p></div>
+      <div class="stem">______ sun rises in ______ east.</div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="c3" value="A"><span>A. A / the</span></label>
+        <label class="opt"><input type="radio" name="c3" value="B"><span>B. The / the</span></label>
+        <label class="opt"><input type="radio" name="c3" value="C"><span>C. The / an</span></label>
+        <label class="opt"><input type="radio" name="c3" value="D"><span>D. 不填 / the</span></label>
+      </div>
+      <div class="field mini"><span class="sub-lab">理由</span><input type="text" data-r placeholder="一句话"></div>
+    </div>
+
+    <div class="q" data-q="c4">
+      <div class="qhead"><span class="num">04</span><p class="qtext">选择正确的冠词：</p></div>
+      <div class="stem">She goes to ______ school every morning.</div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="c4" value="A"><span>A. a</span></label>
+        <label class="opt"><input type="radio" name="c4" value="B"><span>B. an</span></label>
+        <label class="opt"><input type="radio" name="c4" value="C"><span>C. the</span></label>
+        <label class="opt"><input type="radio" name="c4" value="D"><span>D. 不填</span></label>
+      </div>
+      <div class="field mini"><span class="sub-lab">理由</span><input type="text" data-r placeholder="一句话"></div>
+    </div>
+
+    <div class="q" data-q="c5">
+      <div class="qhead"><span class="num">05</span><p class="qtext">选择正确的冠词：</p></div>
+      <div class="stem">This is ______ most useful piece of advice I have ever received.</div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="c5" value="A"><span>A. a</span></label>
+        <label class="opt"><input type="radio" name="c5" value="B"><span>B. an</span></label>
+        <label class="opt"><input type="radio" name="c5" value="C"><span>C. the</span></label>
+        <label class="opt"><input type="radio" name="c5" value="D"><span>D. 不填</span></label>
+      </div>
+      <div class="field mini"><span class="sub-lab">理由</span><input type="text" data-r placeholder="一句话"></div>
+    </div>
+  </section>
+
+  <!-- ============ 二、填空 ============ -->
+  <section>
+    <h2><span class="idx">二</span>填空（5 题）</h2>
+    <p class="hint">按括号提示填词形或冠词。两空之间用 <b>/</b> 分隔；不需要冠词就写 <b>—</b>。</p>
+
+    <div class="q" data-q="f1">
+      <div class="qhead"><span class="num">06</span><p class="qtext">填名词形式：</p></div>
+      <div class="stem">I need some ______ (information) about the course.</div>
+      <div class="field"><span class="sub-lab">答案</span><textarea data-t placeholder="填词形"></textarea></div>
+    </div>
+
+    <div class="q" data-q="f2">
+      <div class="qhead"><span class="num">07</span><p class="qtext">填名词短语（要能表示「两条」）：</p></div>
+      <div class="stem">He gave me two ______ (advice).</div>
+      <div class="field"><span class="sub-lab">答案</span><textarea data-t placeholder="填完整短语"></textarea></div>
+    </div>
+
+    <div class="q" data-q="f3">
+      <div class="qhead"><span class="num">08</span><p class="qtext">填两空（名词 + 谓语）：</p></div>
+      <div class="stem">All the ______ (furniture) in the room ______ new.</div>
+      <div class="field"><span class="sub-lab">两空答案</span><textarea data-t placeholder="例如：xxx / xxx"></textarea></div>
+    </div>
+
+    <div class="q" data-q="f4">
+      <div class="qhead"><span class="num">09</span><p class="qtext">填冠词（不需要就写 —）：</p></div>
+      <div class="stem">We bought ______ new equipment yesterday.</div>
+      <div class="field"><span class="sub-lab">答案</span><textarea data-t placeholder="填 a / an / the / —"></textarea></div>
+    </div>
+
+    <div class="q" data-q="f5">
+      <div class="qhead"><span class="num">10</span><p class="qtext">填两空（名词 + 谓语）：</p></div>
+      <div class="stem">Her ______ (luggage) ______ very heavy.</div>
+      <div class="field"><span class="sub-lab">两空答案</span><textarea data-t placeholder="例如：xxx / xxx"></textarea></div>
+    </div>
+  </section>
+
+  <!-- ============ 三、中译英 ============ -->
+  <section>
+    <h2><span class="idx">三</span>中译英（8 题）</h2>
+    <p class="hint">写完整英文句。每题下面的自查栏<b>必填</b>：写出你句中用到的不可数名词（没有就写「无」）。</p>
+
+    <div class="q" data-q="t1">
+      <div class="qhead"><span class="num">11</span><p class="qtext">这些信息对我很有用。</p></div>
+      <div class="field"><span class="sub-lab">英文</span><textarea data-t placeholder="完整句"></textarea></div>
+      <div class="field mini chk"><span class="sub-lab">自查：句中的不可数名词</span><input type="text" data-r placeholder="写出该词，或写「无」"></div>
+    </div>
+
+    <div class="q" data-q="t2">
+      <div class="qhead"><span class="num">12</span><p class="qtext">他给了我一条好建议。</p></div>
+      <div class="field"><span class="sub-lab">英文</span><textarea data-t placeholder="完整句"></textarea></div>
+      <div class="field mini chk"><span class="sub-lab">自查：句中的不可数名词</span><input type="text" data-r placeholder="写出该词，或写「无」"></div>
+    </div>
+
+    <div class="q" data-q="t3">
+      <div class="qhead"><span class="num">13</span><p class="qtext">房间里有多少家具？</p></div>
+      <div class="field"><span class="sub-lab">英文</span><textarea data-t placeholder="完整句"></textarea></div>
+      <div class="field mini chk"><span class="sub-lab">自查：句中的不可数名词</span><input type="text" data-r placeholder="写出该词，或写「无」"></div>
+    </div>
+
+    <div class="q" data-q="t4">
+      <div class="qhead"><span class="num">14</span><p class="qtext">这座桥建于 1990 年。</p></div>
+      <div class="field"><span class="sub-lab">英文</span><textarea data-t placeholder="完整句"></textarea></div>
+      <div class="field mini chk"><span class="sub-lab">自查：句中的不可数名词</span><input type="text" data-r placeholder="写出该词，或写「无」"></div>
+    </div>
+
+    <div class="q" data-q="t5">
+      <div class="qhead"><span class="num">15</span><p class="qtext">我收到的建议比你多。</p></div>
+      <div class="field"><span class="sub-lab">英文</span><textarea data-t placeholder="完整句"></textarea></div>
+      <div class="field mini chk"><span class="sub-lab">自查：句中的不可数名词</span><input type="text" data-r placeholder="写出该词，或写「无」"></div>
+    </div>
+
+    <div class="q" data-q="t6">
+      <div class="qhead"><span class="num">16</span><p class="qtext">他告诉我的一切都是真的。</p></div>
+      <div class="field"><span class="sub-lab">英文</span><textarea data-t placeholder="完整句"></textarea></div>
+      <div class="field mini chk"><span class="sub-lab">自查：句中的不可数名词</span><input type="text" data-r placeholder="写出该词，或写「无」"></div>
+    </div>
+
+    <div class="q" data-q="t7">
+      <div class="qhead"><span class="num">17</span><p class="qtext">桌子上的设备是新的。</p></div>
+      <div class="field"><span class="sub-lab">英文</span><textarea data-t placeholder="完整句"></textarea></div>
+      <div class="field mini chk"><span class="sub-lab">自查：句中的不可数名词</span><input type="text" data-r placeholder="写出该词，或写「无」"></div>
+    </div>
+
+    <div class="q" data-q="t8">
+      <div class="qhead"><span class="num">18</span><p class="qtext">我上周买了两件家具。</p></div>
+      <div class="field"><span class="sub-lab">英文</span><textarea data-t placeholder="完整句"></textarea></div>
+      <div class="field mini chk"><span class="sub-lab">自查：句中的不可数名词</span><input type="text" data-r placeholder="写出该词，或写「无」"></div>
+    </div>
+  </section>
+
+  <!-- ============ 四、段落改错 ============ -->
+  <section>
+    <h2><span class="idx">四</span>段落改错（5 处）</h2>
+    <p class="hint">下面这段有 <b>5 处</b>错误，都与名词可数性或冠词有关。把改正后的整段抄一遍写在下方。</p>
+
+    <div class="q" data-q="e1">
+      <div class="qhead"><span class="num">19</span><p class="qtext">找出 5 处错误并改正：</p></div>
+      <div class="para">
+        I have a good news for you. Last week I visited a university in Shanghai.
+        It is a modern university with a long history. The teacher gave me many advices
+        about how to apply. I also received an information about the scholarship.
+        All the furnitures in the library are new. I think these informations will help you.
+        Please write back soon.
+      </div>
+      <div class="field"><span class="sub-lab">改正后的整段</span><textarea data-t placeholder="抄写整段，把 5 处改对" style="min-height:150px"></textarea></div>
+    </div>
+  </section>
+
+  <div class="note">
+    <b>这卷的用法：</b>判分后只看两件事——<b>不可数名词你有没有认出来</b>，<b>a/an 你是按字母还是按读音在判</b>。
+    做完就回 P2 时态，不在这里纠缠。
+  </div>
+
+  <div class="warnbox">
+    <b>提醒：</b>第 02 题和第 04 题是<b>反例题</b>。它们看着像「该加冠词」，答案却不是你想的那个方向。慢一点。
+  </div>
+</main>
+
+<div class="bar">
+  <div class="inner">
+    <span id="progress">已答 0 / 19</span>
+    <button class="btn ghost" id="reset">清空</button>
+    <button class="btn" id="copy">复制答案</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var KEY = 'insert-count-1-answers';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ state = {}; }
+
+  function get(id){ if(!state[id]) state[id] = {}; return state[id]; }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+  var C = ['c1','c2','c3','c4','c5'];
+  var F = ['f1','f2','f3','f4','f5'];
+  var T = ['t1','t2','t3','t4','t5','t6','t7','t8'];
+  var E = ['e1'];
+  var ALL = C.concat(F, T, E);
+  var TOTAL = ALL.length;
+
+  function refreshProgress(){
+    var n = 0;
+    ALL.forEach(function(id){
+      var o = state[id] || {};
+      if (o.v || (o.t && o.t.trim())) n++;
+    });
+    document.getElementById('progress').textContent = '已答 ' + n + ' / ' + TOTAL;
+  }
+
+  document.querySelectorAll('.q').forEach(function(q){
+    var id = q.getAttribute('data-q');
+    var o = state[id] || {};
+    if (o.v) {
+      var r = q.querySelector('input[type=radio][value="' + o.v + '"]');
+      if (r) { r.checked = true; r.closest('.opt').classList.add('on'); }
+    }
+    var ta = q.querySelector('textarea');
+    if (ta && o.t) ta.value = o.t;
+    var rIn = q.querySelector('input[data-r]');
+    if (rIn && o.r) rIn.value = o.r;
+  });
+
+  document.querySelectorAll('input[type=radio]').forEach(function(r){
+    r.addEventListener('change', function(){
+      var q = r.closest('.q');
+      q.querySelectorAll('.opt').forEach(function(l){ l.classList.remove('on'); });
+      r.closest('.opt').classList.add('on');
+      get(q.getAttribute('data-q')).v = r.value;
+      save(); refreshProgress();
+    });
+  });
+
+  function bind(sel, key){
+    document.querySelectorAll(sel).forEach(function(el){
+      el.addEventListener('input', function(){
+        var id = el.closest('.q').getAttribute('data-q');
+        get(id)[key] = el.value; save(); refreshProgress();
+      });
+    });
+  }
+  bind('textarea[data-t]', 't');
+  bind('input[data-r]', 'r');
+
+  document.getElementById('copy').addEventListener('click', function(){
+    var lines = ['插页-可数性与a/an 卷 1 作答',''];
+    function v(id,k){ var o = state[id] || {}; var s = (o[k] && o[k].trim()) ? o[k].trim() : '（未答）'; return s; }
+
+    lines.push('一、选择');
+    C.forEach(function(id,i){ lines.push((i+1) + '. ' + v(id,'v') + '　理由：' + v(id,'r')); });
+    lines.push('');
+    lines.push('二、填空');
+    F.forEach(function(id,i){ lines.push((i+6) + '. ' + v(id,'t')); });
+    lines.push('');
+    lines.push('三、中译英');
+    T.forEach(function(id,i){
+      lines.push((i+11) + '. ' + v(id,'t'));
+      lines.push('   自查·不可数名词：' + v(id,'r'));
+    });
+    lines.push('');
+    lines.push('四、段落改错');
+    E.forEach(function(id){ lines.push('19. ' + v(id,'t')); });
+
+    var text = lines.join('\n');
+    function done(){
+      var b = document.getElementById('copy');
+      var old = b.textContent; b.textContent = '已复制';
+      setTimeout(function(){ b.textContent = old; }, 1500);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){ prompt('复制下面的内容：', text); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  document.getElementById('reset').addEventListener('click', function(){
+    if (!confirm('清空所有作答？')) return;
+    state = {}; save();
+    document.querySelectorAll('textarea').forEach(function(t){ t.value=''; });
+    document.querySelectorAll('input[type=text]').forEach(function(t){ t.value=''; });
+    document.querySelectorAll('input[type=radio]').forEach(function(r){ r.checked=false; });
+    document.querySelectorAll('.opt').forEach(function(l){ l.classList.remove('on'); });
+    refreshProgress();
+  });
+
+  refreshProgress();
+})();
+</script>
+</body>
+</html>

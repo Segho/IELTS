@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>词汇 · 第 1 包</title>
+<style>
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0 auto;
+    max-width: 640px;
+    background: #F4F2ED;
+    color: #23201B;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    padding: 0 16px calc(96px + env(safe-area-inset-bottom));
+  }
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    background: #F4F2ED;
+    border-bottom: 1px solid #1F5C4A;
+    padding: 12px 0 10px;
+  }
+  h1 { font-size: 18px; margin: 0 0 6px; color: #1F5C4A; font-weight: 600; letter-spacing: .04em; }
+  .meta { display: flex; justify-content: space-between; font-size: 13px; color: #6B655A; }
+  .note {
+    font-size: 13px; color: #6B655A;
+    border-left: 2px solid #1F5C4A;
+    padding-left: 10px; margin: 14px 0 4px;
+  }
+  section { margin: 24px 0 0; }
+  h2 {
+    font-size: 15px; margin: 0 0 10px; color: #1F5C4A;
+    font-weight: 600; letter-spacing: .03em;
+    border-bottom: 1px solid #CFC8B8; padding-bottom: 6px;
+  }
+  .card {
+    border-left: 2px solid #CFC8B8;
+    padding: 2px 0 4px 12px;
+    margin: 0 0 18px;
+  }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+  .word { font-size: 19px; font-weight: 600; letter-spacing: .01em; }
+  .ipa { font-size: 13px; color: #8A8375; }
+  .pos { font-size: 12px; color: #1F5C4A; border: 1px solid #1F5C4A; padding: 0 4px; line-height: 1.5; }
+  .zh { font-size: 15px; }
+  .col { font-size: 14px; color: #1F5C4A; margin-top: 2px; }
+  .eg { font-size: 14px; color: #4A443B; margin-top: 2px; }
+  .eg b { font-weight: 600; color: #1F5C4A; }
+  .spell { font-size: 13px; color: #8A8375; margin-top: 2px; }
+  details.test { margin: 30px 0 0; border-top: 1px solid #1F5C4A; padding-top: 10px; }
+  details.test summary {
+    font-size: 15px; color: #1F5C4A; font-weight: 600;
+    cursor: pointer; list-style: none; padding: 6px 0;
+  }
+  details.test summary::-webkit-details-marker { display: none; }
+  details.test[open] summary { color: #9B3A2E; }
+  .q { margin: 26px 0 0; }
+  .q h2 { margin-bottom: 4px; }
+  .sub { font-size: 13px; color: #6B655A; margin: 4px 0 8px; }
+  .item {
+    display: grid; grid-template-columns: 2.1em 1fr 40%;
+    align-items: center; gap: 10px;
+    padding: 7px 0; border-bottom: 1px solid #E2DDD1;
+  }
+  .num { font-size: 12px; color: #9A9384; text-align: right; }
+  .ask { font-size: 15px; }
+  .ask em { font-style: normal; color: #8A8375; font-size: 13px; }
+  input, textarea {
+    width: 100%; border: 0; border-bottom: 1px solid #B7B0A0;
+    background: transparent; font-family: inherit; font-size: 16px;
+    color: #23201B; padding: 6px 2px; border-radius: 0; outline: none; min-width: 0;
+  }
+  input:focus, textarea:focus { border-bottom-color: #1F5C4A; }
+  textarea { min-height: 68px; resize: vertical; line-height: 1.6; }
+  .bar {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    background: #F4F2ED; border-top: 1px solid #1F5C4A;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px;
+    max-width: 640px; margin: 0 auto;
+  }
+  button {
+    font-family: inherit; font-size: 14px;
+    background: transparent; border: 1px solid #1F5C4A; color: #1F5C4A;
+    padding: 8px 14px; border-radius: 0; cursor: pointer; width: 100%;
+  }
+  button.main { background: #1F5C4A; color: #F4F2ED; }
+  #toast {
+    position: fixed; left: 50%; bottom: 92px; transform: translateX(-50%);
+    background: #1F5C4A; color: #F4F2ED; font-size: 13px; padding: 6px 14px;
+    opacity: 0; transition: opacity .2s; pointer-events: none;
+  }
+  #toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>词汇 · 第 1 包</h1>
+  <div class="meta"><span>12 词 · 3 组</span><span>15 分钟</span></div>
+</header>
+
+<p class="note">只学，不看下面的测。每组读完，合上屏幕复述一遍拼写；拼写拆解就是给你记拼写用的。全部学完再点底部的闭卷测。</p>
+
+<section>
+  <h2>组 1 · 商业与交易</h2>
+
+  <div class="card">
+    <div class="head"><span class="word">commerce</span><span class="ipa">/ˈkɒmɜːs/</span><span class="pos">n.</span><span class="zh">商业，贸易</span></div>
+    <div class="col">搭配：electronic commerce（电子商务）</div>
+    <div class="eg">Online <b>commerce</b> has changed the way people shop.</div>
+    <div class="spell">拆写：com-merce（双 m、双写不发音的 e 在尾）</div>
+  </div>
+
+  <div class="card">
+    <div class="head"><span class="word">commission</span><span class="ipa">/kəˈmɪʃn/</span><span class="pos">n.</span><span class="zh">佣金；委托</span></div>
+    <div class="col">搭配：work on commission（拿提成）</div>
+    <div class="eg">The agent earns a <b>commission</b> on every sale.</div>
+    <div class="spell">拆写：com-mis-sion（双 m、双 s，结尾 -sion 不是 -tion）</div>
+  </div>
+
+  <div class="card">
+    <div class="head"><span class="word">acquisition</span><span class="ipa">/ˌækwɪˈzɪʃn/</span><span class="pos">n.</span><span class="zh">获得；收购</span></div>
+    <div class="col">搭配：the acquisition of knowledge（知识的获得）</div>
+    <div class="eg">Reading is the fastest route to the <b>acquisition</b> of knowledge.</div>
+    <div class="spell">拆写：ac-qui-si-tion（注意 acquire 的 c 后面接 qu，结尾 -sition）</div>
+  </div>
+
+  <div class="card">
+    <div class="head"><span class="word">utility</span><span class="ipa">/juːˈtɪlətɪ/</span><span class="pos">n.</span><span class="zh">效用；公用事业（常用复数）</span></div>
+    <div class="col">搭配：public utilities（公用事业）</div>
+    <div class="eg">The <b>utility</b> of this method is easy to see.</div>
+    <div class="spell">拆写：u-ti-li-ty（源头是 use，所以是 util-，不是 util- 以外的拼法）</div>
+  </div>
+</section>
+
+<section>
+  <h2>组 2 · 组织与身份</h2>
+
+  <div class="card">
+    <div class="head"><span class="word">association</span><span class="ipa">/əˌsəʊsɪˈeɪʃn/</span><span class="pos">n.</span><span class="zh">协会；关联</span></div>
+    <div class="col">搭配：in association with（与……合作）</div>
+    <div class="eg">The study was carried out in <b>association</b> with two universities.</div>
+    <div class="spell">拆写：as-so-ci-a-tion（双 s，-tion 结尾）</div>
+  </div>
+
+  <div class="card">
+    <div class="head"><span class="word">membership</span><span class="ipa">/ˈmembəʃɪp/</span><span class="pos">n.</span><span class="zh">会员身份；全体会员</span></div>
+    <div class="col">搭配：a membership fee（会员费）</div>
+    <div class="eg">Gym <b>membership</b> has risen sharply in recent years.</div>
+    <div class="spell">拆写：member + ship（名词后缀 -ship 表示身份、状态）</div>
+  </div>
+
+  <div class="card">
+    <div class="head"><span class="word">ministry</span><span class="ipa">/ˈmɪnɪstrɪ/</span><span class="pos">n.</span><span class="zh">（政府的）部</span></div>
+    <div class="col">搭配：the Ministry of Education（教育部）</div>
+    <div class="eg">The <b>ministry</b> announced a new policy on schools.</div>
+    <div class="spell">拆写：minis-try（minister 去掉 -er 加 -y）</div>
+  </div>
+
+  <div class="card">
+    <div class="head"><span class="word">individual</span><span class="ipa">/ˌɪndɪˈvɪdʒuəl/</span><span class="pos">a./n.</span><span class="zh">个别的；个人</span></div>
+    <div class="col">搭配：each individual（每个个体）</div>
+    <div class="eg">Each <b>individual</b> is responsible for his own choices.</div>
+    <div class="spell">拆写：in-di-vi-du-al（中间是 vid，不是 ved）</div>
+  </div>
+</section>
+
+<section>
+  <h2>组 3 · 程度与一致性</h2>
+
+  <div class="card">
+    <div class="head"><span class="word">consistent</span><span class="ipa">/kənˈsɪstənt/</span><span class="pos">a.</span><span class="zh">一致的；持续的</span></div>
+    <div class="col">搭配：be consistent with（与……一致）</div>
+    <div class="eg">His results are <b>consistent</b> with earlier research.</div>
+    <div class="spell">拆写：con-sis-tent（来自 consist，结尾 -ent 不是 -ant）</div>
+  </div>
+
+  <div class="card">
+    <div class="head"><span class="word">intense</span><span class="ipa">/ɪnˈtens/</span><span class="pos">a.</span><span class="zh">强烈的，激烈的</span></div>
+    <div class="col">搭配：intense competition（激烈竞争）</div>
+    <div class="eg">Students face <b>intense</b> competition for university places.</div>
+    <div class="spell">拆写：in-tense（和 intensity 同源；别和 intension 混）</div>
+  </div>
+
+  <div class="card">
+    <div class="head"><span class="word">mature</span><span class="ipa">/məˈtjʊə(r)/</span><span class="pos">a./v.</span><span class="zh">成熟的；（使）成熟</span></div>
+    <div class="col">搭配：a mature attitude（成熟的态度）</div>
+    <div class="eg">She has a <b>mature</b> attitude towards criticism.</div>
+    <div class="spell">拆写：ma-ture（结尾 -ture，和 nature 押同一个尾）</div>
+  </div>
+
+  <div class="card">
+    <div class="head"><span class="word">equivalent</span><span class="ipa">/ɪˈkwɪvələnt/</span><span class="pos">a./n.</span><span class="zh">相等的；等价物</span></div>
+    <div class="col">搭配：be equivalent to（等同于）</div>
+    <div class="eg">One hour of study is not <b>equivalent</b> to one hour of reading.</div>
+    <div class="spell">拆写：e-qui-va-lent（equi = 相等，同 equal 的词根）</div>
+  </div>
+</section>
+
+<details class="test" id="testBox">
+  <summary>学完了，点这里展开闭卷测（17 题，8 分钟）</summary>
+
+  <div class="q">
+    <h2>一 · 中译英（12 题）</h2>
+    <p class="sub">看中文和词性，写出今天的词。想不起写 —，拼写没把握也要写。</p>
+    <div class="item"><span class="num">1</span><span class="ask">商业，贸易 <em>n.</em></span><input type="text" data-k="t1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="1"></div>
+    <div class="item"><span class="num">2</span><span class="ask">佣金；委托 <em>n.</em></span><input type="text" data-k="t2" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="2"></div>
+    <div class="item"><span class="num">3</span><span class="ask">获得；收购 <em>n.</em></span><input type="text" data-k="t3" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="3"></div>
+    <div class="item"><span class="num">4</span><span class="ask">效用；公用事业 <em>n.</em></span><input type="text" data-k="t4" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="4"></div>
+    <div class="item"><span class="num">5</span><span class="ask">协会；关联 <em>n.</em></span><input type="text" data-k="t5" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="5"></div>
+    <div class="item"><span class="num">6</span><span class="ask">会员身份 <em>n.</em></span><input type="text" data-k="t6" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="6"></div>
+    <div class="item"><span class="num">7</span><span class="ask">（政府的）部 <em>n.</em></span><input type="text" data-k="t7" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="7"></div>
+    <div class="item"><span class="num">8</span><span class="ask">个别的；个人 <em>a./n.</em></span><input type="text" data-k="t8" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="8"></div>
+    <div class="item"><span class="num">9</span><span class="ask">一致的；持续的 <em>a.</em></span><input type="text" data-k="t9" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="9"></div>
+    <div class="item"><span class="num">10</span><span class="ask">强烈的，激烈的 <em>a.</em></span><input type="text" data-k="t10" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="10"></div>
+    <div class="item"><span class="num">11</span><span class="ask">成熟的 <em>a.</em></span><input type="text" data-k="t11" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="11"></div>
+    <div class="item"><span class="num">12</span><span class="ask">相等的；等价物 <em>a./n.</em></span><input type="text" data-k="t12" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="12"></div>
+  </div>
+
+  <div class="q">
+    <h2>二 · 搭配（4 题）</h2>
+    <p class="sub">填缺失的介词或单词，一个空一个词。</p>
+    <div class="item"><span class="num">13</span><span class="ask">be consistent ___ the data</span><input type="text" data-k="t13" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="13"></div>
+    <div class="item"><span class="num">14</span><span class="ask">work ___ commission</span><input type="text" data-k="t14" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="14"></div>
+    <div class="item"><span class="num">15</span><span class="ask">be equivalent ___ a year of study</span><input type="text" data-k="t15" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="15"></div>
+    <div class="item"><span class="num">16</span><span class="ask">___ association with a university</span><input type="text" data-k="t16" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="16"></div>
+  </div>
+
+  <div class="q">
+    <h2>三 · 造句（1 题）</h2>
+    <p class="sub">用 consistent 和 individual 各写一句，共两句，每句不超过 12 词。</p>
+    <textarea data-k="t17" spellcheck="false" aria-label="造句"></textarea>
+  </div>
+</details>
+
+<div class="bar">
+  <button type="button" id="copy" class="main">复制答案</button>
+  <button type="button" id="gen">生成文本</button>
+  <button type="button" id="clear">清空</button>
+</div>
+
+<div id="toast">已复制</div>
+
+<script>
+(function () {
+  var KEY = 'vocab-pack-1';
+  var inputs = Array.prototype.slice.call(document.querySelectorAll('[data-k]'));
+  var toast = document.getElementById('toast');
+
+  function restore() {
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+    inputs.forEach(function (el) {
+      var v = saved[el.getAttribute('data-k')];
+      if (v) el.value = v;
+    });
+  }
+
+  function save() {
+    var out = {};
+    inputs.forEach(function (el) {
+      var v = el.value.trim();
+      if (v) out[el.getAttribute('data-k')] = v;
+    });
+    localStorage.setItem(KEY, JSON.stringify(out));
+  }
+
+  function flash(msg) {
+    toast.textContent = msg;
+    toast.className = 'show';
+    setTimeout(function () { toast.className = ''; }, 1200);
+  }
+
+  function build() {
+    function get(k) {
+      var el = document.querySelector('[data-k="' + k + '"]');
+      return el && el.value.trim() ? el.value.trim() : '—';
+    }
+    var words = [];
+    for (var i = 1; i <= 12; i++) words.push(i + '-' + get('t' + i));
+    var col = [];
+    for (var j = 13; j <= 16; j++) col.push((j - 12) + '-' + get('t' + j));
+    return 'P1: ' + words.join(' ') + '\nC: ' + col.join(' ') + '\nS: ' + get('t17');
+  }
+
+  document.getElementById('gen').addEventListener('click', function () {
+    var box = document.getElementById('out');
+    if (!box) {
+      box = document.createElement('textarea');
+      box.id = 'out';
+      box.readOnly = true;
+      box.style.cssText = 'width:100%;height:110px;margin-top:14px;font-size:13px;line-height:1.6;background:#FBFAF7;border:1px solid #CFC8B8;padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace';
+      document.getElementById('testBox').appendChild(box);
+    }
+    box.value = build();
+    box.focus();
+    box.setSelectionRange(0, box.value.length);
+    flash('已生成，长按复制');
+  });
+
+  document.getElementById('copy').addEventListener('click', function () {
+    var text = build();
+    var done = function () { flash('已复制'); };
+    var fallback = function () {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { flash('请点生成文本后手动复制'); }
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  document.getElementById('clear').addEventListener('click', function () {
+    if (!confirm('清空本次作答？')) return;
+    inputs.forEach(function (el) { el.value = ''; });
+    localStorage.removeItem(KEY);
+    flash('已清空');
+  });
+
+  restore();
+  inputs.forEach(function (el) { el.addEventListener('input', save); });
+})();
+</script>
+</body>
+</html>

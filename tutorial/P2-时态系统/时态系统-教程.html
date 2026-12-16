@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>时态系统 · 教程</title>
+<style>
+  :root{--paper:#F4F2ED;--ink:#1A1A18;--mute:#6B6B66;--line:#D8D5CC;--acc:#1F5C4A;--warn:#8A3B2E;--soft:#EDEAE2}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font:16px/1.75 "Georgia","Songti SC","SimSun",serif;padding:28px 18px 60px}
+  .wrap{max-width:720px;margin:0 auto}
+  .kicker{font:12px/1.4 "Helvetica Neue",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+  h1{font:600 30px/1.3 "Georgia","Songti SC",serif;letter-spacing:-.01em;margin-bottom:8px}
+  .sub{color:var(--mute);font-size:14px;margin-bottom:28px}
+  h2{font-size:19px;margin:36px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  h3{font-size:16px;margin:20px 0 8px;color:var(--acc)}
+  p{margin:10px 0}
+  .lede{border-left:3px solid var(--acc);padding:12px 16px;background:var(--soft);font-size:16px;margin:18px 0}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--soft);font-weight:600}
+  code{font-family:"SFMono-Regular",Consolas,monospace;font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:2px}
+  .ex{background:#fff;border:1px solid var(--line);padding:12px 14px;margin:10px 0;font-size:14.5px}
+  .ex .en{font-family:Consolas,monospace;color:var(--ink)}
+  .ex .zh{color:var(--mute);font-size:13.5px;margin-top:4px}
+  .bad{color:var(--warn)}
+  .good{color:var(--acc)}
+  .steps{counter-reset:s;list-style:none;margin:14px 0}
+  .steps li{position:relative;padding-left:34px;margin:12px 0}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border:1px solid var(--acc);color:var(--acc);font:12px/20px Consolas,monospace;text-align:center;border-radius:50%}
+  .note{font-size:13.5px;color:var(--mute);border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+  .tag{display:inline-block;font:11px/1 Consolas,monospace;border:1px solid var(--line);padding:3px 6px;color:var(--mute);margin-right:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">P2 · 时态系统 · 教程</div>
+  <h1>时态不是 16 个要背的东西</h1>
+  <div class="sub">两个滑块：时间放哪里，动作长什么样</div>
+
+  <div class="lede">
+    时态 = <strong>时间</strong> × <strong>形状</strong>。先定时间锚点，再定动作形状，最后检查有没有第二个「过去的过去」。三步做完，形式就唯一确定了。
+  </div>
+
+  <h2>一、两个滑块</h2>
+
+  <table>
+    <tr><th style="width:88px">时间</th><th>锚点在哪</th></tr>
+    <tr><td>现在</td><td>说话这一刻</td></tr>
+    <tr><td>过去</td><td>说话之前已结束的一段时间</td></tr>
+    <tr><td>将来</td><td>说话之后</td></tr>
+    <tr><td>过去将来</td><td>站在过去某个点看「之后」</td></tr>
+  </table>
+
+  <table>
+    <tr><th style="width:88px">形状</th><th>动作长什么样</th><th>典型信号</th></tr>
+    <tr><td>一般</td><td>一个事实、习惯、一次性动作（点）</td><td>every day, in 2010, usually</td></tr>
+    <tr><td>进行</td><td>某个时刻正在进行（段，且被打断）</td><td>now, at 8 yesterday, when…</td></tr>
+    <tr><td>完成</td><td>截至某个点「已经完成」，强调对后来的影响</td><td>already, since, so far, by then</td></tr>
+    <tr><td>完成进行</td><td>从过去持续到现在/那时，仍在继续</td><td>for two hours, all day</td></tr>
+  </table>
+
+  <div class="note">4 × 4 = 16 种，但雅思读写实际高频的只有 8 种：一般现在/过去/将来、现在进行、过去进行、现在完成、过去完成、现在完成进行。</div>
+
+  <h2>二、三步判断</h2>
+
+  <ol class="steps">
+    <li><strong>找时间锚点。</strong>先看句中有没有时间状语（<code>in 2019</code>、<code>so far</code>、<code>by the time…</code>），没有就往前看上下文。</li>
+    <li><strong>判动作形状。</strong>是「事实/习惯」→ 一般；「正在」→ 进行；「截至某点已完成/有结果」→ 完成；「一直持续」→ 完成进行。</li>
+    <li><strong>查第二个过去点。</strong>如果句中还有一个明确的过去时间或过去动作作参照，就要用<strong>过去完成</strong>（过去的过去）。</li>
+  </ol>
+
+  <h2>三、四组必须分清的区别</h2>
+
+  <h3>① 一般过去 vs 现在完成</h3>
+  <div class="ex">
+    <div class="en">I <strong>lost</strong> my key yesterday.</div>
+    <div class="zh">昨天丢的，只陈述过去这件事 → 一般过去</div>
+  </div>
+  <div class="ex">
+    <div class="en">I <strong>have lost</strong> my key, so I can't get in.</div>
+    <div class="zh">影响延续到现在（现在进不去）→ 现在完成</div>
+  </div>
+  <div class="note">现在完成<strong>不能</strong>跟明确的过去时间：<span class="bad">✗ I have lost it yesterday.</span></div>
+
+  <h3>② 过去完成：必须有「第二个过去点」</h3>
+  <div class="ex">
+    <div class="en">When we arrived, the film <strong>had</strong> already <strong>started</strong>.</div>
+    <div class="zh">arrived 是过去点，started 比它更早 → 过去的过去</div>
+  </div>
+  <div class="note">只有一个过去事件时不要用过去完成：<span class="bad">✗ I had gone to Beijing last year.</span></div>
+
+  <h3>③ will vs be going to</h3>
+  <div class="ex">
+    <div class="en">I <strong>will</strong> help you. <span style="color:#6B6B66">（当场决定）</span></div>
+    <div class="en">I <strong>am going to</strong> study abroad. <span style="color:#6B6B66">（早已计划）</span></div>
+  </div>
+
+  <h3>④ 进行 vs 一般：现在进行表「暂时」</h3>
+  <div class="ex">
+    <div class="en">He <strong>works</strong> in a bank. <span style="color:#6B6B66">（长期事实）</span></div>
+    <div class="en">He <strong>is working</strong> in a bank this summer. <span style="color:#6B6B66">（暂时）</span></div>
+  </div>
+
+  <h2>四、三个高频错误（你的卷面里出现过）</h2>
+
+  <table>
+    <tr><th style="width:34%">错误</th><th>为什么错</th><th style="width:22%">正确</th></tr>
+    <tr>
+      <td class="bad">I have <strong>went</strong> there.</td>
+      <td>have/has/had 后面只能接<strong>过去分词</strong>，不是过去式</td>
+      <td class="good">have <strong>gone</strong></td>
+    </tr>
+    <tr>
+      <td class="bad">The report <strong>finished</strong> yesterday.（想表达“被完成”）</td>
+      <td>被动 = <strong>be + 过去分词</strong>，be 不能丢</td>
+      <td class="good">was <strong>finished</strong></td>
+    </tr>
+    <tr>
+      <td class="bad">He <strong>suggested</strong> me to take a break.</td>
+      <td>suggest 不接 <code>sb to do</code></td>
+      <td class="good">suggested <strong>that I (should) take</strong></td>
+    </tr>
+  </table>
+
+  <h2>五、一页速查</h2>
+
+  <table>
+    <tr><th>想表达</th><th>用</th><th>结构</th></tr>
+    <tr><td>长期事实 / 习惯</td><td>一般现在</td><td><code>V / V-s</code></td></tr>
+    <tr><td>此刻正在</td><td>现在进行</td><td><code>am/is/are + V-ing</code></td></tr>
+    <tr><td>截至现在已完成、有影响</td><td>现在完成</td><td><code>have/has + V-ed</code></td></tr>
+    <tr><td>从过去持续到现在</td><td>现在完成进行</td><td><code>have/has been + V-ing</code></td></tr>
+    <tr><td>过去某时的一次动作</td><td>一般过去</td><td><code>V-ed</code></td></tr>
+    <tr><td>过去某刻正在</td><td>过去进行</td><td><code>was/were + V-ing</code></td></tr>
+    <tr><td>过去的过去</td><td>过去完成</td><td><code>had + V-ed</code></td></tr>
+    <tr><td>将来的计划 / 预测</td><td>will / be going to</td><td><code>will + V</code> / <code>be going to + V</code></td></tr>
+  </table>
+
+  <h2>六、看完之后只做一件事</h2>
+  <p>合上这页，用下面三句的中文，自己写英文。写不出来的地方，就是你真正没懂的地方。</p>
+  <div class="ex">
+    <div class="zh">① 我到那儿的时候，会议已经开始了。</div>
+    <div class="zh">② 我学英语学了三年了。</div>
+    <div class="zh">③ 报告必须在周五前完成。（被动）</div>
+  </div>
+
+  <div class="note" style="margin-top:26px">
+    下一步：做 <code>P2 卷</code> 验测。卷面会同时考「判断」和「产出」，只看判断过不了。
+  </div>
+</div>
+</body>
+</html>

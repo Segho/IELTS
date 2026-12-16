@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>词汇基线-1</title>
+<style>
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: #F4F2ED;
+    color: #23201B;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    padding: 0 16px 132px;
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  header.top {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #F4F2ED;
+    border-bottom: 1px solid #1F5C4A;
+    padding: 12px 0 10px;
+  }
+  h1 {
+    font-size: 18px;
+    margin: 0 0 6px;
+    letter-spacing: .04em;
+    color: #1F5C4A;
+    font-weight: 600;
+  }
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #6B655A;
+  }
+  .meta strong { color: #1F5C4A; font-weight: 600; }
+  .note {
+    font-size: 13px;
+    color: #6B655A;
+    border-left: 2px solid #1F5C4A;
+    padding-left: 10px;
+    margin: 14px 0 18px;
+  }
+  section { margin: 26px 0 0; }
+  h2 {
+    font-size: 15px;
+    margin: 0 0 4px;
+    color: #1F5C4A;
+    font-weight: 600;
+    letter-spacing: .03em;
+    border-bottom: 1px solid #CFC8B8;
+    padding-bottom: 6px;
+  }
+  .sub { font-size: 13px; color: #6B655A; margin: 6px 0 10px; }
+  .list { margin: 0; padding: 0; }
+  .item {
+    display: grid;
+    grid-template-columns: 2.1em 1fr 42%;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid #E2DDD1;
+  }
+  .num { font-size: 12px; color: #9A9384; text-align: right; }
+  .gloss, .word { font-size: 15px; word-break: break-word; }
+  .gloss em { font-style: normal; color: #8A8375; font-size: 13px; }
+  .word { font-weight: 600; }
+  input {
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid #B7B0A0;
+    background: transparent;
+    font-family: inherit;
+    font-size: 16px;
+    color: #23201B;
+    padding: 6px 2px;
+    border-radius: 0;
+    outline: none;
+    min-width: 0;
+  }
+  input:focus { border-bottom-color: #1F5C4A; }
+  input:disabled { color: #9A9384; border-bottom-style: dashed; }
+  .timerbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 10px 0 6px;
+  }
+  .timer {
+    font-variant-numeric: tabular-nums;
+    font-size: 18px;
+    color: #1F5C4A;
+    font-weight: 600;
+    letter-spacing: .05em;
+  }
+  button {
+    font-family: inherit;
+    font-size: 14px;
+    background: transparent;
+    border: 1px solid #1F5C4A;
+    color: #1F5C4A;
+    padding: 8px 14px;
+    border-radius: 0;
+    cursor: pointer;
+  }
+  button:disabled { border-color: #C3BCAC; color: #A39C8D; }
+  .bar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    background: #F4F2ED;
+    border-top: 1px solid #1F5C4A;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .bar button { width: 100%; }
+  .bar button.main { background: #1F5C4A; color: #F4F2ED; }
+  #out {
+    width: 100%;
+    height: 118px;
+    margin: 16px 0 0;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    background: #FBFAF7;
+    border: 1px solid #CFC8B8;
+    border-radius: 0;
+    padding: 10px;
+    color: #23201B;
+    resize: vertical;
+  }
+  #toast {
+    position: fixed;
+    left: 50%;
+    bottom: 96px;
+    transform: translateX(-50%);
+    background: #1F5C4A;
+    color: #F4F2ED;
+    font-size: 13px;
+    padding: 6px 14px;
+    opacity: 0;
+    transition: opacity .2s;
+    pointer-events: none;
+  }
+  #toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>词汇基线测 · 1</h1>
+  <div class="meta">
+    <span>已答 <strong id="count">0 / 70</strong></span>
+    <span>2026-12-16</span>
+  </div>
+</header>
+
+<p class="note">不查词典、不查词表。想不起写 —，拼写没把握也要写出来。A、B、C 按顺序做，不要提前看下一部分。</p>
+
+<section>
+  <h2>A · 中译英（30 词）</h2>
+  <p class="sub">看中文和词性，写出英文单词。约 8 分钟。</p>
+  <div class="list">
+    <div class="item" data-q="a1"><span class="num">1</span><span class="gloss">皇帝 <em>n.</em></span><input type="text" data-k="a1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A1"></div>
+    <div class="item" data-q="a2"><span class="num">2</span><span class="gloss">缺乏 <em>n./v.</em></span><input type="text" data-k="a2" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A2"></div>
+    <div class="item" data-q="a3"><span class="num">3</span><span class="gloss">指导，指引 <em>n.</em></span><input type="text" data-k="a3" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A3"></div>
+    <div class="item" data-q="a4"><span class="num">4</span><span class="gloss">消费者 <em>n.</em></span><input type="text" data-k="a4" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A4"></div>
+    <div class="item" data-q="a5"><span class="num">5</span><span class="gloss">领导层，领导能力 <em>n.</em></span><input type="text" data-k="a5" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A5"></div>
+    <div class="item" data-q="a6"><span class="num">6</span><span class="gloss">密度 <em>n.</em></span><input type="text" data-k="a6" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A6"></div>
+    <div class="item" data-q="a7"><span class="num">7</span><span class="gloss">大而重的，大规模的 <em>a.</em></span><input type="text" data-k="a7" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A7"></div>
+    <div class="item" data-q="a8"><span class="num">8</span><span class="gloss">促进，提升 <em>vt.</em></span><input type="text" data-k="a8" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A8"></div>
+    <div class="item" data-q="a9"><span class="num">9</span><span class="gloss">地位，身份 <em>n.</em></span><input type="text" data-k="a9" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A9"></div>
+    <div class="item" data-q="a10"><span class="num">10</span><span class="gloss">程序，手续 <em>n.</em></span><input type="text" data-k="a10" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A10"></div>
+    <div class="item" data-q="a11"><span class="num">11</span><span class="gloss">有效的 <em>a.</em></span><input type="text" data-k="a11" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A11"></div>
+    <div class="item" data-q="a12"><span class="num">12</span><span class="gloss">否认 <em>v.</em></span><input type="text" data-k="a12" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A12"></div>
+    <div class="item" data-q="a13"><span class="num">13</span><span class="gloss">责任 <em>n.</em></span><input type="text" data-k="a13" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A13"></div>
+    <div class="item" data-q="a14"><span class="num">14</span><span class="gloss">收入，税收 <em>n.</em></span><input type="text" data-k="a14" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A14"></div>
+    <div class="item" data-q="a15"><span class="num">15</span><span class="gloss">目击者 <em>n.</em></span><input type="text" data-k="a15" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A15"></div>
+    <div class="item" data-q="a16"><span class="num">16</span><span class="gloss">目的地 <em>n.</em></span><input type="text" data-k="a16" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A16"></div>
+    <div class="item" data-q="a17"><span class="num">17</span><span class="gloss">福利 <em>n.</em></span><input type="text" data-k="a17" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A17"></div>
+    <div class="item" data-q="a18"><span class="num">18</span><span class="gloss">首要的，基本的 <em>a.</em></span><input type="text" data-k="a18" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A18"></div>
+    <div class="item" data-q="a19"><span class="num">19</span><span class="gloss">坚持，坚决认为 <em>v.</em></span><input type="text" data-k="a19" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A19"></div>
+    <div class="item" data-q="a20"><span class="num">20</span><span class="gloss">补偿，赔偿 <em>n.</em></span><input type="text" data-k="a20" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A20"></div>
+    <div class="item" data-q="a21"><span class="num">21</span><span class="gloss">活下来，幸存 <em>v.</em></span><input type="text" data-k="a21" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A21"></div>
+    <div class="item" data-q="a22"><span class="num">22</span><span class="gloss">保护，保存 <em>n.</em></span><input type="text" data-k="a22" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A22"></div>
+    <div class="item" data-q="a23"><span class="num">23</span><span class="gloss">安排 <em>v.</em></span><input type="text" data-k="a23" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A23"></div>
+    <div class="item" data-q="a24"><span class="num">24</span><span class="gloss">评价，估价 <em>n.</em></span><input type="text" data-k="a24" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A24"></div>
+    <div class="item" data-q="a25"><span class="num">25</span><span class="gloss">为……做广告 <em>vt.</em></span><input type="text" data-k="a25" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A25"></div>
+    <div class="item" data-q="a26"><span class="num">26</span><span class="gloss">掩蔽处，避难所 <em>n.</em></span><input type="text" data-k="a26" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A26"></div>
+    <div class="item" data-q="a27"><span class="num">27</span><span class="gloss">生涯，职业 <em>n.</em></span><input type="text" data-k="a27" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A27"></div>
+    <div class="item" data-q="a28"><span class="num">28</span><span class="gloss">严重的，严厉的 <em>a.</em></span><input type="text" data-k="a28" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A28"></div>
+    <div class="item" data-q="a29"><span class="num">29</span><span class="gloss">候选人 <em>n.</em></span><input type="text" data-k="a29" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A29"></div>
+    <div class="item" data-q="a30"><span class="num">30</span><span class="gloss">维持，支撑 <em>v.</em></span><input type="text" data-k="a30" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A30"></div>
+  </div>
+</section>
+
+<section>
+  <h2>B · 认义（30 词）</h2>
+  <p class="sub">看到英文写中文大意，一个词一个大意即可。点「开始计时」后限时 90 秒，到时自动锁住。</p>
+  <div class="timerbar">
+    <span class="timer" id="timer">1:30</span>
+    <button type="button" id="startB">开始计时</button>
+  </div>
+  <div class="list">
+    <div class="item" data-q="b1"><span class="num">1</span><span class="word">obligation</span><input type="text" data-k="b1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B1"></div>
+    <div class="item" data-q="b2"><span class="num">2</span><span class="word">insight</span><input type="text" data-k="b2" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B2"></div>
+    <div class="item" data-q="b3"><span class="num">3</span><span class="word">casualty</span><input type="text" data-k="b3" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B3"></div>
+    <div class="item" data-q="b4"><span class="num">4</span><span class="word">intervene</span><input type="text" data-k="b4" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B4"></div>
+    <div class="item" data-q="b5"><span class="num">5</span><span class="word">misconception</span><input type="text" data-k="b5" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B5"></div>
+    <div class="item" data-q="b6"><span class="num">6</span><span class="word">erroneous</span><input type="text" data-k="b6" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B6"></div>
+    <div class="item" data-q="b7"><span class="num">7</span><span class="word">robust</span><input type="text" data-k="b7" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B7"></div>
+    <div class="item" data-q="b8"><span class="num">8</span><span class="word">indigenous</span><input type="text" data-k="b8" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B8"></div>
+    <div class="item" data-q="b9"><span class="num">9</span><span class="word">asymmetry</span><input type="text" data-k="b9" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B9"></div>
+    <div class="item" data-q="b10"><span class="num">10</span><span class="word">predominate</span><input type="text" data-k="b10" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B10"></div>
+    <div class="item" data-q="b11"><span class="num">11</span><span class="word">terrestrial</span><input type="text" data-k="b11" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B11"></div>
+    <div class="item" data-q="b12"><span class="num">12</span><span class="word">finite</span><input type="text" data-k="b12" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B12"></div>
+    <div class="item" data-q="b13"><span class="num">13</span><span class="word">subordinate</span><input type="text" data-k="b13" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B13"></div>
+    <div class="item" data-q="b14"><span class="num">14</span><span class="word">adjacent</span><input type="text" data-k="b14" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B14"></div>
+    <div class="item" data-q="b15"><span class="num">15</span><span class="word">apparatus</span><input type="text" data-k="b15" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B15"></div>
+    <div class="item" data-q="b16"><span class="num">16</span><span class="word">degenerate</span><input type="text" data-k="b16" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B16"></div>
+    <div class="item" data-q="b17"><span class="num">17</span><span class="word">sanction</span><input type="text" data-k="b17" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B17"></div>
+    <div class="item" data-q="b18"><span class="num">18</span><span class="word">disseminate</span><input type="text" data-k="b18" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B18"></div>
+    <div class="item" data-q="b19"><span class="num">19</span><span class="word">fatigue</span><input type="text" data-k="b19" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B19"></div>
+    <div class="item" data-q="b20"><span class="num">20</span><span class="word">commodity</span><input type="text" data-k="b20" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B20"></div>
+    <div class="item" data-q="b21"><span class="num">21</span><span class="word">lethal</span><input type="text" data-k="b21" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B21"></div>
+    <div class="item" data-q="b22"><span class="num">22</span><span class="word">hover</span><input type="text" data-k="b22" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B22"></div>
+    <div class="item" data-q="b23"><span class="num">23</span><span class="word">stagnate</span><input type="text" data-k="b23" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B23"></div>
+    <div class="item" data-q="b24"><span class="num">24</span><span class="word">endorse</span><input type="text" data-k="b24" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B24"></div>
+    <div class="item" data-q="b25"><span class="num">25</span><span class="word">embryo</span><input type="text" data-k="b25" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B25"></div>
+    <div class="item" data-q="b26"><span class="num">26</span><span class="word">monopoly</span><input type="text" data-k="b26" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B26"></div>
+    <div class="item" data-q="b27"><span class="num">27</span><span class="word">bureaucracy</span><input type="text" data-k="b27" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B27"></div>
+    <div class="item" data-q="b28"><span class="num">28</span><span class="word">tenable</span><input type="text" data-k="b28" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B28"></div>
+    <div class="item" data-q="b29"><span class="num">29</span><span class="word">procrastinate</span><input type="text" data-k="b29" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B29"></div>
+    <div class="item" data-q="b30"><span class="num">30</span><span class="word">seclude</span><input type="text" data-k="b30" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B30"></div>
+  </div>
+</section>
+
+<section>
+  <h2>C · 搭配（10 题）</h2>
+  <p class="sub">每空填一个介词或动词，约 3 分钟。</p>
+  <div class="list">
+    <div class="item" data-q="c1"><span class="num">1</span><span class="word">rely ___ it</span><input type="text" data-k="c1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C1"></div>
+    <div class="item" data-q="c2"><span class="num">2</span><span class="word">___ a decision</span><input type="text" data-k="c2" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C2"></div>
+    <div class="item" data-q="c3"><span class="num">3</span><span class="word">a lack ___ experience</span><input type="text" data-k="c3" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C3"></div>
+    <div class="item" data-q="c4"><span class="num">4</span><span class="word">contribute ___ the project</span><input type="text" data-k="c4" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C4"></div>
+    <div class="item" data-q="c5"><span class="num">5</span><span class="word">in accordance ___ the rules</span><input type="text" data-k="c5" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C5"></div>
+    <div class="item" data-q="c6"><span class="num">6</span><span class="word">___ attention to details</span><input type="text" data-k="c6" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C6"></div>
+    <div class="item" data-q="c7"><span class="num">7</span><span class="word">be aware ___ the risk</span><input type="text" data-k="c7" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C7"></div>
+    <div class="item" data-q="c8"><span class="num">8</span><span class="word">___ an important role in</span><input type="text" data-k="c8" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C8"></div>
+    <div class="item" data-q="c9"><span class="num">9</span><span class="word">impose a tax ___ them</span><input type="text" data-k="c9" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C9"></div>
+    <div class="item" data-q="c10"><span class="num">10</span><span class="word">take ___ account</span><input type="text" data-k="c10" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C10"></div>
+  </div>
+</section>
+
+<section>
+  <h2>D · 导出</h2>
+  <p class="sub">点「生成文本」后全选复制，发回对话即可。</p>
+  <textarea id="out" readonly hidden></textarea>
+</section>
+
+<div class="bar">
+  <button type="button" id="gen">生成文本</button>
+  <button type="button" id="copy" class="main">复制答案</button>
+  <button type="button" id="clear">清空</button>
+</div>
+
+<div id="toast">已复制</div>
+
+<script>
+(function () {
+  var KEY = 'vocab-baseline-2026-12-16';
+  var st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { st = {}; }
+  st.ans = st.ans || {};
+
+  var inputs = Array.prototype.slice.call(document.querySelectorAll('input[data-k]'));
+  var bInputs = inputs.filter(function (i) { return i.getAttribute('data-k').charAt(0) === 'b'; });
+  var counter = document.getElementById('count');
+  var timerEl = document.getElementById('timer');
+  var startBtn = document.getElementById('startB');
+  var out = document.getElementById('out');
+  var toast = document.getElementById('toast');
+  var tid = null;
+
+  function persist() {
+    st.ans = {};
+    inputs.forEach(function (i) {
+      var v = i.value.trim();
+      if (v) st.ans[i.getAttribute('data-k')] = v;
+    });
+    localStorage.setItem(KEY, JSON.stringify(st));
+  }
+
+  function progress() {
+    var n = inputs.filter(function (i) { return i.value.trim(); }).length;
+    counter.textContent = n + ' / ' + inputs.length;
+  }
+
+  function flash(msg) {
+    toast.textContent = msg;
+    toast.className = 'show';
+    setTimeout(function () { toast.className = ''; }, 1200);
+  }
+
+  inputs.forEach(function (i) {
+    var k = i.getAttribute('data-k');
+    if (st.ans[k]) i.value = st.ans[k];
+    i.addEventListener('input', function () { persist(); progress(); });
+  });
+  progress();
+
+  function lockB() {
+    st.bLocked = true;
+    persist();
+    bInputs.forEach(function (i) { i.disabled = true; });
+    startBtn.disabled = true;
+    startBtn.textContent = '已结束';
+    timerEl.textContent = '0:00';
+  }
+
+  function clock(left) {
+    var s = Math.max(0, Math.ceil(left / 1000));
+    timerEl.textContent = Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+  }
+
+  function runTimer() {
+    if (tid) return;
+    tid = setInterval(function () {
+      var left = st.bDeadline - Date.now();
+      if (left <= 0) {
+        clearInterval(tid); tid = null; lockB(); return;
+      }
+      clock(left);
+    }, 250);
+  }
+
+  startBtn.addEventListener('click', function () {
+    if (st.bLocked) return;
+    st.bDeadline = Date.now() + 90000;
+    persist();
+    startBtn.textContent = '计时中';
+    runTimer();
+  });
+
+  if (st.bLocked) {
+    lockB();
+  } else if (st.bDeadline && st.bDeadline > Date.now()) {
+    startBtn.textContent = '计时中';
+    runTimer();
+  }
+
+  function build() {
+    function get(k) {
+      var el = document.querySelector('input[data-k="' + k + '"]');
+      return el && el.value.trim() ? el.value.trim() : '—';
+    }
+    function join(p, n) {
+      var arr = [];
+      for (var i = 1; i <= n; i++) arr.push(i + '-' + get(p + i));
+      return arr.join(' ');
+    }
+    return 'A: ' + join('a', 30) + '\nB: ' + join('b', 30) + '\nC: ' + join('c', 10);
+  }
+
+  document.getElementById('gen').addEventListener('click', function () {
+    out.hidden = false;
+    out.value = build();
+    out.focus();
+    out.setSelectionRange(0, out.value.length);
+    flash('已生成，长按复制');
+  });
+
+  document.getElementById('copy').addEventListener('click', function () {
+    var text = build();
+    out.hidden = false;
+    out.value = text;
+    var done = function () { flash('已复制'); };
+    var fallback = function () {
+      out.focus();
+      out.setSelectionRange(0, text.length);
+      try { document.execCommand('copy'); done(); } catch (e) { flash('请长按文本手动复制'); }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  document.getElementById('clear').addEventListener('click', function () {
+    if (!confirm('清空全部作答？此操作不可撤销。')) return;
+    inputs.forEach(function (i) { i.value = ''; });
+    st = {};
+    localStorage.removeItem(KEY);
+    if (tid) { clearInterval(tid); tid = null; }
+    bInputs.forEach(function (i) { i.disabled = false; });
+    startBtn.disabled = false;
+    startBtn.textContent = '开始计时';
+    timerEl.textContent = '1:30';
+    out.value = '';
+    out.hidden = true;
+    progress();
+  });
+})();
+</script>
+</body>
+</html>

@@ -48,9 +48,9 @@ def check_location(path: Path) -> list[str]:
         return errs
 
     folder = parts[0]
-    ok = re.match(r"^P\d+-.+", folder) or folder in ("X-补丁", "D-诊断")
+    ok = re.match(r"^P\d+-.+", folder) or folder.startswith("V-") or folder in ("X-补丁", "D-诊断")
     if not ok:
-        errs.append(f"目录名不合规：{folder}（只允许 P{{n}}-名称 / X-补丁 / D-诊断）")
+        errs.append(f"目录名不合规：{folder}（只允许 P{{n}}-名称 / V-名称 / X-补丁 / D-诊断）")
     if folder == "X-补丁" and len(parts) < 3:
         errs.append("X-补丁 下必须再有一层主题目录，例如 X-补丁/可数性与a-an/")
     if folder == "D-诊断" and len(parts) > 2:
@@ -99,10 +99,10 @@ def check_content(path: Path, html: str) -> list[str]:
 
     # 考点集中度（依赖 data-topic）；补丁卷与诊断卷天然只考一个主题，豁免
     folder = path.relative_to(QUIZ).parts[0]
-    exempt_topic = folder in ("X-补丁", "D-诊断")
+    exempt_topic = folder in ("X-补丁", "D-诊断") or folder.startswith("V-")
     topics = re.findall(r'data-topic="([^"]+)"', html)
     if exempt_topic:
-        warns.append("补丁/诊断卷：豁免「单一考点 ≤40%」校验")
+        warns.append("补丁/诊断/词汇卷：豁免「单一考点 ≤40%」校验")
     elif not topics:
         warns.append("没有 data-topic 属性，无法校验「单一考点 ≤40%」。P 主干卷必须补上")
     elif total:

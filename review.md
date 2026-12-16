@@ -9,11 +9,11 @@
 
 | key | value |
 |---|---|
-| 待复现 / 已修复 | 36 条 / 0 条 |
-| 到期统计 | **12-15（今天）8 条**（R-01、R-02、R-05、R-18、R-07~R-10）｜12-16：**20 条**（R-06、R-16、R-19~R-36）｜12-17：4 条（R-12、R-13、R-15、R-17）｜12-18：4 条（R-03、R-04、R-11、R-14） |
-| 今日该做 | 取 **5 条**：R-01、R-02、R-05、R-18 + 提前做 **R-24（冠词，最高优先）**；R-07~R-10 属 P7 预练，暂缓 |
-| 优先顺序 | **R-33（被动漏 be）**＞ R-32（助动词后原形）＞ R-34（状语语序）＞ R-36（单复数）＞ R-30（计数结构）＞ R-20 ＞ R-27 ＞ R-24 |
-| 已修复待确认 | 卷 4 验证正确：R-03、R-04、R-11、R-14，连对计 1，12-18 复现确认 |
+| 待复现 / 已修复 | 40 条 / 0 条 |
+| 到期统计 | **12-16（今天）15 条**（R-16、R-19~R-31、R-33）｜12-17：11 条（R-06、R-12、R-13、R-15、R-17、R-32、R-36~R-40）｜12-18：4 条（R-03、R-04、R-11、R-14）｜12-19：2 条（R-34、R-35） |
+| 今日该做 | P2 卷 2 已交付；**今日复现卷没做**，明日随 `X-补丁/谓语形式` 补 5 条（R-37、R-32、R-39） |
+| 优先顺序 | **R-37（完成时滥用）**＞ R-32（助动词后接什么）＞ R-39（谓语写一半）＞ R-36（三单 -s）＞ R-38（时态呼应）＞ R-33（被动漏 be）＞ R-40（把对的改错） |
+| 本案新增 | P2 卷 2 出 R-37～R-40；R-34、R-35 答对 → 连对 1，12-19；R-06、R-32、R-36 复发 → 清零 12-17 |
 | 操作 | 答对 +1 并重算日期；答错清零回 1 天后。每次只做 5 条（约 8 分钟） |
 
 ---
@@ -50,7 +50,7 @@
 | R-03 | 2026-12-18 | 1 | `neither…nor` 后加否定（否定叠加）——**卷 4 已正确** | P1 |
 | R-04 | 2026-12-18 | 1 | 代词格：主语位用宾格（`Neither her…`）——**卷 4 首次修复** | P1 |
 | R-05 | 2026-12-15 | 0 | 词义边界：`commit` ≠ 提交 | P1 |
-| R-06 | 2026-12-16 | 0 | 句首未大写、句末缺句号——**P2 卷 1 复发**：`when he arrived, i had left` | P1 |
+| R-06 | 2026-12-17 | 0 | 句首未大写、句末缺句号——**P2 卷 2 复发**：全篇 `i`、`，。` 中文标点 | P1 |
 | R-07 | 2026-12-15 | 0 | `having` 后误用动词原形 | P7 预练 |
 | R-08 | 2026-12-15 | 0 | 非谓语否定写成 `doesn't` | P7 预练 |
 | R-09 | 2026-12-15 | 0 | 非谓语主动/被动判断错 | P7 预练 |
@@ -76,11 +76,15 @@
 | R-29 | 2026-12-16 | 0 | `suggest` 结构：诊断对但改后仍错（`suggested me see`） | P7 预练 |
 | R-30 | 2026-12-16 | 0 | **不可数名词计数结构缺失**：`two advice`、`two furniture`、`many advice`、`How many furniture` | P4 |
 | R-31 | 2026-12-16 | 0 | **指示词与不可数不匹配**：`these information` | P4 |
-| R-32 | 2026-12-16 | 0 | **助动词后未用动词原形**：`would came` | P2 |
+| R-32 | 2026-12-17 | 0 | **助动词后未用动词原形**：`would came`——**P2 卷 2 复发 2 次**：`have wrote`、`will being` | P2 |
 | R-33 | 2026-12-16 | 0 | **被动语态漏 `be`**：`sent`、`has finished`（应为 `was sent`／`was completed`） | P7 |
-| R-34 | 2026-12-16 | 0 | **时间状语语序**：`at yesterday this time`（应为 `at this time yesterday`） | P3 |
-| R-35 | 2026-12-16 | 0 | **条件句主将从现混搭**：`If it rains … we would` | P9 |
-| R-36 | 2026-12-16 | 0 | **单复数细节漏写**：`five year`、`the earth move` | P1/P4 |
+| R-34 | 2026-12-19 | 1 | **时间状语语序**：`at yesterday this time`——**P2 卷 2 两处都对**（`at 9 pm yesterday`／`at this time tomorrow`） | P3 |
+| R-35 | 2026-12-19 | 1 | **条件句主将从现混搭**：`If it rains … we would`——**P2 卷 2 第 06 题主将从现干净** | P9 |
+| R-36 | 2026-12-17 | 0 | **单复数细节漏写**：`five year`、`the earth move`——**P2 卷 2 复发 2 次**（`travel`、`freeze`），但 `studying`／`five years` 已修好 | P1/P4 |
+| R-37 | 2026-12-17 | 0 | **现在完成当万能过去**：有明确过去时间仍用完成——`has left`（every morning）、`have met`（last Monday）、改错① `have gone`（Last summer） | P2 |
+| R-38 | 2026-12-17 | 0 | **时态呼应未后退**：主句过去、从句仍用 will——`He promised that he will send` | P3 |
+| R-39 | 2026-12-17 | 0 | **谓语只写一半**：助动词后缺实义动词——`had already`（应为 `had already begun`）、`will being`（应为 `will be`） | P2 |
+| R-40 | 2026-12-17 | 0 | **改错把正确处改错**：`who sold tea` → `who sales tea`；改错倾向「换个更难的时态」 | P2 |
 
 ---
 
@@ -380,6 +384,86 @@ sales 是**被比较**的对象，不是自己比。补全成从句即可看出�
 `arrive` 是不及物动词，<b>没有被动语态</b>，不能说 `be arrived`。
 
 改用及物动词 `reach`：`has reached`（且 `the number of` → 单数 `has`）。
+</details>
+
+---
+
+### R-37 · 现在完成不是「已经」的同义词
+
+**自测**：判断下面三句该用什么时态，各改一处错误。
+
+1. I <u>have met</u> an old friend on the street last Monday.
+2. My father <u>has left</u> for work at seven every morning.
+3. Last summer I <u>have gone</u> to a small town in Yunnan.
+
+<details><summary>答案</summary>
+
+1. **met**（last Monday 是明确过去时间，现在完成不能跟）
+2. **leaves**（every morning 是习惯 → 一般现在，三单 -s）
+3. **went**（Last summer 同上）
+
+**规则：现在完成只用在两种场合——① 没有明确过去时间；② 强调影响到现在。**
+句子里只要出现 `yesterday / last week / in 2010 / just now` 这类**明确的过去时间点**，一律一般过去。
+
+判断顺序：**先圈时间状语，再选时态。** 不圈就选，会一律掉进现在完成。
+</details>
+
+---
+
+### R-38 · 时态呼应：will 要后退成 would
+
+**自测**：改正 `He promised that he will send me the file that evening.`
+
+<details><summary>答案</summary>
+
+**He promised that he would send me the file that evening.**
+
+主句是过去（`promised`），从句的将来要后退一步：`will → would`、`can → could`、`may → might`。
+
+**`would` 后面接动词原形**（`would send`，不是 `would sent`）。
+
+对照：`She said she was too busy` —— be 动词你会后退；will 也要。
+</details>
+
+---
+
+### R-39 · 谓语不许只写一半
+
+**自测**：补全这两句的谓语。
+
+1. When I got to the cinema, the film <u>had already</u> ______ (begin).
+2. I <u>will being</u> on the plane at this time tomorrow.
+
+<details><summary>答案</summary>
+
+1. **had already begun**　`had` 是助动词，不能收尾，必须带过去分词。
+2. **will be**　`will` 后接原形；要表进行是 `will be flying` / `will be sitting`，`be` 不能丢。
+
+**检查法：写完谓语，从后往前读一遍，看最后一个词是不是实义动词。**
+`had already` / `will being` 读起来都停在助动词或 -ing 上，这就是漏了。
+</details>
+
+---
+
+### R-40 · 改错不是「换个更难的时态」
+
+**自测**：下面这段有 3 处时态错，找出来。注意有一处**本来就对**，不要改。
+
+`Last summer I go to Yunnan. I met an old man who sold tea. He told me that he lives there for forty years.`
+
+<details><summary>答案</summary>
+
+**两处错**（原题数错了，实际只有两处需要改——这正是要点）：
+
+1. `go` → **went**
+2. `lives` → **had lived**
+3. `who sold tea` **不需要改**，它是对的
+
+**改错的两步顺序：**
+1. 先判断这一句的时间锚点是什么、该用什么时态；
+2. 再决定改不改。
+
+**跳过第一步直接换时态，就会出现「sold → sales」「waited → had waited」这类把对的改错、把简单错改成更复杂错。**
 </details>
 
 ---

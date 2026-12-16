@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P2 时态系统 · 卷 2 解析</title>
+<style>
+  :root{
+    --paper:#F4F2ED; --ink:#1A1A18; --muted:#6B6862; --line:#D8D4CA;
+    --accent:#1F5C4A; --accent-soft:#E4EDE9; --red:#9B3A2E; --red-soft:#F5E7E4;
+    --amber:#8A5A2B; --amber-soft:#F6EEE1;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1160px;margin:0 auto;padding:40px 22px 80px;}
+  header{border-bottom:2px solid var(--ink);padding-bottom:22px;margin-bottom:28px;}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px;}
+  h1{font-size:30px;line-height:1.25;margin:0 0 10px;font-weight:700;letter-spacing:-.01em;}
+  .sub{color:var(--muted);font-size:14px;margin:0;}
+  .cols{display:grid;grid-template-columns:1fr;gap:34px;}
+  @media (min-width:1000px){
+    .cols{grid-template-columns:minmax(0,1fr) 330px;align-items:start;}
+    aside{position:sticky;top:24px;}
+  }
+  .score{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:34px;}
+  .score div{background:#fff;padding:16px 12px;text-align:center;}
+  .score .n{font-size:24px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums;}
+  .score .l{font-size:12px;color:var(--muted);margin-top:4px;}
+  .score .big .n{color:var(--accent);}
+  .score .fail .n{color:var(--red);}
+  @media (max-width:600px){ .score{grid-template-columns:repeat(2,1fr);} }
+  section{margin-top:40px;}
+  h2{font-size:17px;margin:0 0 18px;display:flex;align-items:baseline;gap:12px;font-weight:700;}
+  .idx{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:0 0 26px;background:var(--ink);color:var(--paper);font-size:13px;line-height:1;}
+  .card{border:1px solid var(--line);background:#fff;margin-bottom:14px;}
+  .card-top{display:flex;align-items:center;gap:10px;padding:9px 16px;border-bottom:1px solid var(--line);background:#FAF9F6;}
+  .qno{font-size:12px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:.05em;}
+  .tag{font-size:11px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);}
+  .verdict{margin-left:auto;font-size:12px;font-weight:700;padding:3px 10px;}
+  .v-ok{background:var(--accent-soft);color:var(--accent);}
+  .v-bad{background:var(--red-soft);color:var(--red);}
+  .v-half{background:var(--amber-soft);color:var(--amber);}
+  .body{padding:13px 18px 15px;}
+  .row{margin:0 0 9px;}
+  .lab{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;display:block;margin-bottom:3px;}
+  .q-cn{font-size:15.5px;margin:0;}
+  .cm{font-size:14px;color:var(--muted);margin:0;}
+  .stem{font-size:15px;background:#FAF9F6;border-left:2px solid var(--line);padding:6px 10px;}
+  .yours{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px;background:#FAF9F6;border-left:2px solid var(--line);padding:6px 10px;}
+  .yours.bad{border-left-color:var(--red);background:var(--red-soft);}
+  .yours.ok{border-left-color:var(--accent);background:var(--accent-soft);}
+  .yours.half{border-left-color:var(--amber);background:var(--amber-soft);}
+  .right{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px;background:var(--accent-soft);border-left:2px solid var(--accent);padding:6px 10px;color:#20443A;}
+  .orig{font-size:14.5px;background:#FAF9F6;border-left:2px solid var(--line);padding:8px 12px;}
+  .orig p{margin:0 0 8px;}
+  .orig p:last-child{margin-bottom:0;}
+  .para{font-size:14.5px;background:#FAF9F6;border-left:2px solid var(--line);padding:8px 12px;line-height:1.75;}
+  .err{color:var(--red);text-decoration:line-through;}
+  .fix{color:var(--accent);font-weight:700;}
+  .ana{font-size:14.5px;margin:0 0 6px;}
+  .ana:last-child{margin-bottom:0;}
+  .ana b{color:var(--red);}
+  .ana b.ok{color:var(--accent);}
+  .ana em{font-style:normal;background:#F0EEE7;padding:1px 5px;font-family:ui-monospace,Consolas,monospace;font-size:13.5px;}
+  .ana .fix{color:var(--accent);font-weight:700;}
+  .chk{font-size:12.5px;color:var(--muted);margin-top:3px;background:#FAF9F6;padding:4px 10px;border-left:2px solid var(--line);}
+  aside .box{border:1px solid var(--line);background:#fff;margin-bottom:14px;}
+  aside .box h3{margin:0;padding:11px 16px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--line);background:#FAF9F6;}
+  aside .box .in{padding:14px 16px;font-size:14px;}
+  aside .box .in p{margin:0 0 9px;}
+  aside .box .in p:last-child{margin-bottom:0;}
+  aside ul{margin:0;padding-left:18px;}
+  aside li{margin-bottom:7px;font-size:14px;}
+  aside li:last-child{margin-bottom:0;}
+  .kpi{display:flex;justify-content:space-between;font-size:13.5px;padding:5px 0;border-bottom:1px dotted var(--line);}
+  .kpi:last-child{border-bottom:0;}
+  .kpi span:last-child{font-variant-numeric:tabular-nums;font-weight:700;}
+  .hl{color:var(--red);font-weight:700;}
+  .hl2{color:var(--accent);font-weight:700;}
+  .note{margin-top:30px;padding:16px 18px;background:var(--accent-soft);border-left:3px solid var(--accent);font-size:14px;color:#20443A;}
+  .note b{color:var(--accent);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">P2 时态系统 · 卷 2 · 解析</div>
+    <h1>该用一般过去的三处，全写成了现在完成</h1>
+    <p class="sub">24 题 · 14 / 28（50%）· 填空最长连对 3（门槛 10）· P2 不通过 · 降级为 X-补丁，主线进 P3</p>
+  </header>
+
+  <div class="score">
+    <div class="big"><div class="n">14</div><div class="l">总分 / 28</div></div>
+    <div><div class="n">7 / 15</div><div class="l">一、填空（对 7，半对 3）</div></div>
+    <div><div class="n">3 / 8</div><div class="l">二、中译英（对 3，半对 3）</div></div>
+    <div><div class="n">1 / 5</div><div class="l">三、段落改错</div></div>
+    <div class="fail"><div class="n">3</div><div class="l">填空最长连对 / 门槛 10</div></div>
+  </div>
+
+  <div class="cols">
+    <main>
+
+      <section>
+        <h2><span class="idx">一</span>填空（7 / 15）</h2>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">01</span><span class="tag">一般现在 vs 现在完成</span><span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">My father ______ (leave) for work at seven every morning.</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours bad">has left</div></div>
+            <div class="row"><span class="lab">正确答案</span><div class="right">leaves</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><em>every morning</em> 是习惯，一般现在；主语 <em>my father</em> 三单 → <em>leaves</em>。</p>
+              <p class="ana"><b>你把「已经出门了」的语感套了进来。</b>这句话说的不是今天早上这一次，是「每天早上都这样」——没有「已经」，也没有「结果影响到现在」。</p>
+              <p class="ana">这是本卷新错因 <b>R-37</b>，第 03 题和改错第 ① 处是同一个错。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">02</span><span class="tag">客观真理 · 反例</span><span class="verdict v-half">半对</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">The teacher told us that light ______ (travel) faster than sound.</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours half">travel</div></div>
+            <div class="row"><span class="lab">正确答案</span><div class="right">travels</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><b class="ok">反例这一层你做对了。</b>主句 <em>told</em> 是过去，客观真理不后退，仍用一般现在——卷 1 第 09 题（<em>the earth move</em>）你漏过 -s，这次方向先抓对了。</p>
+              <p class="ana">但形式又漏：<em>light</em> 是第三人称单数 → <em>travels</em>。R-36 复发（本卷共三处：02、21、改错）。</p>
+              <p class="ana">自查「讲述的是一般事实」写得准确——<b>判断层没问题，问题在落笔那一下。</b></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">03</span><span class="tag">一般过去 vs 现在完成</span><span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">I ______ (meet) an old friend on the street last Monday.</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours bad">have met</div></div>
+            <div class="row"><span class="lab">正确答案</span><div class="right">met</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><em>last Monday</em> 是明确的过去时间，<b>现在完成不能跟它</b>——这条正是教程第一节的红线：<span class="err">I have lost it yesterday.</span></p>
+              <p class="ana">同一处规则，你在一卷之内违反两次（01、03），改错第 ① 处再犯一次。<b>不是不知道规则，是看到「做过的事」就反射成完成时。</b></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">04</span><span class="tag">现在进行</span><span class="verdict v-half">半对</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">Look, the children ______ (play) football in the yard.</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours half">are palying</div></div>
+            <div class="row"><span class="lab">正确答案</span><div class="right">are playing</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">时态对：<em>Look,</em> → 此刻正在 → 现在进行。</p>
+              <p class="ana">拼写错 <em>palying</em> → <em>playing</em>。雅思写作里算拼写不计语法，但这类错会拉低 Lexical Resource，卷面要干净。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">05</span><span class="tag">过去进行 + 过去分词</span><span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">At nine last night, I ______ (write) my report.</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours bad">have wrote</div></div>
+            <div class="row"><span class="lab">正确答案</span><div class="right">was writing</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><b>①</b> <em>At nine last night</em> 是过去某一刻 → 过去进行 <em>was writing</em>，不是完成。</p>
+              <p class="ana"><b>②</b> <em>have wrote</em> 本身不成立：<b>have / has / had 后只能接过去分词</b>，<em>wrote</em> 是过去式 → <em>written</em>。这是教程第四节第一条原句（<span class="err">I have went there.</span>）。</p>
+              <p class="ana">R-32 复发。本卷第 19 题的 <em>will being</em> 是同一个病：<b>助动词后面接什么，你没形成硬性反射。</b></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">06</span><span class="tag">主将从现</span><span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">Don't worry, I ______ (call) you as soon as I arrive.</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">will call</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">对。主句 <em>will call</em>，从句 <em>arrive</em> 用一般现在——这就是「主将从现」。</p>
+              <p class="ana">注意：卷 1 第 19 题你在这里混搭成 <em>If it rains … we would stay</em>（R-35）。这次干净，说明规则在，只是要慢下来用。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">07</span><span class="tag">be going to</span><span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">She ______ (buy) a new laptop next week — she has already saved the money.</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours bad">bought</div></div>
+            <div class="row"><span class="lab">正确答案</span><div class="right">is going to buy</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">题干写明 <em>next week</em>、<em>has already saved the money</em>（钱早备好了 → 早已计划）→ be going to，且题目要求了用 <em>be going to</em>。</p>
+              <p class="ana"><b>你写了 bought（过去）。</b>这不是时态知识问题，是 <em>next week</em> 没读进句子。01、03 两题也是同一类：<b>时间词在句子里，但没进入判断。</b></p>
+              <p class="ana">改法固定：<b>动笔前先把时间状语圈出来。</b>圈完再选时态。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">08</span><span class="tag">现在完成</span><span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">I ______ (read) that novel twice.</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">have read</div></div>
+            <div class="row"><span class="lab">解析</span><p class="ana">对。<em>twice</em> 是现在完成的典型标志，形式也正确。</p></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">09</span><span class="tag">现在完成（进行）</span><span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">He ______ (live) in this city since 2018.</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">has been living</div></div>
+            <div class="row"><span class="lab">正确答案</span><div class="right">has lived / has been living</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">形式完全成立，<em>has been living</em> 甚至比 <em>has lived</em> 更能体现「一直住着」。</p>
+              <p class="ana"><b>但自查写「现在完成将来时」——这个词不存在。</b>第 23 题你写了同一个自造名。你心里那个东西是「完成进行」，只是名字错了。名字错不会直接影响得分，但会让你在解释理由时说不清。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">10</span><span class="tag">现在完成进行</span><span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">My eyes are tired because I ______ (stare) at the screen all morning.</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">have been staring</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">对，形式也干净。<em>all morning</em> + 眼睛现在还累 → 从过去持续到现在的动作。</p>
+              <p class="ana">自查「因为还在看」——比标准解释更直白，这个自查是真读了句子的。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">11</span><span class="tag">过去完成</span><span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">When I got to the cinema, the film ______ (already / begin).</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours bad">had already</div></div>
+            <div class="row"><span class="lab">正确答案</span><div class="right">had already begun</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">时态判断对：<em>got</em> 是过去参照点，开演比它更早 → 过去完成。</p>
+              <p class="ana"><b>但谓语只写了一半。</b><em>had</em> 是助动词，不能单独收尾，必须带实义动词的过去分词：<em>had already begun</em>。</p>
+              <p class="ana">新错因 <b>R-39</b>：谓语不完整。这和第 19 题的 <em>will being</em> 是同类——<b>结构搭到一半就停手</b>。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">12</span><span class="tag">过去完成 · 反例</span><span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">By the time we arrived, the guests ______ (leave).</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">had left</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">对。参照点 <em>arrived</em>，离开更早 → 过去完成。</p>
+              <p class="ana">自查「过去的过去，参照物 arrive 已经过去了」——<b>这是全卷最清楚的一条自查。</b>你能说出「参照物」这个词，说明这个概念是通的。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">13</span><span class="tag">时态呼应</span><span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">He promised that he ______ (send) me the file that evening.</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours bad">will send</div></div>
+            <div class="row"><span class="lab">正确答案</span><div class="right">would send</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">主句 <em>promised</em> 是过去 → 从句的将来要后退一步：<em>will → would</em>，<b>would send</b>（would 后接原形，这次正好接对）。</p>
+              <p class="ana">你写 <em>will send</em>，从句还站在现在。<b>自查写「一般将来时」，与实际一致，但两个都错</b>——自查只能查「写的和想的是不是一回事」，查不出「想的本身错了」。</p>
+              <p class="ana">新错因 <b>R-38</b>。对照卷 1 第 14 题：那次你用了 <em>would came</em>（用了 would，形式错，R-32）；这次连 would 都不用。同一个点，两次错法还不一样。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">14</span><span class="tag">时态呼应</span><span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">She said she ______ (be) too busy to come.</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">was</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">对。<em>said</em> + <em>was</em>，后退一步，干净。</p>
+              <p class="ana"><b>这一题和第 13 题是同一条规则</b>：be 动词你能后退，will 就不后退。不是不会，是「will 后退成 would」这一步没连上。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">15</span><span class="tag">一般过去 · 反例</span><span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">I ______ (finish) the report just now.</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">finished</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">对。<em>just now</em> 是明确的过去时间点 → 一般过去。你自查写的「就在刚刚完成，没有什么影响」正是判据。</p>
+              <p class="ana"><b>值得注意：</b>第 01、03 题该用一般过去你写了现在完成，这一题该用一般过去你写对了。<b>规则你握在手里，只是没有每题都用一遍。</b></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2><span class="idx">二</span>中译英（3 / 8）</h2>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">16</span><span class="tag">一般现在</span><span class="verdict v-half">半对</span></div>
+          <div class="body">
+            <div class="row"><p class="q-cn">我每天早上六点起床。</p></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours half">i get up everyday at six am</div></div>
+            <div class="row"><span class="lab">参考答案</span><div class="right">I get up at six every morning.</div></div>
+            <div class="chk">自查：一般现在时 —— 一致 ✓</div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">时态对。三处形式问题：</p>
+              <p class="ana"><b>①</b> 句首 <em>i</em> → <em>I</em>（R-06，本卷 5 处，全篇小写）。</p>
+              <p class="ana"><b>②</b> <em>everyday</em> 是形容词「日常的」（everyday English），「每天」是两个词 <em>every day</em>。</p>
+              <p class="ana"><b>③</b> 句末缺句号。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">17</span><span class="tag">过去进行</span><span class="verdict v-half">半对</span></div>
+          <div class="body">
+            <div class="row"><p class="q-cn">昨天晚上九点我在写报告。</p></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours half">i was writing the report at 9 pm yesterday</div></div>
+            <div class="row"><span class="lab">参考答案</span><div class="right">I was writing my report at nine last night.</div></div>
+            <div class="chk">自查：过去进行 + was writing —— 一致 ✓</div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">时态对。<b>时间状语语序也对</b>：<em>at 9 pm yesterday</em>，小的时间在前、大的在后。</p>
+              <p class="ana">对照卷 1：你在那里写的是 <em>at yesterday this time</em>（R-34）。<b>这次没复发，R-34 记 +1。</b></p>
+              <p class="ana">剩：<em>i</em> → <em>I</em>；报告是自己的 → <em>my report</em>。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">18</span><span class="tag">现在完成</span><span class="verdict v-half">半对</span></div>
+          <div class="body">
+            <div class="row"><p class="q-cn">我去过北京三次。</p></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours half">i have reached Beijing three times</div></div>
+            <div class="row"><span class="lab">参考答案</span><div class="right">I have been to Beijing three times.</div></div>
+            <div class="chk">自查：现在完成时 —— 一致 ✓</div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">时态对（<em>three times</em> → 现在完成）。</p>
+              <p class="ana">动词选错：「去过」是 <em>have been to</em>；<em>reach</em> 是「到达」，瞬间动词，不能配 <em>three times</em>（不能到达三次还都成立了）。</p>
+              <p class="ana">这是 R-05 词义边界的老问题，不是时态问题。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">19</span><span class="tag">将来</span><span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><p class="q-cn">明天这个时候我会在飞机上。</p></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours bad">i will being on the airport at this time tomorrow</div></div>
+            <div class="row"><span class="lab">参考答案</span><div class="right">I will be on the plane at this time tomorrow.</div></div>
+            <div class="chk">自查：将来进行时 —— 方向对，但写出的结构不成立 ✗</div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><b>①</b> <em>will being</em> 不成立：<em>will</em> 后必须原形，进行体是 <em>will be doing</em>——<b>be 不能丢</b>。正确要么 <em>will be</em>，要么 <em>will be flying</em>（R-32 复发，本卷第二次）。</p>
+              <p class="ana"><b>②</b> <em>airport</em> 是机场，飞机上是 <em>on the plane</em>。</p>
+              <p class="ana"><b>③</b> <em>i</em> → <em>I</em>。</p>
+              <p class="ana"><b class="ok">一个做对的地方：</b><em>at this time tomorrow</em> 语序正确，R-34 连续第二次没复发。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">20</span><span class="tag">过去完成</span><span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><p class="q-cn">他到的时候，我已经做完作业了。</p></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">i had finished my work when he arrived</div></div>
+            <div class="row"><span class="lab">参考答案</span><div class="right">When he arrived, I had already finished my homework.</div></div>
+            <div class="chk">自查：arrived / had finished —— 一致 ✓</div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">两个时态全对，先后顺序清楚。</p>
+              <p class="ana">只剩 <em>i</em> → <em>I</em>。这一句是全卷时态最干净的两句之一。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">21</span><span class="tag">客观真理</span><span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><p class="q-cn">水在零度结冰。</p></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours bad">The water freeze at 0 cente。。。</div></div>
+            <div class="row"><span class="lab">参考答案</span><div class="right">Water freezes at zero degrees.</div></div>
+            <div class="chk">自查：一般现在时 —— 一致 ✓</div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">判断对（客观真理 → 一般现在），但三处形式：</p>
+              <p class="ana"><b>①</b> <em>freeze</em> → <em>freezes</em>。water 不可数、第三人称单数，必须 -s。<b>R-36 本卷第三次</b>（02 travel、21 freeze、改错）。</p>
+              <p class="ana"><b>②</b> 泛指的水不加 <em>the</em>。</p>
+              <p class="ana"><b>③</b> 「零度」写不出，用中文句号「。。。」收尾。</p>
+              <p class="ana"><b>第 ③ 点要说重：</b>写不出词就停手，不要用符号糊过去。这一句在真考场上等于作废。不会的词宁可绕：<em>at zero degrees</em> 不会，可以写 <em>at 0°C</em> 或者换一句。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">22</span><span class="tag">过去完成</span><span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><p class="q-cn">我昨天没见到他，因为他已经走了。</p></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">i didn't see him yesterday because he had left</div></div>
+            <div class="row"><span class="lab">参考答案</span><div class="right">I didn't see him yesterday because he had left.</div></div>
+            <div class="chk">自查：一般过去 + 过去完成 —— 一致 ✓</div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">对。<em>didn't see</em>（昨天，一般过去）+ <em>had left</em>（更早，过去完成），两个时态各就各位。</p>
+              <p class="ana">只剩 <em>i</em> → <em>I</em>。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">23</span><span class="tag">现在完成进行</span><span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><p class="q-cn">我学英语已经五年了，现在还在学。</p></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">i have been studying English for five years，and i'm still studying。</div></div>
+            <div class="row"><span class="lab">参考答案</span><div class="right">I have been studying English for five years, and I'm still studying it.</div></div>
+            <div class="chk">自查：现在完成将来时 —— 名字错，谓语对 ✗</div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><b class="ok">这一句要表扬：卷 1 的两处形式错全修好了。</b><em>studing</em> → <em>studying</em>、<em>five year</em> → <em>five years</em>，R-36 在这句上不再复发。</p>
+              <p class="ana">剩：<em>i</em> → <em>I</em>（2 处）、中文逗号句号（，。）、<em>still studying</em> 后缺 <em>it</em>。</p>
+              <p class="ana">自查名「现在完成将来时」和第 09 题同一个自造词，正确名是<b>现在完成进行</b>。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2><span class="idx">三</span>段落改错（1 / 5）</h2>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">24</span><span class="tag">段落改错</span><span class="verdict v-bad">1 / 5</span></div>
+          <div class="body">
+            <div class="row"><span class="lab">原段</span>
+              <div class="para">Last summer I go to a small town in Yunnan. I have never been there before, so everything was new to me. On the first morning, while I walked along the river, I met an old man who sold tea. He told me that he lives there for forty years. I stayed for a week, and since then I am planning to go back again.</div>
+            </div>
+            <div class="row"><span class="lab">你的修改（改后全段）</span>
+              <div class="para">Last summer I <del class="err">go</del> <span class="fix">have gone</span> to a small town in Yunnan. I have never been there before, so everything was new to me. On the first morning, while I walked along the river, I met an old man who <del class="err">sold</del> <span class="fix">sales</span> tea. He told me that he <span class="fix">had lived</span> there for forty years. I stayed for a week, and since then I <del class="err">am planning</del> <span class="fix">was planning</span> to go back again.</div>
+            </div>
+            <div class="row"><span class="lab">五处答案 + 逐处判定</span>
+              <div class="right">① <del class="err">go</del> → <span class="fix">went</span>　② <del class="err">have never been</del> → <span class="fix">had never been</span><br>③ <del class="err">walked</del> → <span class="fix">was walking</span>　④ <del class="err">lives</del> → <span class="fix">had lived</span>　⑤ <del class="err">am planning</del> → <span class="fix">have been planning</span><br><span class="fix">sold 本来就对，不需要改</span></div>
+            </div>
+            <div class="row"><span class="lab">逐条</span>
+              <p class="ana"><b>① 改错</b> 你写 <em>have gone</em>，应为 <span class="fix">went</span>。<em>Last summer</em> 是明确过去时间，现在完成不能跟它——<b>与第 03 题一模一样的错，本卷第三次。</b></p>
+              <p class="ana"><b>② 没改</b> <em>I have never been there before</em> 应该后退：叙述的是「去年那趟之前」从未去过 → <span class="fix">had never been</span>。参照点是去年，不是现在。</p>
+              <p class="ana"><b>③ 没改</b> <em>while I walked</em> → <span class="fix">while I was walking</span>。<em>while</em> 后面接的是被打断的长动作，短动作是 <em>met</em>。<b>「进行时表背景」这一层还没建立。</b></p>
+              <p class="ana"><b>④ 改对</b> <span class="fix">lives → had lived</span>。told 是过去，住四十年在它之前 → 过去完成。<b>全卷唯一改对的一处，而且是主动改对的。</b></p>
+              <p class="ana"><b>⑤ 改错</b> 你写 <em>was planning</em>，应为 <span class="fix">have been planning</span>。<em>since then</em> 是从过去持续到现在、现在还在计划 → 现在完成（进行）。<em>was planning</em> 读到的是「当时在计划，现在不计划了」，与原意相反。</p>
+              <p class="ana"><b>⑥ 新增错误</b> 你把 <em>sold</em> 改成了 <em>sales</em>。<b>原文这里本来是对的</b>——<em>who sold tea</em> 完全成立；<em>sale(s)</em> 是名词，不能作谓语。这是「把对的改错」。</p>
+            </div>
+            <div class="row"><span class="lab">计分</span>
+              <div class="chk">改对 1 处 = 1 分；漏 3 处 0 分；改错 2 处 0 分（其中 1 处把正确处改错）</div>
+            </div>
+            <div class="row"><span class="lab">自查</span>
+              <div class="chk">你写「找到 4 处」，实际改了 4 处、只对 1 处。<b>自查数的是「改了几个」，不是「对了几个」。</b></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="note">
+          <b>这一题暴露的不是时态，是方法。</b>你的改法是「看到动词就换一个更难的时态」：<em>go</em> → <em>have gone</em>、<em>am planning</em> → <em>was planning</em>、<em>sold</em> → <em>sales</em>。
+          卷 1 第 20 题你也是这么改的（<em>waited</em> → <em>had waited</em>）。<b>改错的第一步是先判断这句该是什么时态，不是先找一个更复杂的填进去。</b>
+        </div>
+      </section>
+
+    </main>
+
+    <aside>
+      <div class="box">
+        <h3>分项得分</h3>
+        <div class="in">
+          <div class="kpi"><span>一、填空</span><span class="hl">7 + 3 半 = 8.5 / 15</span></div>
+          <div class="kpi"><span>二、中译英</span><span class="hl2">3 + 3 半 = 4.5 / 8</span></div>
+          <div class="kpi"><span>三、段落改错</span><span class="hl">1 / 5</span></div>
+          <div class="kpi"><span>合计</span><span>14 / 28（50%）</span></div>
+          <div class="kpi"><span>填空最长连对</span><span class="hl">3 / 10</span></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>门槛判定</h3>
+        <div class="in">
+          <p><b>P2 不通过。</b>验收线是填空最长连对 10，实际是 3（第 08–10 题）。</p>
+          <p>按 `profile.md` 3.2 第 1 条：<b>某模块 2 卷仍未过 → 停止加卷，降级为 X-补丁，继续往前走。</b></p>
+          <p>P2 到此结案，<b>不出卷 3</b>。</p>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>判断层：10 / 15</h3>
+        <div class="in">
+          <p>时态判断对的题：02、04、06、08、09、10、11、12、14、15。中译英 8 句判断全对。</p>
+          <p><b>「哪个时态」你已经会选。</b>这一点和卷 1 结论一致，两卷互证，可以定论。</p>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>两条真正的病</h3>
+        <div class="in">
+          <ul>
+            <li><b>动词形式写不对</b>：三单漏 -s（02、21）、助动词后接过去式 / 接 -ing（05 <em>have wrote</em>、19 <em>will being</em>）、谓语写一半（11 <em>had already</em>）。R-32 / R-36 / R-39。</li>
+            <li><b>看到「已经 / 过」就上完成时</b>：01 有 every morning、03 有 last Monday、改错① 有 Last summer，三处都该一般过去。R-37。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>真的进步了</h3>
+        <div class="in">
+          <ul>
+            <li><b>R-34 语序</b>：<em>at 9 pm yesterday</em>、<em>at this time tomorrow</em> 两处都对，卷 1 是 <em>at yesterday this time</em>。</li>
+            <li><b>R-36 部分修复</b>：<em>studying</em>、<em>five years</em> 都对（卷 1 同句两错）。</li>
+            <li><b>R-35 主将从现</b>：第 06 题干净。</li>
+            <li><b>客观真理不后退</b>：第 02 题方向抓对（卷 1 是错的）。</li>
+            <li><b>过去完成判断稳定</b>：12、14、20、22 全对，改错④ 也是自己改对的。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>处理决定</h3>
+        <div class="in">
+          <p><b>① P2 结案。</b>判断层通过，形式层不再加卷——第三卷只会重复刷同一批错。</p>
+          <p><b>② 降级为补丁：</b><code>X-补丁/谓语形式</code>。只练「动词怎么写」：三单 -s、have/had/will 后面接什么、过去分词、谓语不许写一半。这个补丁跨 P2/P3，所以独立成补丁而不是加 P2 卷。</p>
+          <p><b>③ 主线进 P3 句子类型</b>（卷 1 已出，待作答）。语序与间接引语正好对口 R-38。</p>
+          <p><b>④ 先做今日复现卷。</b>R-37、R-38、R-39、R-40 明日到期。</p>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>下一卷怎么改</h3>
+        <div class="in">
+          <p>补丁卷不考时态选择，只考形式：给已经定好的时态名，让填完整谓语。</p>
+          <p>每题固定两栏：<b>时态名（已给）</b> + <b>谓语（填）</b>。这样判断层不再占分，形式层暴露得最干净。</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+</div>
+</body>
+</html>

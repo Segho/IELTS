@@ -3,144 +3,494 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>X-补丁 · 谓语形式 · 卷 1 · 解析</title>
+<title>X-补丁 谓语形式 · 卷 1 解析</title>
 <style>
-  :root{--paper:#F4F2ED;--ink:#1A1A18;--muted:#6B6862;--line:#D8D4CA;--accent:#1F5C4A;--accent-soft:#E4EDE9;--bad:#A33B32;--bad-soft:#F7E6E3;--ok:#2E6B4F;--ok-soft:#E3EFE8;}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
-  main{max-width:820px;margin:0 auto;padding:40px 22px 80px}
-  header{border-bottom:2px solid var(--ink);padding-bottom:20px;margin-bottom:24px}
-  .kicker{font:700 12px/1.4 -apple-system,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
-  h1{font-size:28px;margin:0 0 10px;letter-spacing:-.01em}
-  .sub{color:var(--muted);font-size:14px;margin:0}
-  h2{font-size:17px;margin:36px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
-  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-  th{background:var(--accent-soft);font-weight:700;color:#20443A}
-  td.n{width:34px;color:var(--muted);font-variant-numeric:tabular-nums}
-  .yours{color:var(--bad);text-decoration:line-through}
-  .right{color:var(--ok);font-weight:600}
-  .tag{display:inline-block;font:11px/1 Consolas,monospace;padding:3px 6px;border:1px solid var(--line);color:var(--muted);margin-right:4px}
-  .ok{background:var(--ok-soft);border-left:3px solid var(--ok);padding:14px 16px;margin:16px 0;font-size:14.5px}
-  .bad{background:var(--bad-soft);border-left:3px solid var(--bad);padding:14px 16px;margin:16px 0;font-size:14.5px}
-  .note{background:var(--accent-soft);border-left:3px solid var(--accent);padding:14px 16px;margin:16px 0;font-size:14.5px;color:#20443A}
-  code{font-family:Consolas,monospace;font-size:.92em;background:#fff;padding:1px 5px;border:1px solid var(--line)}
-  ul{margin:8px 0 8px 22px;padding:0}
-  li{margin:5px 0}
-  .big{font-size:30px;font-weight:700;color:var(--accent)}
+  :root{
+    --paper:#F4F2ED; --ink:#1A1A18; --muted:#6B6862; --line:#D8D4CA;
+    --accent:#1F5C4A; --accent-soft:#E4EDE9; --red:#9B3A2E; --red-soft:#F5E7E4;
+    --amber:#8A5A2B; --amber-soft:#F6EEE1;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1160px;margin:0 auto;padding:40px 22px 80px;}
+  header{border-bottom:2px solid var(--ink);padding-bottom:22px;margin-bottom:28px;}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px;}
+  h1{font-size:30px;line-height:1.25;margin:0 0 10px;font-weight:700;letter-spacing:-.01em;}
+  .sub{color:var(--muted);font-size:14px;margin:0;}
+  .cols{display:grid;grid-template-columns:1fr;gap:34px;}
+  @media (min-width:1000px){
+    .cols{grid-template-columns:minmax(0,1fr) 330px;align-items:start;}
+    aside{position:sticky;top:24px;}
+  }
+  .score{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:34px;}
+  .score div{background:#fff;padding:16px 12px;text-align:center;}
+  .score .n{font-size:24px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums;}
+  .score .l{font-size:12px;color:var(--muted);margin-top:4px;}
+  .score .big .n{color:var(--accent);}
+  .score .fail .n{color:var(--red);}
+  @media (max-width:600px){ .score{grid-template-columns:repeat(2,1fr);} }
+  section{margin-top:40px;}
+  h2{font-size:17px;margin:0 0 18px;display:flex;align-items:baseline;gap:12px;font-weight:700;}
+  .idx{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:0 0 26px;background:var(--ink);color:var(--paper);font-size:13px;line-height:1;}
+  .card{border:1px solid var(--line);background:#fff;margin-bottom:14px;}
+  .card-top{display:flex;align-items:center;gap:10px;padding:9px 16px;border-bottom:1px solid var(--line);background:#FAF9F6;}
+  .qno{font-size:12px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:.05em;}
+  .tag{font-size:11px;padding:2px 8px;border:1px solid var(--line);color:var(--muted);}
+  .verdict{margin-left:auto;font-size:12px;font-weight:700;padding:3px 10px;}
+  .v-ok{background:var(--accent-soft);color:var(--accent);}
+  .v-bad{background:var(--red-soft);color:var(--red);}
+  .v-half{background:var(--amber-soft);color:var(--amber);}
+  .body{padding:13px 18px 15px;}
+  .row{margin:0 0 9px;}
+  .lab{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;display:block;margin-bottom:3px;}
+  .q-cn{font-size:15.5px;margin:0;}
+  .stem{font-size:15px;background:#FAF9F6;border-left:2px solid var(--line);padding:6px 10px;}
+  .yours{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px;background:#FAF9F6;border-left:2px solid var(--line);padding:6px 10px;}
+  .yours.bad{border-left-color:var(--red);background:var(--red-soft);}
+  .yours.ok{border-left-color:var(--accent);background:var(--accent-soft);}
+  .yours.half{border-left-color:var(--amber);background:var(--amber-soft);}
+  .right{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px;background:var(--accent-soft);border-left:2px solid var(--accent);padding:6px 10px;color:#20443A;}
+  .para{font-size:14.5px;background:#FAF9F6;border-left:2px solid var(--line);padding:8px 12px;line-height:1.95;}
+  .para span{display:block;}
+  .err{color:var(--red);text-decoration:line-through;}
+  .fix{color:var(--accent);font-weight:700;}
+  .ana{font-size:14.5px;margin:0 0 6px;}
+  .ana:last-child{margin-bottom:0;}
+  .ana b{color:var(--red);}
+  .ana b.ok{color:var(--accent);}
+  .ana em{font-style:normal;background:#F0EEE7;padding:1px 5px;font-family:ui-monospace,Consolas,monospace;font-size:13.5px;}
+  .chk{font-size:12.5px;color:var(--muted);margin-top:3px;background:#FAF9F6;padding:4px 10px;border-left:2px solid var(--line);}
+  aside .box{border:1px solid var(--line);background:#fff;margin-bottom:14px;}
+  aside .box h3{margin:0;padding:11px 16px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--line);background:#FAF9F6;}
+  aside .box .in{padding:14px 16px;font-size:14px;}
+  aside .box .in p{margin:0 0 9px;}
+  aside .box .in p:last-child{margin-bottom:0;}
+  aside ul{margin:0;padding-left:18px;}
+  aside li{margin-bottom:7px;font-size:14px;}
+  aside li:last-child{margin-bottom:0;}
+  .kpi{display:flex;justify-content:space-between;font-size:13.5px;padding:5px 0;border-bottom:1px dotted var(--line);}
+  .kpi:last-child{border-bottom:0;}
+  .kpi span:last-child{font-variant-numeric:tabular-nums;font-weight:700;}
+  .hl{color:var(--red);font-weight:700;}
+  .hl2{color:var(--accent);font-weight:700;}
+  .note{margin-top:30px;padding:16px 18px;background:var(--accent-soft);border-left:3px solid var(--accent);font-size:14px;color:#20443A;}
+  .note b{color:var(--accent);}
 </style>
 </head>
 <body>
-<main>
-<header>
-  <div class="kicker">X-补丁 · 谓语形式 · 解析</div>
-  <h1>形式层仍然不稳，且卡在同一个地方</h1>
-  <p class="sub">2026-12-17 · 总分 12.5 / 25（50%）</p>
-</header>
+<div class="wrap">
 
-<div class="note">
-  <b>一句话结论：</b>结构式基本能说对，但<b>过去分词形式</b>和<b>「过去的过去」</b>两处反复崩。
-  这不是「不知道用哪个时态」，是「知道之后写不出来」。
+  <header>
+    <div class="kicker">X-补丁 · 谓语形式 · 卷 1 · 解析</div>
+    <h1>形式层仍然不稳，且卡在同一个地方</h1>
+    <p class="sub">2026-12-17 · 21 题 · 12.5 / 25（50%）· 填空最长连对 4（门槛 10）· 未通过</p>
+  </header>
+
+  <div class="score">
+    <div class="big"><div class="n">12.5</div><div class="l">总分 / 25</div></div>
+    <div><div class="n">5 / 10</div><div class="l">一、填空</div></div>
+    <div><div class="n">2 / 5</div><div class="l">二、改写</div></div>
+    <div><div class="n">2.5 / 5</div><div class="l">三、中译英</div></div>
+    <div><div class="n">3 / 5</div><div class="l">四、段落改错</div></div>
+  </div>
+
+  <div class="note">
+    <b>一句话结论：</b>结构式基本能说对，但<b>过去分词的形式</b>和<b>「过去的过去」</b>两处反复崩。
+    这不是「不知道用哪个时态」，是「知道之后写不出来」。
+  </div>
+
+  <div class="cols">
+    <main>
+
+      <section>
+        <h2><span class="idx">一</span>填空（5 / 10）</h2>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">01</span><span class="tag">过去的过去</span><span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">By the time we arrived, the film ______ (start).</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours bad">started</div></div>
+            <div class="row"><span class="lab">正确答案</span><div class="right">had started</div></div>
+            <div class="chk">自查：一般过去时 —— 与实际一致，但两个都错</div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><em>By the time we arrived</em> 已经把第二个过去点（arrived）摆在句子里，开演比它更早 → <b>had + 过去分词</b>。</p>
+              <p class="ana">这一处和 P2 卷 2 第 12 题（<em>By the time we arrived, the guests ___</em>）是同一个句式，那次你写对了 <em>had left</em>。<b>同样的句式，这次退回一般过去。</b>R-41。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">02</span><span class="tag">被动 · 过去</span><span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">The bridge ______ (build) in 1998.</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">was built</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">对。<em>be + 过去分词</em> 两层都到位：<em>was</em>（过去、单数）+ <em>built</em>（不规则分词）。</p>
+              <p class="ana"><b>这一题恰好证明第 18 题不是不会：</b>同一个 <em>build</em>，填空能写对，中译英写成了 <em>has built</em>。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">03</span><span class="tag">时态呼应</span><span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">He promised that he ______ (send) the file the next day.</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">would send</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">对。<em>promised</em> 是过去 → 从句将来后退成 <em>would send</em>，且 would 后接原形，两层都对。</p>
+              <p class="ana"><b class="ok">这是 R-38 的修复证据</b>：P2 卷 2 第 13 题同一句你写的是 <em>will send</em>。同结构、改对了。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">04</span><span class="tag">被动 · 将来</span><span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">A new library ______ (open) next month.</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">will open</div></div>
+            <div class="row"><span class="lab">参考答案</span><div class="right">will be opened / will open</div></div>
+            <div class="chk">自查：一般将来 —— 一致 ✓</div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">判对。<em>open</em> 可以用作不及物（「开门营业」），<em>a new library will open</em> 成立，所以不算错。</p>
+              <p class="ana"><b>题目本身有歧义</b>：想考被动的话应该换成 <em>build / complete</em> 这类必须被动的动词。已记入出题注意，不再出现在卷 2。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">05</span><span class="tag">现在完成</span><span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">She ______ (work) here since 2015.</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">has worked</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">对。<em>since + 时间点</em> → 现在完成；主语 she 用 <em>has</em>，<em>worked</em> 是规则分词。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">06</span><span class="tag">过去的过去 · 否定</span><span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">I ______ (never / see) such a sunset before that day.</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours bad">had never see</div></div>
+            <div class="row"><span class="lab">正确答案</span><div class="right">had never seen</div></div>
+            <div class="chk">自查：过去完成 —— 结构与实际一致，但分词写成了原形</div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><b>结构式你写对了（过去完成），落笔却把 seen 写成了 see。</b></p>
+              <p class="ana"><em>before that day</em> 给出第二个过去点，必须 <em>had + 过去分词</em>；<em>see</em> 的分词是 <em>seen</em>，不是 see 也不是 saw。</p>
+              <p class="ana">R-42：不规则分词表没背熟。这是本卷最核心的一处——<b>规则会、词形不会。</b></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">07</span><span class="tag">被动 · 现在完成 · 否定</span><span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">The results ______ (not / publish) yet.</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours bad">has not published</div></div>
+            <div class="row"><span class="lab">正确答案</span><div class="right">have not been published</div></div>
+            <div class="chk">自查：现在完成时 —— 时态对，漏了被动和复数</div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><b>①</b> 主语 <em>results</em> 是复数 → <em>have</em>，不是 has。</p>
+              <p class="ana"><b>②</b> 结果是<b>被发布</b>的 → <em>have been published</em>，<em>been</em> 不能丢。</p>
+              <p class="ana">R-43（被动缺 be/been）+ R-36（主谓 -s 方向反了）。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">08</span><span class="tag">谓语不许写一半</span><span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">He ______ already ______ (leave) when I called.</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">had / left</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">对。<em>had already left</em>，两个空都填了，<em>left</em> 也是正确的分词。</p>
+              <p class="ana"><b class="ok">这正是 P2 卷 2 第 11 题的问题（当时只写了 <em>had already</em>，缺 begun）。这一题补上了。</b>R-39 在本句修复。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">09</span><span class="tag">被动 · 将来</span><span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">The meeting ______ (hold) tomorrow morning.</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours bad">will be hold</div></div>
+            <div class="row"><span class="lab">正确答案</span><div class="right">will be held</div></div>
+            <div class="chk">自查：一般将来时 —— 被动结构搭对了，分词没变</div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><em>will be + 过去分词</em> 的架子搭对了，<b>但 hold 的分词是 held</b>，不是 hold。</p>
+              <p class="ana">R-42 第二次。和 06 的 <em>see → seen</em>、18 的 <em>build → built</em> 是同一批漏洞。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">10</span><span class="tag">现在完成 · 结果</span><span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">Look! The window ______ (break).</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours bad">was broken</div></div>
+            <div class="row"><span class="lab">正确答案</span><div class="right">has been broken</div></div>
+            <div class="chk">自查：现在完成时 —— <b>与实际不符</b>（你写的是过去时）</div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><em>Look!</em> 说的是「现在的结果」：玻璃现在还是碎的 → <b>has been broken</b>。</p>
+              <p class="ana">两层：时态该现在完成（R-37），语态该被动（R-43）。你写的 <em>was broken</em> 两层都没落对。</p>
+              <p class="ana"><b>自查这次失效了</b>：你写「现在完成时」，落笔是 <em>was broken</em>——全卷唯一一处自查与谓语不符。写完要回读一遍谓语。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2><span class="idx">二</span>改写（2 / 5）</h2>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">11</span><span class="tag">改被动 · 保持时态</span><span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">改为被动，保持时态：They <b>will announce</b> the results tomorrow.</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours bad">The results would be announced by them at tomorrow</div></div>
+            <div class="row"><span class="lab">参考答案</span><div class="right">The results will be announced tomorrow.</div></div>
+            <div class="chk">自查：be done —— 只写了结构，没写时态</div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><b>① 时态被改掉了</b>：原句 <em>will</em>，你写成 <em>would</em>。题目要求「保持时态」，这是改写题的硬约束。R-44。</p>
+              <p class="ana"><b>②</b> <em>at tomorrow</em>：<em>tomorrow</em> 前不加介词。</p>
+              <p class="ana"><b>③</b> <em>by them</em> 多余，改被动时主语不明就删掉。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">12</span><span class="tag">改被动 · 保持时态</span><span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">改为被动，保持时态：Someone <b>has broken</b> the window.</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours bad">The window was broken by someone</div></div>
+            <div class="row"><span class="lab">参考答案</span><div class="right">The window has been broken.</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><b>时态又降了一级</b>：原句现在完成 <em>has broken</em> → 被动应是 <em>has been broken</em>，你写成了一般过去的 <em>was broken</em>。</p>
+              <p class="ana">被动结构本身是对的（<em>be + broken</em>），<b>错的只是时态没跟着走</b>。和 11 题同一处：<b>改写只动语态，不动时态。</b>R-44。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">13</span><span class="tag">合并 · 过去完成</span><span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">两句合并，用 After 开头、用过去完成：She left the office. Then the phone rang.</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours bad">After she left the office, the phone started to ring</div></div>
+            <div class="row"><span class="lab">参考答案</span><div class="right">After she had left the office, the phone rang.</div></div>
+            <div class="chk">自查：未填</div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><b>① 过去完成没写出来</b>：离开在响铃之前 → <em>had left</em>。R-41。</p>
+              <p class="ana"><b>② 擅自换词</b>：<em>rang</em> 改成了 <em>started to ring</em>。题目说「只能改谓语部分，不要换词」，这里换了一个结构。</p>
+              <p class="ana"><b>③ 自查栏空白</b>：改写题不填自查，等于放弃事后核对。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">14</span><span class="tag">间接引语</span><span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">直接引语改间接引语：He said, "I <b>am</b> busy now."</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">he said that he was busy</div></div>
+            <div class="row"><span class="lab">参考答案</span><div class="right">He said that he was busy then.</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">对。<em>am → was</em> 后退做对了，这正是第 03 题同一条规则（R-38 已通）。</p>
+              <p class="ana">两处小问题：句首 <em>he</em> → <em>He</em>（R-06，全卷小写复发）；<em>now</em> 应改成 <em>then</em>。都不影响判对。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">15</span><span class="tag">改被动 · 否定</span><span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><div class="stem">改为被动：They <b>did not finish</b> the work on time.</div></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">The work was not finished on time</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">对。时态保持（一般过去）、语态改对（<em>was not finished</em>）、否定位置正确。</p>
+              <p class="ana"><b>和 11、12 对比看：</b>你完全会改被动——只是那两题把时态动了。三题合起来的结论是「<b>办法会，纪律不严</b>」。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2><span class="idx">三</span>中译英（2.5 / 5）</h2>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">16</span><span class="tag">被动 · 必须</span><span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><p class="q-cn">报告必须在周五前完成。</p></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">The report must be finished before Friday</div></div>
+            <div class="row"><span class="lab">参考答案</span><div class="right">The report must be finished by Friday.</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">对。<em>must be + 分词</em> 完整，<em>before Friday</em> 也可以（<em>by Friday</em> 更贴合「之前完成」）。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">17</span><span class="tag">过去的过去</span><span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><p class="q-cn">我到那儿的时候，会议已经开始了。</p></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours bad">The meeting was holding before i arrived</div></div>
+            <div class="row"><span class="lab">参考答案</span><div class="right">The meeting had already started when I arrived.</div></div>
+            <div class="chk">自查：过去进行时 —— 方向选错</div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><b>① 时态错</b>：「已经开始了」= 在 arrived 之前就发生了 → <em>had already started</em>，不是进行。R-41。</p>
+              <p class="ana"><b>② hold 用错</b>：<em>hold</em> 是及物动词（hold a meeting），不能写成 <em>the meeting was holding</em>（会议自己在进行不可能）。会议「开始」用 <em>start / begin</em>。</p>
+              <p class="ana"><b>③</b> <em>i</em> → <em>I</em>（R-06）。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">18</span><span class="tag">被动 · 过去</span><span class="verdict v-bad">错</span></div>
+          <div class="body">
+            <div class="row"><p class="q-cn">这座桥是 1998 年建的。</p></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours bad">The bridge has built in 1998</div></div>
+            <div class="row"><span class="lab">参考答案</span><div class="right">The bridge was built in 1998.</div></div>
+            <div class="chk">自查：过去完成时 —— 与实际不符（写的是现在完成，且无被动）</div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana"><b>① 缺被动 be</b>：<em>has built</em> 是主动（桥建了什么东西），应为 <em>was built</em>。R-43。</p>
+              <p class="ana"><b>② 时态错</b>：<em>in 1998</em> 是明确过去时间，现在完成不能跟。R-37。</p>
+              <p class="ana"><b>对照第 02 题</b>：同一句，填空你写的就是 <em>was built</em>，全对。<b>填空能做对、翻译做错，说明不是能力问题，是写句子时没有把形式过一遍。</b></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">19</span><span class="tag">时态呼应</span><span class="verdict v-ok">对</span></div>
+          <div class="body">
+            <div class="row"><p class="q-cn">他答应第二天把文件发给我。</p></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours ok">He promised me he would give me the file on the second day</div></div>
+            <div class="row"><span class="lab">参考答案</span><div class="right">He promised that he would send me the file the next day.</div></div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">对。<em>promised</em> + <em>would give</em>，时态呼应到位。</p>
+              <p class="ana">只剩「第二天」：<em>on the second day</em> → <em>the next day</em>（间接引语里「第二天」是 <em>the next day</em>，不是序数词）。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">20</span><span class="tag">现在完成</span><span class="verdict v-half">半对</span></div>
+          <div class="body">
+            <div class="row"><p class="q-cn">从 2015 年起她就在这里工作。</p></div>
+            <div class="row"><span class="lab">你的答案</span><div class="yours half">She has worked in here since 2015</div></div>
+            <div class="row"><span class="lab">参考答案</span><div class="right">She has worked here since 2015.</div></div>
+            <div class="chk">自查：have done —— 结构对，has 与实际一致 ✓</div>
+            <div class="row"><span class="lab">解析</span>
+              <p class="ana">谓语形式完全正确：<em>has worked</em> + <em>since 2015</em>。</p>
+              <p class="ana"><b>in here 多余</b>：<em>here</em> 本身就是副词，前面不加介词。R-05 介词家族的老毛病（卷 3 <em>in school</em>）。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2><span class="idx">四</span>段落改错（3 / 5）</h2>
+
+        <div class="card">
+          <div class="card-top"><span class="qno">21</span><span class="tag">段落改错</span><span class="verdict v-half">3 / 5</span></div>
+          <div class="body">
+            <div class="row"><span class="lab">原段</span>
+              <div class="para">
+                <span>Last year our company <b>have decided</b> to move to a new building.</span>
+                <span>The building <b>was finish</b> in June, and we moved in at the end of that month.</span>
+                <span>By the time we arrived, the furniture <b>already arrived</b>, so we started work immediately.</span>
+                <span>Since then we <b>have work</b> there for six months.</span>
+                <span>Next month a new branch <b>will opened</b> in the south of the city.</span>
+              </div>
+            </div>
+            <div class="row"><span class="lab">五处答案</span>
+              <div class="right">① <del class="err">have decided</del> → <span class="fix">decided</span>　② <del class="err">was finish</del> → <span class="fix">was finished</span><br>③ <del class="err">already arrived</del> → <span class="fix">had already arrived</span>　④ <del class="err">have work</del> → <span class="fix">have worked</span>　⑤ <del class="err">will opened</del> → <span class="fix">will open / will be opened</span></div>
+            </div>
+            <div class="row"><span class="lab">你的改法</span>
+              <div class="yours">① has decided　② was finished　③ has already arrived　④ have worked　⑤ will open</div>
+            </div>
+            <div class="row"><span class="lab">逐处判定</span>
+              <p class="ana"><b>① 改错</b> 你写 <em>has decided</em>，应为 <span class="fix">decided</span>。<em>Last year</em> 是明确过去时间，不能用现在完成。<b>R-37 的老毛病，本卷第 3 次</b>（还有 10、18）。</p>
+              <p class="ana"><b class="ok">② 改对</b> <span class="fix">was finish → was finished</span>，被动意识起作用了。</p>
+              <p class="ana"><b>③ 改错</b> 你写 <em>has already arrived</em>，应为 <span class="fix">had already arrived</span>。<em>By the time we arrived</em> 是第二个过去点 → 过去完成。R-41。</p>
+              <p class="ana"><b class="ok">④ 改对</b> <span class="fix">have work → have worked</span>，分词补上了。</p>
+              <p class="ana"><b class="ok">⑤ 改对</b> <span class="fix">will opened → will open</span>，助动词后原形。这一处也顺便证明了 R-32 在修。</p>
+            </div>
+            <div class="row"><span class="lab">自查</span>
+              <div class="chk">问的是「哪几处属于被动」，未填。② 和 ⑤ 你都改对了，说明被动是看见了，只是没写出来。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="note">
+          <b>①③ 的错法完全相同：把「明确过去」和「过去的过去」都改成了现在完成。</b>
+          你对「已经」的反射还是现在完成——这正是 P2 卷 2 定下的 R-37，三卷连着出现。
+          改错时的顺序必须是：<b>先找时间锚点 → 再定时态 → 最后落笔。</b>
+        </div>
+      </section>
+
+    </main>
+
+    <aside>
+      <div class="box">
+        <h3>分项得分</h3>
+        <div class="in">
+          <div class="kpi"><span>一、填空</span><span class="hl">5 / 10（最长连对 4）</span></div>
+          <div class="kpi"><span>二、改写</span><span class="hl">2 / 5</span></div>
+          <div class="kpi"><span>三、中译英</span><span class="hl2">2.5 / 5</span></div>
+          <div class="kpi"><span>四、段落改错</span><span class="hl2">3 / 5</span></div>
+          <div class="kpi"><span>合计</span><span>12.5 / 25（50%）</span></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>三条诊断</h3>
+        <div class="in">
+          <p><b>1. 不规则分词是硬伤（R-42）</b><br>错的三个词：<em>seen</em> / <em>held</em> / <em>built</em>。结构式背得出，词形背不出。</p>
+          <p><b>2.「过去的过去」几乎全崩（R-41）</b><br>5 处：01、13、17、段落①③，其中 3 处写成了现在完成。</p>
+          <p><b>3. 改写时把时态改掉（R-44）</b><br>11 题 <em>will → would</em>，12 题 <em>has broken → was broken</em>。只动语态，不动时态。</p>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>真的进步了</h3>
+        <div class="in">
+          <ul>
+            <li><b>R-38 时态呼应</b>：03 <em>would send</em>、14 <em>was busy</em>、19 <em>would give</em> 三处都对（P2 卷 2 第 13 题还是 will send）。</li>
+            <li><b>R-39 谓语写一半</b>：08 <em>had / left</em> 两个空都填了。</li>
+            <li><b>R-32 助动词后原形</b>：段落 ⑤ <em>will open</em> 改对。</li>
+            <li><b>被动结构本身</b>：02、15、16、段落② 全对——架子会搭，问题在时态和分词。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>判定</h3>
+        <div class="in">
+          <p><b>填空 4 &lt; 10、改写+翻译 4.5 &lt; 7、段落 3 &lt; 4，三条线全未达 → 卷 1 不通过。</b></p>
+          <p>补丁不打等级，只打到「形式稳定」为止；仍留在 P3 之前，不往后推新模块。</p>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>下一步</h3>
+        <div class="in">
+          <p><b>①</b> 不规则动词过去分词表：先背 30 个高频（see / hold / build / break / leave / take / give / write / speak / choose…），每天 10 个。</p>
+          <p><b>②</b> 过去完成专项 20 句：两个时间点，全部写成 <em>had + 过去分词</em>。</p>
+          <p><b>③</b> 补丁卷 2：只考「过去完成 + 不规则分词」，15 题，纯输出。</p>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>出题修正</h3>
+        <div class="in">
+          <p>第 04 题 <em>open</em> 有歧义（可不及物），被动考点不纯。卷 2 换 <em>complete / build / publish</em> 这类必须被动的动词。</p>
+          <p>本卷题干小标题直接写了考点名（如「过去的过去」），按 README 十一已禁止，卷 2 一律改中性编号。</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
 </div>
-
-<h2>总览</h2>
-<table>
-  <tr><th>部分</th><th>得分</th><th>达标线</th><th>判定</th></tr>
-  <tr><td>一、填空</td><td>5 / 10（最长连对 4）</td><td>连对 10</td><td style="color:#A33B32">未过</td></tr>
-  <tr><td>二、改写</td><td>2 / 5</td><td rowspan="2">合计 ≥ 7 / 10</td><td style="color:#A33B32">未过</td></tr>
-  <tr><td>三、中译英</td><td>2.5 / 5</td><td style="color:#A33B32">未过</td></tr>
-  <tr><td>四、段落改错</td><td>3 / 5</td><td>≥ 4 / 5</td><td style="color:#A33B32">未过</td></tr>
-</table>
-
-<h2>一、填空</h2>
-<table>
-  <tr><th class="n">#</th><th>你的答案</th><th>正确答案</th><th>判定 · 错因</th></tr>
-  <tr><td class="n">01</td><td class="yours">started</td><td class="right">had started</td><td>✗ <span class="tag">R-41</span> By the time 已给出第二个过去点，必须过去的过去</td></tr>
-  <tr><td class="n">02</td><td>was built</td><td class="right">was built</td><td>✓</td></tr>
-  <tr><td class="n">03</td><td>would send</td><td class="right">would send</td><td>✓ 时态呼应后退做对了</td></tr>
-  <tr><td class="n">04</td><td>will open</td><td class="right">will open / will be opened</td><td>✓ 判对（open 可不及物），但题目设计有歧义，已记录</td></tr>
-  <tr><td class="n">05</td><td>has worked</td><td class="right">has worked</td><td>✓</td></tr>
-  <tr><td class="n">06</td><td class="yours">had never see</td><td class="right">had never seen</td><td>✗ <span class="tag">R-42</span> 结构式写的是「过去完成」，但分词写成原形</td></tr>
-  <tr><td class="n">07</td><td class="yours">has not published</td><td class="right">have not been published</td><td>✗ <span class="tag">R-43</span> 主语复数用 have；results 是被发布，缺 been</td></tr>
-  <tr><td class="n">08</td><td>had / left</td><td class="right">had already left</td><td>✓</td></tr>
-  <tr><td class="n">09</td><td class="yours">will be hold</td><td class="right">will be held</td><td>✗ <span class="tag">R-42</span> 被动结构对了，<code>hold</code> 的分词没变</td></tr>
-  <tr><td class="n">10</td><td class="yours">was broken</td><td class="right">has been broken</td><td>✗ <span class="tag">R-37</span> Look! 是现在的结果，不能用过去时</td></tr>
-</table>
-
-<div class="bad">
-  <b>这一部分最能说明问题：</b>第 06、09、10 题你在自查栏写的结构式分别是「过去完成」「一般将来」「现在完成」——
-  <b>结构式是对的</b>，落笔却写成 <code>had never see</code>、<code>will be hold</code>、<code>was broken</code>。
-  说明卡点是<b>过去分词的形式</b>，不是时态选择。
-</div>
-
-<h2>二、改写</h2>
-<table>
-  <tr><th class="n">#</th><th>你的答案</th><th>正确答案</th><th>判定 · 错因</th></tr>
-  <tr><td class="n">11</td><td class="yours">The results would be announced by them at tomorrow</td><td class="right">The results will be announced tomorrow</td><td>✗ <span class="tag">R-44</span> 原句 will，被改成 would；<code>at tomorrow</code> 介词多余</td></tr>
-  <tr><td class="n">12</td><td class="yours">The window was broken by someone</td><td class="right">The window has been broken</td><td>✗ <span class="tag">R-44</span> 原句 has broken，改写时把时态改掉了</td></tr>
-  <tr><td class="n">13</td><td class="yours">After she left the office, the phone started to ring</td><td class="right">After she had left the office, the phone rang</td><td>✗ <span class="tag">R-41</span> 未用过去完成；且擅自把 rang 换成 started to ring</td></tr>
-  <tr><td class="n">14</td><td>he said that he was busy</td><td class="right">He said that he was busy then</td><td>✓（缺 then，可接受）</td></tr>
-  <tr><td class="n">15</td><td>The work was not finished on time</td><td class="right">The work was not finished on time</td><td>✓</td></tr>
-</table>
-
-<h2>三、中译英</h2>
-<table>
-  <tr><th class="n">#</th><th>你的答案</th><th>正确答案</th><th>判定 · 错因</th></tr>
-  <tr><td class="n">16</td><td>The report must be finished before Friday</td><td class="right">The report must be finished by Friday</td><td>✓（before 可接受）</td></tr>
-  <tr><td class="n">17</td><td class="yours">The meeting was holding before i arrived</td><td class="right">The meeting had already started when I arrived</td><td>✗ <span class="tag">R-41</span> 该用过去完成；<code>holding</code> 也不能这么用（hold 及物）</td></tr>
-  <tr><td class="n">18</td><td class="yours">The bridge has built in 1998</td><td class="right">The bridge was built in 1998</td><td>✗ <span class="tag">R-43</span> 缺被动 be；且 1998 是明确过去时间，不能用现在完成</td></tr>
-  <tr><td class="n">19</td><td>He promised me he would give me the file on the second day</td><td class="right">He promised that he would send me the file the next day</td><td>✓（<code>on the second day</code> 应为 <code>the next day</code>）</td></tr>
-  <tr><td class="n">20</td><td class="yours">She has worked in here since 2015</td><td class="right">She has worked here since 2015</td><td>△ 半对 <span class="tag">R-05</span> 谓语形式对，<code>in here</code> 介词多余</td></tr>
-</table>
-
-<h2>四、段落改错</h2>
-<table>
-  <tr><th class="n">#</th><th>原文</th><th>你的改法</th><th>判定</th></tr>
-  <tr><td class="n">①</td><td>have decided</td><td class="yours">has decided</td><td>✗ <span class="tag">R-37</span> <code>Last year</code> 是明确过去 → <b>decided</b></td></tr>
-  <tr><td class="n">②</td><td>was finish</td><td>was finished</td><td>✓</td></tr>
-  <tr><td class="n">③</td><td>already arrived</td><td class="yours">has already arrived</td><td>✗ <span class="tag">R-41</span> By the time we arrived → <b>had already arrived</b></td></tr>
-  <tr><td class="n">④</td><td>have work</td><td>have worked</td><td>✓</td></tr>
-  <tr><td class="n">⑤</td><td>will opened</td><td>will open</td><td>✓（也可 will be opened）</td></tr>
-</table>
-
-<div class="ok">
-  <b>一处进步：</b>段落里 ②④⑤ 三处都改对了，其中 ② 和 ⑤ 是被动意识在起作用。
-  但 ①③ 两处的错法完全相同——<b>把「明确过去」和「过去的过去」都改成了现在完成</b>，这正是 R-37 的老毛病。
-</div>
-
-<h2>三条关键诊断</h2>
-
-<div class="bad">
-  <b>1. 过去分词形式是硬伤（新增 R-42）</b><br>
-  错的三个词：<code>see → seen</code>、<code>hold → held</code>、<code>build → built</code>。
-  这三个都是不规则动词。<b>你能背出结构式，但背不出具体形式。</b><br>
-  这不是语法问题，是<u>不规则动词表没背熟</u>。
-</div>
-
-<div class="bad">
-  <b>2.「过去的过去」几乎全崩（R-41）</b><br>
-  涉及 5 处：填空 01、改写 13、翻译 17、段落 ①③。<b>其中 3 处你改成了现在完成。</b><br>
-  规则只有一条：<b>句中只要出现两个过去时间点，较早那个用 <code>had + 过去分词</code>。</b>
-</div>
-
-<div class="bad">
-  <b>3. 改写时把原句时态改掉了（R-44）</b><br>
-  第 11 题 <code>will → would</code>，第 12 题 <code>has broken → was broken</code>。<br>
-  改写题的铁律：<b>只改语态，不动时态。</b> 这是抄写纪律问题，不是语言能力问题。
-</div>
-
-<h2>下一步</h2>
-<table>
-  <tr><th>优先</th><th>动作</th></tr>
-  <tr><td>①</td><td><b>不规则动词过去分词表</b>：先背 30 个高频（see/hold/build/break/leave/take/give/write/speak/choose…），每天 10 个</td></tr>
-  <tr><td>②</td><td>过去完成专项：给两个时间点的句子，全部改写成 <code>had + V-ed</code>，20 句</td></tr>
-  <tr><td>③</td><td>补丁卷 2：只考「过去完成 + 不规则分词」，题量 15，形式纯输出</td></tr>
-</table>
-
-<div class="note">
-  <b>判定：</b>X-补丁 谓语形式 <b>卷 1 未通过</b>，不进 P3 之后的模块，先补 ①②。
-  补丁不打等级，只打到「形式稳定」为止。
-</div>
-</main>
 </body>
 </html>

@@ -85,16 +85,16 @@ def check_content(path: Path, html: str) -> list[str]:
     if not sections:
         errs.append("找不到 <section> 结构，无法校验题型分布")
 
-    # 中译英占比
+    # 产出题占比（中译英 / 改写 / 翻译 都算写整句）
     trans = 0
     for title, body in sections:
-        if "中译英" in title or "翻译" in title:
+        if any(k in title for k in ("中译英", "翻译", "改写")):
             trans += len(re.findall(r'data-q="', body))
     if total:
         ratio = trans / total
         if ratio < TRANSLATION_MIN_RATIO - 1e-9:
             errs.append(
-                f"中译英占比不足：{trans}/{total} = {ratio:.0%}（要求 ≥33%）"
+                f"产出题占比不足：{trans}/{total} = {ratio:.0%}（要求 ≥33%）"
             )
 
     # 考点集中度（依赖 data-topic）；补丁卷与诊断卷天然只考一个主题，豁免
@@ -138,6 +138,55 @@ def check_content(path: Path, html: str) -> list[str]:
     return errs, warns
 
 
+def _norm(text: str) -> str:
+    """归一化：去标签、去填空下划线、去空白与标点，只留字母/数字/汉字。"""
+    text = re.sub(r"<[^>]+>", " ", text)
+    for a, b in (("&nbsp;", " "), ("&amp;", "&"), ("&lt;", "<"), ("&gt;", ">")):
+        text = text.replace(a, b)
+    text = text.replace("_", "").lower()
+    return re.sub(r"[^0-9a-z\u4e00-\u9fff]+", "", text)
+
+
+def _question_texts(quiz_html: str) -> list[str]:
+    """按题抽取原题文本：优先 stem，其次 para，其次 qtext。"""
+    out, seen = [], set()
+
+    def add(text: str) -> None:
+        key = _norm(text)
+        if key and key not in seen:
+            seen.add(key)
+            out.append(text)
+
+    for block in re.split(r'<div class="q"', quiz_html)[1:]:
+        for cls in ("stem", "para", "qtext"):
+            m = re.search(r'<[a-z]+ class="%s"[^>]*>(.*?)</[a-z]+>' % cls, block, re.S)
+            if m:
+                add(m.group(1))
+                break
+    # 段落改错的原段可能写在 .q 之外
+    for m in re.finditer(r'<div class="para">(.*?)</div>', quiz_html, re.S):
+        add(m.group(1))
+    return out
+
+
+def check_independence(analysis: Path, html: str) -> list[str]:
+    """解析必须可独立学习：原卷每一题的题干都要原样出现在解析里。"""
+    quiz = analysis.with_name(analysis.name.replace("解析", ""))
+    if not quiz.is_file():
+        return []
+    texts = [t for t in _question_texts(quiz.read_text(encoding="utf-8", errors="replace"))
+             if len(_norm(t)) >= 8
+             and not re.sub(r"<[^>]+>", "", t).strip().endswith(("：", ":"))]
+    if not texts:
+        return []
+    body = _norm(html)
+    missing = [t for t in texts if _norm(t) not in body]
+    if not missing:
+        return []
+    sample = re.sub(r"<[^>]+>", "", missing[0]).strip()[:28]
+    return [f"解析缺 {len(missing)} / {len(texts)} 处原题，不能独立学习（例：「{sample}」）"]
+
+
 def check_analysis(html: str) -> list[str]:
     """解析报告：每张题卡必须带原题（stem / q-cn / para / orig 之一）。"""
     errs = []
@@ -162,8 +211,9 @@ def check(path: Path) -> bool:
     errs = check_location(path)
 
     if "解析" in path.stem:
-        print("  解析报告：路径 + 原题完整性")
+        print("  解析报告：路径 + 原题完整性 + 可独立学习")
         errs += check_analysis(html)
+        errs += check_independence(path, html)
         warns = []
     else:
         e, warns = check_content(path, html)

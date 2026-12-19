@@ -48,15 +48,20 @@ def check_location(path: Path) -> list[str]:
         return errs
 
     folder = parts[0]
-    ok = re.match(r"^P\d+-.+", folder) or folder.startswith("V-") or folder in ("X-补丁", "D-诊断")
+    ok = re.match(r"^P\d+-.+", folder) or folder.startswith(("V-", "R-")) or folder in ("X-补丁", "D-诊断")
     if not ok:
-        errs.append(f"目录名不合规：{folder}（只允许 P{{n}}-名称 / V-名称 / X-补丁 / D-诊断）")
+        errs.append(f"目录名不合规：{folder}（只允许 P{{n}}-名称 / V-名称 / R-名称 / X-补丁 / D-诊断）")
     if folder == "X-补丁" and len(parts) < 3:
         errs.append("X-补丁 下必须再有一层主题目录，例如 X-补丁/可数性与a-an/")
     if folder == "D-诊断" and len(parts) > 2:
         errs.append("D-诊断 下不要再建子目录，体检卷直接放平")
 
     name = path.stem
+    if folder.startswith("R-"):
+        # 每日复现卷：卷次是日期，不走 -N 规则
+        if not re.match(r"^每日复现-\d{8}(解析)?$", name):
+            errs.append(f"每日复现卷命名必须是 每日复现-YYYYMMDD.html：{path.name}")
+        return errs
     if not re.search(r"-\d+$", name) and not re.search(r"-\d+解析$", name):
         errs.append(f"卷次必须用阿拉伯数字：{path.name}（形如 名称-1.html / 名称-1解析.html）")
     if re.search(r"-[IVXLCDM]+(解析)?$", name):
@@ -80,7 +85,15 @@ def check_content(path: Path, html: str) -> list[str]:
 
     sections = split_sections(html)
     total = len(re.findall(r'data-q="', html))
-    if total < MIN_QUESTIONS:
+    folder = path.relative_to(QUIZ).parts[0]
+    daily = folder.startswith("R-")
+
+    if daily:
+        # 每日复现卷按 README 第七节：8–15 题，不套主干卷的题量与产出占比
+        if not 8 <= total <= 15:
+            errs.append(f"每日复现卷题量应为 8–15 题：{total} 题")
+        warns.append("每日复现卷：豁免「题量 ≥15 / 产出 ≥1/3 / 考点 ≤40%」，另需人工确认 ≥1 中译英、≥60% 对应到期条目")
+    elif total < MIN_QUESTIONS:
         errs.append(f"题量不足：{total} 题（下限 {MIN_QUESTIONS}）")
     if not sections:
         errs.append("找不到 <section> 结构，无法校验题型分布")
@@ -90,7 +103,7 @@ def check_content(path: Path, html: str) -> list[str]:
     for title, body in sections:
         if any(k in title for k in ("中译英", "翻译", "改写")):
             trans += len(re.findall(r'data-q="', body))
-    if total:
+    if total and not daily:
         ratio = trans / total
         if ratio < TRANSLATION_MIN_RATIO - 1e-9:
             errs.append(
@@ -98,11 +111,11 @@ def check_content(path: Path, html: str) -> list[str]:
             )
 
     # 考点集中度（依赖 data-topic）；补丁卷与诊断卷天然只考一个主题，豁免
-    folder = path.relative_to(QUIZ).parts[0]
-    exempt_topic = folder in ("X-补丁", "D-诊断") or folder.startswith("V-")
+    exempt_topic = folder in ("X-补丁", "D-诊断") or folder.startswith(("V-", "R-"))
     topics = re.findall(r'data-topic="([^"]+)"', html)
     if exempt_topic:
-        warns.append("补丁/诊断/词汇卷：豁免「单一考点 ≤40%」校验")
+        if not daily:
+            warns.append("补丁/诊断/词汇卷：豁免「单一考点 ≤40%」校验")
     elif not topics:
         warns.append("没有 data-topic 属性，无法校验「单一考点 ≤40%」。P 主干卷必须补上")
     elif total:

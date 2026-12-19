@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日复现 · 2026-12-19</title>
+<style>
+  :root{
+    --paper:#F4F2ED; --ink:#1A1A18; --muted:#6B6862; --line:#D8D4CA;
+    --accent:#1F5C4A; --accent-soft:#E4EDE9; --warn:#8A5A2B; --warn-soft:#F6EEE1;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:16px;line-height:1.75;padding-bottom:96px;-webkit-font-smoothing:antialiased;}
+  main{max-width:760px;margin:0 auto;padding:40px 22px 0;}
+  header{border-bottom:2px solid var(--ink);padding-bottom:22px;margin-bottom:8px;}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px;}
+  h1{font-size:30px;line-height:1.25;margin:0 0 12px;font-weight:700;letter-spacing:-.01em;}
+  .sub{color:var(--muted);font-size:14px;margin:0;}
+  section{margin-top:44px;}
+  h2{font-size:17px;margin:0 0 6px;display:flex;align-items:baseline;gap:12px;font-weight:700;}
+  .idx{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:0 0 26px;background:var(--ink);color:var(--paper);font-size:13px;line-height:1;margin-top:2px;}
+  .hint{color:var(--muted);font-size:13.5px;margin:0 0 20px;padding-left:38px;}
+  .q{border-top:1px solid var(--line);padding:20px 0 18px;}
+  .qhead{display:flex;gap:12px;margin-bottom:12px;}
+  .num{flex:0 0 22px;color:var(--accent);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;padding-top:2px;}
+  .qtext{margin:0;font-size:16.5px;}
+  .stem{margin-left:34px;background:#fff;border-left:3px solid var(--line);padding:9px 14px;margin-bottom:12px;font-size:15.5px;}
+  .stem b{color:var(--accent);}
+  .stem .ln{display:block;margin-bottom:6px;}
+  .para{margin-left:34px;background:#fff;border-left:3px solid var(--line);padding:12px 16px;margin-bottom:12px;font-size:15.5px;line-height:1.9;}
+  input[type=text], textarea{
+    font:inherit;font-size:15.5px;line-height:1.7;color:var(--ink);background:#fff;
+    border:1px solid var(--line);border-radius:0;padding:10px 12px;width:100%;}
+  textarea{min-height:62px;resize:vertical;}
+  input:focus, textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;}
+  .field{margin-left:34px;margin-bottom:10px;}
+  .sub-lab{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;display:block;margin-bottom:5px;}
+  .field.chk .sub-lab{color:var(--accent);}
+  .bar{position:fixed;left:0;right:0;bottom:0;padding:14px 22px;background:rgba(244,242,237,.96);border-top:1px solid var(--line);}
+  .bar .inner{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;}
+  #progress{font-size:13.5px;color:var(--muted);margin-right:auto;font-variant-numeric:tabular-nums;}
+  .btn{font:inherit;font-size:14px;font-weight:600;border-radius:0;padding:10px 18px;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--paper);}
+  .btn.ghost{background:transparent;color:var(--ink);}
+  .btn:active{transform:translateY(1px);}
+  .note{margin-top:34px;padding:16px 18px;background:var(--accent-soft);border-left:3px solid var(--accent);font-size:14px;color:#20443A;}
+  .note b{color:var(--accent);}
+  .warnbox{margin-top:16px;padding:14px 18px;background:var(--warn-soft);border-left:3px solid var(--warn);font-size:13.5px;color:#5E421F;}
+  @media (max-width:480px){
+    h1{font-size:24px;} main{padding:28px 16px 0;}
+    .hint{padding-left:0;} .field,.stem,.para{margin-left:0;}
+    .bar{padding:12px 16px;}
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="kicker">每日复现 · 2026-12-19</div>
+    <h1>谓语形式回炉</h1>
+    <p class="sub">12 题 · 填空 6 + 改错 4 + 中译英 2 + 改写 1 组 · 10–15 分钟</p>
+  </header>
+
+  <div class="note">
+    <b>这卷只考一件事：谓语的形式对不对。</b>
+    过去分词、过去完成、被动、明确过去时间不用完成时、改写只动语态。
+    每题只错一处，先把「该不该用」放一边。
+  </div>
+
+  <div class="warnbox">
+    <b>规则：</b>不查词典、不用工具、不问 AI。不会写「不会」，不要猜。<br>
+    <b>自查栏必填</b>：写下你用的结构式，例如 <code>had + V-ed</code>、<code>have/has + been + V-ed</code>。写不出结构式，说明是凭感觉填的。
+  </div>
+
+  <!-- ============ 一、过去分词 ============ -->
+  <section>
+    <h2><span class="idx">一</span>过去分词（3 题）</h2>
+    <p class="hint">写出过去分词，用 <code>/</code> 分隔。例如 <code>go / went / gone</code> 里的最后一个。</p>
+
+    <div class="q" data-q="f1">
+      <div class="qhead"><span class="num">01</span><p class="qtext">三个高频</p></div>
+      <div class="stem">see / hold / build → <b>______ / ______ / ______</b></div>
+      <div class="field"><span class="sub-lab">过去分词</span><input type="text" data-w="f1"></div>
+      <div class="field chk"><span class="sub-lab">自查：这三个里哪个和过去式同形</span><input type="text" data-c="f1"></div>
+    </div>
+
+    <div class="q" data-q="f2">
+      <div class="qhead"><span class="num">02</span><p class="qtext">三个易混</p></div>
+      <div class="stem">begin / write / break → <b>______ / ______ / ______</b></div>
+      <div class="field"><span class="sub-lab">过去分词</span><input type="text" data-w="f2"></div>
+      <div class="field chk"><span class="sub-lab">自查：哪个是双写辅音</span><input type="text" data-c="f2"></div>
+    </div>
+
+    <div class="q" data-q="f3">
+      <div class="qhead"><span class="num">03</span><p class="qtext">补三个</p></div>
+      <div class="stem">choose / take / speak → <b>______ / ______ / ______</b></div>
+      <div class="field"><span class="sub-lab">过去分词</span><input type="text" data-w="f3"></div>
+      <div class="field chk"><span class="sub-lab">自查：这三个的共同点</span><input type="text" data-c="f3"></div>
+    </div>
+  </section>
+
+  <!-- ============ 二、过去完成 ============ -->
+  <section>
+    <h2><span class="idx">二</span>过去完成（3 题）</h2>
+    <p class="hint">句子里已经有一个过去动作当参照点，之前发生的事用什么形式？</p>
+
+    <div class="q" data-q="h1">
+      <div class="qhead"><span class="num">04</span><p class="qtext">填空</p></div>
+      <div class="stem">When we arrived at the cinema, the film <b>______</b> (already / begin).</div>
+      <div class="field"><span class="sub-lab">你的答案</span><input type="text" data-w="h1"></div>
+      <div class="field chk"><span class="sub-lab">自查：你用的结构式</span><input type="text" data-c="h1"></div>
+    </div>
+
+    <div class="q" data-q="h2">
+      <div class="qhead"><span class="num">05</span><p class="qtext">填空</p></div>
+      <div class="stem">He told me that he <b>______</b> (finish) the report the day before.</div>
+      <div class="field"><span class="sub-lab">你的答案</span><input type="text" data-w="h2"></div>
+      <div class="field chk"><span class="sub-lab">自查：你用的结构式</span><input type="text" data-c="h2"></div>
+    </div>
+
+    <div class="q" data-q="h3">
+      <div class="qhead"><span class="num">06</span><p class="qtext">中译英</p></div>
+      <div class="stem">我到的时候，他们已经走了。</div>
+      <div class="field"><span class="sub-lab">英文</span><textarea data-w="h3"></textarea></div>
+      <div class="field chk"><span class="sub-lab">自查：两个谓语各是什么时态</span><input type="text" data-c="h3"></div>
+    </div>
+  </section>
+
+  <!-- ============ 三、被动 ============ -->
+  <section>
+    <h2><span class="idx">三</span>被动（3 题）</h2>
+    <p class="hint">改错题写出「原词 → 改正」；中译英写完整句。</p>
+
+    <div class="q" data-q="p1">
+      <div class="qhead"><span class="num">07</span><p class="qtext">改错</p></div>
+      <div class="stem">The new library <b>has built</b> in 2018.</div>
+      <div class="field"><span class="sub-lab">原词 → 改正</span><input type="text" data-w="p1"></div>
+      <div class="field chk"><span class="sub-lab">自查：主语是动作发出者吗</span><input type="text" data-c="p1"></div>
+    </div>
+
+    <div class="q" data-q="p2">
+      <div class="qhead"><span class="num">08</span><p class="qtext">改错</p></div>
+      <div class="stem">These results <b>has not published</b> yet.</div>
+      <div class="field"><span class="sub-lab">写完整改正句</span><input type="text" data-w="p2"></div>
+      <div class="field chk"><span class="sub-lab">自查：这题有几处错</span><input type="text" data-c="p2"></div>
+    </div>
+
+    <div class="q" data-q="p3">
+      <div class="qhead"><span class="num">09</span><p class="qtext">中译英</p></div>
+      <div class="stem">这个问题已经被解决了。</div>
+      <div class="field"><span class="sub-lab">英文</span><textarea data-w="p3"></textarea></div>
+      <div class="field chk"><span class="sub-lab">自查：谓语结构式</span><input type="text" data-c="p3"></div>
+    </div>
+  </section>
+
+  <!-- ============ 四、完成时滥用 ============ -->
+  <section>
+    <h2><span class="idx">四</span>该不该用完成时（2 题）</h2>
+    <p class="hint">先圈出时间状语，再决定时态。只改谓语，不动其他部分。</p>
+
+    <div class="q" data-q="c1">
+      <div class="qhead"><span class="num">10</span><p class="qtext">改错</p></div>
+      <div class="stem">I <b>have met</b> an old friend on the street last Monday.</div>
+      <div class="field"><span class="sub-lab">原词 → 改正</span><input type="text" data-w="c1"></div>
+      <div class="field chk"><span class="sub-lab">自查：时间状语是哪个词</span><input type="text" data-c="c1"></div>
+    </div>
+
+    <div class="q" data-q="c2">
+      <div class="qhead"><span class="num">11</span><p class="qtext">改错（两句）</p></div>
+      <div class="stem">
+        <span class="ln">(a) My father <b>has left</b> for work at seven every morning.</span>
+        <span class="ln">(b) Last summer I <b>have gone</b> to a small town in Yunnan.</span>
+      </div>
+      <div class="field"><span class="sub-lab">(a) 原词 → 改正　(b) 原词 → 改正</span><textarea data-w="c2"></textarea></div>
+      <div class="field chk"><span class="sub-lab">自查：两句各是什么时态</span><input type="text" data-c="c2"></div>
+    </div>
+  </section>
+
+  <!-- ============ 五、改写 ============ -->
+  <section>
+    <h2><span class="idx">五</span>改写（1 组 · 3 句）</h2>
+    <p class="hint">改成被动语态。<b>时态保持不变</b>，只调 <code>be + 分词</code>。</p>
+
+    <div class="q" data-q="r1">
+      <div class="qhead"><span class="num">12</span><p class="qtext">三句都改</p></div>
+      <div class="stem">
+        <span class="ln">(a) They <b>will finish</b> the project next month.</span>
+        <span class="ln">(b) Someone <b>has broken</b> the window.</span>
+        <span class="ln">(c) My mother <b>made</b> this cake yesterday.</span>
+      </div>
+      <div class="field"><span class="sub-lab">(a) / (b) / (c) 改写后</span><textarea data-w="r1"></textarea></div>
+      <div class="field chk"><span class="sub-lab">自查：三句改写前后各是什么时态</span><input type="text" data-c="r1"></div>
+    </div>
+  </section>
+
+  <div class="note">
+    <b>判分：</b>只看到期条目的正确率，不设通过线。答对一条，对应错因的连对次数 +1；答错清零，明天再来。<br>
+    做完点右下「复制答案」，整段发回，我批改并更新复现排程。
+  </div>
+</main>
+
+<div class="bar"><div class="inner">
+  <span id="progress">已答 0 / 12</span>
+  <button class="btn ghost" onclick="resetAll()">清空</button>
+  <button class="btn" onclick="copyAll()">复制答案</button>
+</div></div>
+
+<script>
+var KEY='r_daily_20261219';
+var state=JSON.parse(localStorage.getItem(KEY)||'{}');
+var NODES=[];
+document.querySelectorAll('.q').forEach(function(q){ NODES.push(q.getAttribute('data-q')); });
+function save(){ localStorage.setItem(KEY, JSON.stringify(state)); count(); }
+function count(){
+  var n=0;
+  NODES.forEach(function(id){ var o=state[id]||{}; if((o.t||'').trim()!=='') n++; });
+  document.getElementById('progress').textContent='已答 '+n+' / '+NODES.length;
+}
+document.querySelectorAll('input[data-w],textarea[data-w]').forEach(function(el){
+  var id=el.getAttribute('data-w');
+  state[id]=state[id]||{};
+  if(state[id].t){ el.value=state[id].t; }
+  el.addEventListener('input',function(){ state[id].t=el.value; save(); });
+});
+document.querySelectorAll('input[data-c]').forEach(function(el){
+  var id=el.getAttribute('data-c');
+  state[id]=state[id]||{};
+  if(state[id].c){ el.value=state[id].c; }
+  el.addEventListener('input',function(){ state[id].c=el.value; save(); });
+});
+function copyAll(){
+  var L=['每日复现 · 2026-12-19 作答',''];
+  L.push('一、过去分词');
+  for(var i=1;i<=3;i++){ var o=state['f'+i]||{}; L.push(pad(i)+'. '+(o.t||'')+'　［'+(o.c||'')+'］'); }
+  L.push(''); L.push('二、过去完成');
+  for(var j=1;j<=3;j++){ var h=state['h'+j]||{}; L.push(pad(3+j)+'. '+(h.t||'')+'　［'+(h.c||'')+'］'); }
+  L.push(''); L.push('三、被动');
+  for(var k=1;k<=3;k++){ var p=state['p'+k]||{}; L.push(pad(6+k)+'. '+(p.t||'')+'　［'+(p.c||'')+'］'); }
+  L.push(''); L.push('四、该不该用完成时');
+  for(var m=1;m<=2;m++){ var c=state['c'+m]||{}; L.push(pad(9+m)+'. '+(c.t||'')+'　［'+(c.c||'')+'］'); }
+  L.push(''); L.push('五、改写');
+  var r=state['r1']||{}; L.push('12. '+(r.t||'')); L.push('　［'+(r.c||'')+'］');
+  var txt=L.join('\n');
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ alert('已复制，粘贴发送即可'); }); }
+  else { var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); alert('已复制'); }
+}
+function pad(n){ return n<10?('0'+n):(''+n); }
+function resetAll(){ if(confirm('清空全部作答？')){ localStorage.removeItem(KEY); location.reload(); } }
+count();
+</script>
+</body>
+</html>

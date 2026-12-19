@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日复现 · 2026-12-19 · 解析</title>
+<style>
+  :root{
+    --paper:#F4F2ED; --ink:#1A1A18; --muted:#6B6862; --line:#D8D4CA;
+    --accent:#1F5C4A; --accent-soft:#E4EDE9; --red:#9B3A2E; --red-soft:#F5E7E4;
+    --amber:#8A5A2B; --amber-soft:#F6EEE1;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;}
+  main{max-width:780px;margin:0 auto;padding:40px 22px 64px;}
+  header{border-bottom:2px solid var(--ink);padding-bottom:20px;margin-bottom:22px;}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px;}
+  h1{font-size:28px;line-height:1.25;margin:0 0 10px;font-weight:700;}
+  .sub{color:var(--muted);font-size:14px;margin:0;}
+  h2{font-size:16px;margin:34px 0 10px;font-weight:700;padding-bottom:6px;border-bottom:1px solid var(--line);}
+  .card{border-top:1px solid var(--line);padding:18px 0 14px;}
+  .card:first-of-type{border-top:none;}
+  .card h3{font-size:14px;margin:0 0 8px;color:var(--accent);font-weight:700;letter-spacing:.02em;}
+  .stem{background:#fff;border-left:3px solid var(--line);padding:9px 14px;margin-bottom:10px;font-size:15.5px;}
+  .stem .ln{display:block;margin-bottom:4px;}
+  .ans{padding:9px 14px;font-size:15px;line-height:1.75;}
+  .ans.ok{background:var(--accent-soft);border-left:3px solid var(--accent);color:#20443A;}
+  .ans.bad{background:var(--red-soft);border-left:3px solid var(--red);color:#6E2A20;}
+  .ans.half{background:var(--amber-soft);border-left:3px solid var(--amber);color:#5E421F;}
+  .ans b{font-weight:700;}
+  .badge{display:inline-block;font-size:11px;letter-spacing:.08em;padding:1px 7px;margin-right:6px;font-weight:700;vertical-align:1px;}
+  .badge.g{background:var(--accent);color:#fff;}
+  .badge.r{background:var(--red);color:#fff;}
+  .badge.a{background:var(--amber);color:#fff;}
+  .err{color:var(--red);text-decoration:line-through;}
+  .fix{color:var(--accent);font-weight:700;}
+  .exp{display:block;margin-top:6px;font-size:14px;color:#3F3C36;line-height:1.7;}
+  .score{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 4px;}
+  .score th,.score td{border-top:1px solid var(--line);padding:7px 8px;text-align:left;}
+  .score th{color:var(--muted);font-weight:700;font-size:12px;letter-spacing:.06em;}
+  .note{margin-top:26px;padding:14px 16px;background:var(--accent-soft);border-left:3px solid var(--accent);font-size:14px;color:#20443A;}
+  .note b{color:var(--accent);}
+  @media (max-width:480px){ h1{font-size:23px;} main{padding:26px 16px 48px;} }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="kicker">每日复现 · 2026-12-19 · 解析</div>
+    <h1>过去式与过去分词没分开，是这卷的全部问题</h1>
+    <p class="sub">12 题 · 5 条到期条目里过 1 条（R-33）· 每题题干、你的答案、正确答案、原因都在下面</p>
+  </header>
+
+  <table class="score">
+    <tr><th>条目</th><th>判定</th><th>一句话</th></tr>
+    <tr><td>R-42 不规则分词</td><td><span class="badge r">✗</span></td><td>4 个词写成过去式</td></tr>
+    <tr><td>R-41 过去完成</td><td><span class="badge r">✗</span></td><td>04 用现在完成＋过去式</td></tr>
+    <tr><td>R-33 被动</td><td><span class="badge g">✓</span></td><td>三题全对，连对 +1</td></tr>
+    <tr><td>R-37 完成时滥用</td><td><span class="badge r">✗</span></td><td>习惯句用过去式、改漏一处</td></tr>
+    <tr><td>R-44 改写纪律</td><td><span class="badge r">✗</span></td><td>仍是改语态顺手改时态</td></tr>
+  </table>
+
+  <h2>一、过去分词</h2>
+
+  <div class="card">
+    <h3>01 · R-42</h3>
+    <div class="stem">see / hold / build → ______ / ______ / ______</div>
+    <div class="ans ok"><span class="badge g">✓</span>你写：seen / held / built。自查「held、built 与过去式同形」也对。
+      <span class="exp">这一组是 <b>held、built 过去式与过去分词同形</b>，所以看起来「没变」，不是没写对。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>02 · R-42</h3>
+    <div class="stem">begin / write / break → ______ / ______ / ______</div>
+    <div class="ans bad"><span class="badge r">✗</span>你写：<span class="err">began</span> / <span class="err">wrote</span> / broken　→　正确：<span class="fix">begun</span> / <span class="fix">written</span> / <span class="fix">broken</span>
+      <span class="exp"><b>began、wrote 是过去式，不是过去分词。</b>这两个词要分两栏记：begin–began–<b>begun</b>、write–wrote–<b>written</b>。`have / had / be` 后面只能接第三栏。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>03 · R-42</h3>
+    <div class="stem">choose / take / speak → ______ / ______ / ______</div>
+    <div class="ans bad"><span class="badge r">✗</span>你写：<span class="err">choosen</span> / <span class="err">took</span> / spoken　→　正确：<span class="fix">chosen</span> / <span class="fix">taken</span> / <span class="fix">spoken</span>
+      <span class="exp">`choosen` 是加了 o 又加 -en 的混合体，原形 choose 的过去分词是 <b>chosen</b>（去一个 o）；take 的过去式是 took，过去分词是 <b>taken</b>。</span>
+    </div>
+  </div>
+
+  <h2>二、过去完成</h2>
+
+  <div class="card">
+    <h3>04 · R-41 / R-42</h3>
+    <div class="stem">When we arrived at the cinema, the film ______ (already / begin).</div>
+    <div class="ans bad"><span class="badge r">✗</span>你写：<span class="err">has already began</span>　→　正确：<span class="fix">had already begun</span>
+      <span class="exp">两个错叠在一起：① arrived 是过去参照点，火车更早走 → 用 <b>had</b>，不是 has；② had 后接过去分词 <b>begun</b>，不是 began。自查写的「现在完成时」也已经跑偏。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>05 · R-41</h3>
+    <div class="stem">He told me that he ______ (finish) the report the day before.</div>
+    <div class="ans ok"><span class="badge g">✓</span>你写：had finished，自查「过去完成时」正确。
+      <span class="exp">told 是过去，the day before 在那之前 → had done。这题干得好。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>06 · R-41 / R-06</h3>
+    <div class="stem">我到的时候，他们已经走了。</div>
+    <div class="ans half"><span class="badge a">半对</span>你写：They had already left when <span class="err">i</span> arrived　→　正确：<span class="fix">When I arrived, they had already left.</span>
+      <span class="exp">时态全对：arrived（过去）＋ had left（更早）。扣分只在 <b>i 没大写</b>——这是 R-06 第 N 次复发，句子里每个 I 都大写。</span>
+    </div>
+  </div>
+
+  <h2>三、被动</h2>
+
+  <div class="card">
+    <h3>07 · R-33</h3>
+    <div class="stem">The new library has built in 2018.</div>
+    <div class="ans ok"><span class="badge g">✓</span>你写：<span class="err">has built</span> → <span class="fix">was built</span>
+      <span class="exp">图书馆是被建的，必须有 be；in 2018 是明确过去 → was built。两处一起改对。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>08 · R-33</h3>
+    <div class="stem">These results has not published yet.</div>
+    <div class="ans ok"><span class="badge g">✓</span>你写：<span class="err">has not published</span> → <span class="fix">have not been published</span>，自查「两处」也对。
+      <span class="exp">results 复数 → have；被动完成 → have + been + 过去分词。两处都抓到了，这是这卷最亮的一题。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>09 · R-33</h3>
+    <div class="stem">这个问题已经被解决了。</div>
+    <div class="ans ok"><span class="badge g">✓</span>你写：The problem has been solved。可加 already，不影响判分。
+      <span class="exp">has + been + solved，三个成分齐。被动这条可以暂时放心。</span>
+    </div>
+  </div>
+
+  <h2>四、该不该用完成时</h2>
+
+  <div class="card">
+    <h3>10 · R-37</h3>
+    <div class="stem">I have met an old friend on the street last Monday.</div>
+    <div class="ans ok"><span class="badge g">✓</span>你写：<span class="err">have met</span> → <span class="fix">met</span>，自查圈出了 last Monday。
+      <span class="exp">明确过去时间点 → 一般过去。这题的判断顺序（先圈时间状语）已经会了。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>11 · R-37</h3>
+    <div class="stem">
+      <span class="ln">(a) My father has left for work at seven every morning.</span>
+      <span class="ln">(b) Last summer I have gone to a small town in Yunnan.</span>
+    </div>
+    <div class="ans bad"><span class="badge r">✗</span>你写：(a) <span class="err">left</span>　(b) <span class="err">gone</span>　→　正确：(a) <span class="fix">leaves</span>　(b) <span class="fix">went</span>
+      <span class="exp">(a) every morning 是<b>习惯</b>，不是过去 → 一般现在，三单加 -s：leaves。(b) 你确实甩掉了 have，但 gone 是分词，单独作谓语要用过去式 <b>went</b>。改时态只改一半，等于没改对。</span>
+    </div>
+  </div>
+
+  <h2>五、改写（只改语态）</h2>
+
+  <div class="card">
+    <h3>12 · R-44</h3>
+    <div class="stem">
+      <span class="ln">(a) They will finish the project next month.</span>
+      <span class="ln">(b) Someone has broken the window.</span>
+      <span class="ln">(c) My mother made this cake yesterday.</span>
+    </div>
+    <div class="ans bad"><span class="badge r">✗</span>(a) 你写 <span class="err">would be finished</span> → <span class="fix">will be finished</span>　(b) 你写 <span class="err">was broken</span> → <span class="fix">has been broken</span>　(c) 你写 <span class="err">cake was made</span> → <span class="fix">This cake was made</span>
+      <span class="exp">(a) 原句 will，改写后必须还是 will；(b) 原句 has broken（现在完成），改写后 has been broken，不能降成 was；(c) 时态对了，但主语漏了 This。题目只要求改语态——<b>先抄原句时态，再套 be + 分词</b>。</span>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>这卷只说明一件事：</b>被动已经稳了（R-33 三题全对）；卡住的是「过去式 / 过去分词两栏」和「改写时手会去动时态」。<br>
+    下卷仍按 R-42 → R-41 → R-44 的顺序来，拆分词的形式直到 02、03 这种题一次写对为止。
+  </div>
+</main>
+</body>
+</html>

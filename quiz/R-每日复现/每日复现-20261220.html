@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日复现 · 2026-12-20</title>
+<style>
+  :root{
+    --paper:#F4F2ED; --ink:#1A1A18; --muted:#6B6862; --line:#D8D4CA;
+    --accent:#1F5C4A; --accent-soft:#E4EDE9; --warn:#8A5A2B; --warn-soft:#F6EEE1;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:16px;line-height:1.75;padding-bottom:96px;-webkit-font-smoothing:antialiased;}
+  main{max-width:760px;margin:0 auto;padding:40px 22px 0;}
+  header{border-bottom:2px solid var(--ink);padding-bottom:22px;margin-bottom:8px;}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px;}
+  h1{font-size:30px;line-height:1.25;margin:0 0 12px;font-weight:700;letter-spacing:-.01em;}
+  .sub{color:var(--muted);font-size:14px;margin:0;}
+  section{margin-top:44px;}
+  h2{font-size:17px;margin:0 0 6px;display:flex;align-items:baseline;gap:12px;font-weight:700;}
+  .idx{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:0 0 26px;background:var(--ink);color:var(--paper);font-size:13px;line-height:1;margin-top:2px;}
+  .hint{color:var(--muted);font-size:13.5px;margin:0 0 20px;padding-left:38px;}
+  .q{border-top:1px solid var(--line);padding:20px 0 18px;}
+  .qhead{display:flex;gap:12px;margin-bottom:12px;}
+  .num{flex:0 0 22px;color:var(--accent);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;padding-top:2px;}
+  .qtext{margin:0;font-size:16.5px;}
+  .stem{margin-left:34px;background:#fff;border-left:3px solid var(--line);padding:9px 14px;margin-bottom:12px;font-size:15.5px;}
+  .stem .ln{display:block;margin-bottom:6px;}
+  input[type=text], textarea{
+    font:inherit;font-size:15.5px;line-height:1.7;color:var(--ink);background:#fff;
+    border:1px solid var(--line);border-radius:0;padding:10px 12px;width:100%;}
+  textarea{min-height:62px;resize:vertical;}
+  input:focus, textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;}
+  .field{margin-left:34px;margin-bottom:10px;}
+  .sub-lab{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;display:block;margin-bottom:5px;}
+  .field.chk .sub-lab{color:var(--accent);}
+  .bar{position:fixed;left:0;right:0;bottom:0;padding:14px 22px;background:rgba(244,242,237,.96);border-top:1px solid var(--line);}
+  .bar .inner{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;}
+  #progress{font-size:13.5px;color:var(--muted);margin-right:auto;font-variant-numeric:tabular-nums;}
+  .btn{font:inherit;font-size:14px;font-weight:600;border-radius:0;padding:10px 18px;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--paper);}
+  .btn.ghost{background:transparent;color:var(--ink);}
+  .btn:active{transform:translateY(1px);}
+  .note{margin-top:34px;padding:16px 18px;background:var(--accent-soft);border-left:3px solid var(--accent);font-size:14px;color:#20443A;}
+  .note b{color:var(--accent);}
+  .warnbox{margin-top:16px;padding:14px 18px;background:var(--warn-soft);border-left:3px solid var(--warn);font-size:13.5px;color:#5E421F;}
+  .tbl{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0 10px;}
+  .tbl th,.tbl td{border:1px solid var(--line);padding:7px 9px;text-align:left;}
+  .tbl th{background:#EFEDE7;font-weight:700;font-size:12px;letter-spacing:.05em;color:var(--muted);}
+  .tbl input{width:100%;border:none;border-bottom:1px dashed var(--line);padding:4px 2px;}
+  @media (max-width:480px){
+    h1{font-size:24px;} main{padding:28px 16px 0;}
+    .hint{padding-left:0;} .field,.stem{margin-left:0;}
+    .bar{padding:12px 16px;}
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="kicker">每日复现 · 2026-12-20</div>
+    <h1>两栏分开写</h1>
+    <p class="sub">11 题 · 填空 5 + 中译英 1 + 改错 3 + 改写 2 · 10–15 分钟</p>
+  </header>
+
+  <div class="note">
+    <b>这卷的重点是把「过去式」和「过去分词」摆成两栏写。</b>
+    昨天 02、03 两题你把过去式当成了过去分词；今天每组两词，两栏都得填，不许只写一栏。
+  </div>
+
+  <div class="warnbox">
+    <b>规则：</b>不查词典、不用工具、不问 AI。不会写「不会」。<br>
+    <b>自查栏必填</b>：改写题必须写出「原句时态 / 改写后时态」，两格不一致就说明改跑偏了。
+  </div>
+
+  <!-- ============ 一、填空 ============ -->
+  <section>
+    <h2><span class="idx">一</span>填空（5 题）</h2>
+    <p class="hint">01–03 填两栏；04–05 填谓语。</p>
+
+    <div class="q" data-q="g1">
+      <div class="qhead"><span class="num">01</span><p class="qtext">第一组</p></div>
+      <div class="stem">
+        <table class="tbl">
+          <tr><th>原形</th><th>过去式</th><th>过去分词</th></tr>
+          <tr><td>begin</td><td><input type="text" data-w="g1a"></td><td><input type="text" data-w="g1b"></td></tr>
+          <tr><td>write</td><td><input type="text" data-w="g1c"></td><td><input type="text" data-w="g1d"></td></tr>
+        </table>
+      </div>
+      <div class="field chk"><span class="sub-lab">自查：这两词的两栏是否同形</span><input type="text" data-c="g1"></div>
+    </div>
+
+    <div class="q" data-q="g2">
+      <div class="qhead"><span class="num">02</span><p class="qtext">第二组</p></div>
+      <div class="stem">
+        <table class="tbl">
+          <tr><th>原形</th><th>过去式</th><th>过去分词</th></tr>
+          <tr><td>break</td><td><input type="text" data-w="g2a"></td><td><input type="text" data-w="g2b"></td></tr>
+          <tr><td>choose</td><td><input type="text" data-w="g2c"></td><td><input type="text" data-w="g2d"></td></tr>
+        </table>
+      </div>
+      <div class="field chk"><span class="sub-lab">自查：这两词的两栏是否同形</span><input type="text" data-c="g2"></div>
+    </div>
+
+    <div class="q" data-q="g3">
+      <div class="qhead"><span class="num">03</span><p class="qtext">第三组</p></div>
+      <div class="stem">
+        <table class="tbl">
+          <tr><th>原形</th><th>过去式</th><th>过去分词</th></tr>
+          <tr><td>take</td><td><input type="text" data-w="g3a"></td><td><input type="text" data-w="g3b"></td></tr>
+          <tr><td>speak</td><td><input type="text" data-w="g3c"></td><td><input type="text" data-w="g3d"></td></tr>
+        </table>
+      </div>
+      <div class="field chk"><span class="sub-lab">自查：这两词的两栏是否同形</span><input type="text" data-c="g3"></div>
+    </div>
+
+    <div class="q" data-q="h1">
+      <div class="qhead"><span class="num">04</span><p class="qtext">填空</p></div>
+      <div class="stem">By the time the police arrived, the thief <b>______</b> (run) away.</div>
+      <div class="field"><span class="sub-lab">你的答案</span><input type="text" data-w="h1"></div>
+      <div class="field chk"><span class="sub-lab">自查：你用的结构式</span><input type="text" data-c="h1"></div>
+    </div>
+
+    <div class="q" data-q="h2">
+      <div class="qhead"><span class="num">05</span><p class="qtext">填空</p></div>
+      <div class="stem">She told me that she <b>______</b> (never / see) the sea before that trip.</div>
+      <div class="field"><span class="sub-lab">你的答案（含否定）</span><input type="text" data-w="h2"></div>
+      <div class="field chk"><span class="sub-lab">自查：你用的结构式</span><input type="text" data-c="h2"></div>
+    </div>
+  </section>
+
+  <!-- ============ 二、中译英 ============ -->
+  <section>
+    <h2><span class="idx">二</span>中译英（1 题）</h2>
+    <p class="hint">两个动作，想清楚先后。</p>
+
+    <div class="q" data-q="t1">
+      <div class="qhead"><span class="num">06</span><p class="qtext">翻译</p></div>
+      <div class="stem">我到车站的时候，火车已经开走了。</div>
+      <div class="field"><span class="sub-lab">英文</span><textarea data-w="t1"></textarea></div>
+      <div class="field chk"><span class="sub-lab">自查：两个谓语各是什么时态</span><input type="text" data-c="t1"></div>
+    </div>
+  </section>
+
+  <!-- ============ 三、改错 ============ -->
+  <section>
+    <h2><span class="idx">三</span>改错（3 题）</h2>
+    <p class="hint">写出「原词 → 改正」。有的句子不止一处错。</p>
+
+    <div class="q" data-q="e1">
+      <div class="qhead"><span class="num">07</span><p class="qtext">改错</p></div>
+      <div class="stem">He <b>has finished</b> his homework at eight last night.</div>
+      <div class="field"><span class="sub-lab">原词 → 改正</span><input type="text" data-w="e1"></div>
+      <div class="field chk"><span class="sub-lab">自查：时间状语是哪个词</span><input type="text" data-c="e1"></div>
+    </div>
+
+    <div class="q" data-q="e2">
+      <div class="qhead"><span class="num">08</span><p class="qtext">改错</p></div>
+      <div class="stem">I <b>have visited</b> my grandmother every Sunday.</div>
+      <div class="field"><span class="sub-lab">原词 → 改正</span><input type="text" data-w="e2"></div>
+      <div class="field chk"><span class="sub-lab">自查：every Sunday 表示什么</span><input type="text" data-c="e2"></div>
+    </div>
+
+    <div class="q" data-q="e3">
+      <div class="qhead"><span class="num">09</span><p class="qtext">改错</p></div>
+      <div class="stem">i met my teacher on the street yesterday and we talked for a while</div>
+      <div class="field"><span class="sub-lab">写出改正后的整句</span><textarea data-w="e3"></textarea></div>
+      <div class="field chk"><span class="sub-lab">自查：句首字母、句末标点分别是什么</span><input type="text" data-c="e3"></div>
+    </div>
+  </section>
+
+  <!-- ============ 四、改写 ============ -->
+  <section>
+    <h2><span class="idx">四</span>改写（2 题）</h2>
+    <p class="hint">改被动。<b>时态不许动</b>，改完后在自查栏把两个时态都写出来。</p>
+
+    <div class="q" data-q="r1">
+      <div class="qhead"><span class="num">10</span><p class="qtext">改写</p></div>
+      <div class="stem">They <b>will publish</b> the report next week.</div>
+      <div class="field"><span class="sub-lab">改写后</span><textarea data-w="r1"></textarea></div>
+      <div class="field chk"><span class="sub-lab">自查：原句时态 = ____；改写后时态 = ____</span><input type="text" data-c="r1"></div>
+    </div>
+
+    <div class="q" data-q="r2">
+      <div class="qhead"><span class="num">11</span><p class="qtext">改写</p></div>
+      <div class="stem">Someone <b>has taken</b> my umbrella.</div>
+      <div class="field"><span class="sub-lab">改写后</span><textarea data-w="r2"></textarea></div>
+      <div class="field chk"><span class="sub-lab">自查：原句时态 = ____；改写后时态 = ____</span><input type="text" data-c="r2"></div>
+    </div>
+  </section>
+
+  <div class="note">
+    <b>判分：</b>只看到期条目的正确率，不设通过线。做完点右下「复制答案」，整段发回。
+  </div>
+</main>
+
+<div class="bar"><div class="inner">
+  <span id="progress">已答 0 / 11</span>
+  <button class="btn ghost" onclick="resetAll()">清空</button>
+  <button class="btn" onclick="copyAll()">复制答案</button>
+</div></div>
+
+<script>
+var KEY='r_daily_20261220';
+var state=JSON.parse(localStorage.getItem(KEY)||'{}');
+var NODES=[];
+document.querySelectorAll('.q').forEach(function(q){ NODES.push(q.getAttribute('data-q')); });
+function save(){ localStorage.setItem(KEY, JSON.stringify(state)); count(); }
+function count(){
+  var n=0;
+  NODES.forEach(function(id){
+    var o=state[id]||{};
+    var filled=(o.t||'').trim()!=='';
+    if(!filled && o.parts){
+      filled=Object.keys(o.parts).some(function(k){ return (o.parts[k]||'').trim()!==''; });
+    }
+    if(filled) n++;
+  });
+  document.getElementById('progress').textContent='已答 '+n+' / '+NODES.length;
+}
+document.querySelectorAll('input[data-w],textarea[data-w]').forEach(function(el){
+  var id=el.getAttribute('data-w');
+  var pid=id.slice(0,2);
+  state[pid]=state[pid]||{parts:{}};
+  state[pid].parts=state[pid].parts||{};
+  if(state[pid].parts[id]){ el.value=state[pid].parts[id]; }
+  el.addEventListener('input',function(){ state[pid].parts[id]=el.value; save(); });
+});
+document.querySelectorAll('input[data-c]').forEach(function(el){
+  var id=el.getAttribute('data-c');
+  state[id]=state[id]||{};
+  if(state[id].c){ el.value=state[id].c; }
+  el.addEventListener('input',function(){ state[id].c=el.value; save(); });
+});
+function line(id){
+  var s=state[id]||{};
+  if(s.parts){ var ks=Object.keys(s.parts).map(function(k){ return s.parts[k]||'-'; }); return ks.join(' / '); }
+  return s.t||'';
+}
+function copyAll(){
+  var L=['每日复现 · 2026-12-20 作答',''];
+  L.push('一、填空');
+  L.push('01. begin/write：'+line('g1')+'　［'+(state.g1&&state.g1.c||'')+'］');
+  L.push('02. break/choose：'+line('g2')+'　［'+(state.g2&&state.g2.c||'')+'］');
+  L.push('03. take/speak：'+line('g3')+'　［'+(state.g3&&state.g3.c||'')+'］');
+  L.push('04. '+line('h1')+'　［'+(state.h1&&state.h1.c||'')+'］');
+  L.push('05. '+line('h2')+'　［'+(state.h2&&state.h2.c||'')+'］');
+  L.push(''); L.push('二、中译英');
+  L.push('06. '+line('t1')+'　［'+(state.t1&&state.t1.c||'')+'］');
+  L.push(''); L.push('三、改错');
+  L.push('07. '+line('e1')+'　［'+(state.e1&&state.e1.c||'')+'］');
+  L.push('08. '+line('e2')+'　［'+(state.e2&&state.e2.c||'')+'］');
+  L.push('09. '+line('e3')+'　［'+(state.e3&&state.e3.c||'')+'］');
+  L.push(''); L.push('四、改写');
+  L.push('10. '+line('r1')+'　［'+(state.r1&&state.r1.c||'')+'］');
+  L.push('11. '+line('r2')+'　［'+(state.r2&&state.r2.c||'')+'］');
+  var txt=L.join('\n');
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ alert('已复制，粘贴发送即可'); }); }
+  else { var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); alert('已复制'); }
+}
+function resetAll(){ if(confirm('清空全部作答？')){ localStorage.removeItem(KEY); location.reload(); } }
+count();
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+#!/bin/sh
+# 提交前强制自检（规则见 README 第五节 / 第十二节）
+# 安装：git config core.hooksPath .githooks
+# 绕过：git commit --no-verify（不推荐，CI/人工复核会发现）
+
+cd "$(git rev-parse --show-toplevel)" || exit 0
+
+if ! command -v python >/dev/null 2>&1; then
+  echo "[pre-commit] 没找到 python，跳过自检（请自行确认已跑 check_quiz.py）"
+  exit 0
+fi
+
+out=$(python tools/check_quiz.py --all 2>&1)
+status=$?
+
+if [ $status -ne 0 ]; then
+  echo "$out" | grep -E "\[FAIL\]|存在未通过" | head -40
+  echo ""
+  echo "[pre-commit] 自检未通过，提交被拒绝。"
+  echo "  修好后重试；规则与 check_id 见 README 第十二节。"
+  echo "  确认无误要强行提交：git commit --no-verify（会被下一轮复核发现）"
+  exit 1
+fi
+
+echo "[pre-commit] check_quiz --all 通过"
+exit 0

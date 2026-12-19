@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 QUIZ = ROOT / "quiz"
 
-ANSWER_LEAK = ["参考答案", "正确答案", "标准答案", "答案：", "解析："]
+ANSWER_LEAK = ["参考答案", "正确答案", "标准答案", "答案：", "解析：", "应填", "答案是"]
 TOPIC_MIN_RATIO = 0.40          # 单一考点最多占 40%
 TRANSLATION_MIN_RATIO = 1 / 3   # 中译英不低于 1/3
 MIN_QUESTIONS = 15
@@ -41,31 +41,33 @@ def check_location(path: Path) -> list[str]:
     try:
         parts = path.relative_to(QUIZ).parts
     except ValueError:
-        return [f"不在 quiz/ 目录下：{rel(path)}"]
+        return [f"[L01] 不在 quiz/ 目录下：{rel(path)}"]
 
     if len(parts) < 2:
-        errs.append("卷必须放在子目录里，不能直接躺在 quiz/ 下")
+        errs.append("[L01] 卷必须放在子目录里，不能直接躺在 quiz/ 下")
         return errs
 
     folder = parts[0]
     ok = re.match(r"^P\d+-.+", folder) or folder.startswith(("V-", "R-")) or folder in ("X-补丁", "D-诊断")
     if not ok:
-        errs.append(f"目录名不合规：{folder}（只允许 P{{n}}-名称 / V-名称 / R-名称 / X-补丁 / D-诊断）")
+        errs.append(f"[L01] 目录名不合规：{folder}（只允许 P{{n}}-名称 / V-名称 / R-名称 / X-补丁 / D-诊断）")
     if folder == "X-补丁" and len(parts) < 3:
-        errs.append("X-补丁 下必须再有一层主题目录，例如 X-补丁/可数性与a-an/")
+        errs.append("[L01] X-补丁 下必须再有一层主题目录，例如 X-补丁/可数性与a-an/")
     if folder == "D-诊断" and len(parts) > 2:
-        errs.append("D-诊断 下不要再建子目录，体检卷直接放平")
+        errs.append("[L01] D-诊断 下不要再建子目录，体检卷直接放平")
+    if path.suffix.lower() != ".html":
+        errs.append(f"[L02] quiz/ 下只允许 .html：{path.name}（md 等一律放 records/）")
 
     name = path.stem
     if folder.startswith("R-"):
         # 每日复现卷：卷次是日期，不走 -N 规则
         if not re.match(r"^每日复现-\d{8}(解析)?$", name):
-            errs.append(f"每日复现卷命名必须是 每日复现-YYYYMMDD.html：{path.name}")
+            errs.append(f"[L03] 每日复现卷命名必须是 每日复现-YYYYMMDD.html：{path.name}")
         return errs
     if not re.search(r"-\d+$", name) and not re.search(r"-\d+解析$", name):
-        errs.append(f"卷次必须用阿拉伯数字：{path.name}（形如 名称-1.html / 名称-1解析.html）")
+        errs.append(f"[L03] 卷次必须用阿拉伯数字：{path.name}（形如 名称-1.html / 名称-1解析.html）")
     if re.search(r"-[IVXLCDM]+(解析)?$", name):
-        errs.append(f"检测到罗马数字卷次：{path.name}")
+        errs.append(f"[L03] 检测到罗马数字卷次：{path.name}")
     return errs
 
 
@@ -91,12 +93,12 @@ def check_content(path: Path, html: str) -> list[str]:
     if daily:
         # 每日复现卷按 README 第七节：8–15 题，不套主干卷的题量与产出占比
         if not 8 <= total <= 15:
-            errs.append(f"每日复现卷题量应为 8–15 题：{total} 题")
+            errs.append(f"[C01] 每日复现卷题量应为 8–15 题：{total} 题")
         warns.append("每日复现卷：豁免「题量 ≥15 / 产出 ≥1/3 / 考点 ≤40%」，另需人工确认 ≥1 中译英、≥60% 对应到期条目")
     elif total < MIN_QUESTIONS:
-        errs.append(f"题量不足：{total} 题（下限 {MIN_QUESTIONS}）")
+        errs.append(f"[C01] 题量不足：{total} 题（下限 {MIN_QUESTIONS}）")
     if not sections:
-        errs.append("找不到 <section> 结构，无法校验题型分布")
+        errs.append("[C01] 找不到 <section> 结构，无法校验题型分布")
 
     # 产出题占比（中译英 / 改写 / 翻译 都算写整句）
     trans = 0
@@ -107,7 +109,7 @@ def check_content(path: Path, html: str) -> list[str]:
         ratio = trans / total
         if ratio < TRANSLATION_MIN_RATIO - 1e-9:
             errs.append(
-                f"产出题占比不足：{trans}/{total} = {ratio:.0%}（要求 ≥33%）"
+                f"[C02] 产出题占比不足：{trans}/{total} = {ratio:.0%}（要求 ≥33%）"
             )
 
     # 考点集中度（依赖 data-topic）；补丁卷与诊断卷天然只考一个主题，豁免
@@ -123,7 +125,7 @@ def check_content(path: Path, html: str) -> list[str]:
         top, cnt = Counter(topics).most_common(1)[0]
         if cnt / total > TOPIC_MIN_RATIO:
             errs.append(
-                f"考点过于集中：「{top}」占 {cnt}/{total} = {cnt/total:.0%}（上限 40%）"
+                f"[C03] 考点过于集中：「{top}」占 {cnt}/{total} = {cnt/total:.0%}（上限 40%）"
             )
         if len(topics) != total:
             warns.append(f"data-topic 数量 {len(topics)} 与题数 {total} 不一致，有题没标考点")
@@ -131,13 +133,17 @@ def check_content(path: Path, html: str) -> list[str]:
     # 答案泄漏
     for kw in ANSWER_LEAK:
         if kw in html:
-            errs.append(f"页面疑似泄漏答案：出现「{kw}」")
+            errs.append(f"[C04] 页面疑似泄漏答案：出现「{kw}」")
+
+    # 卷面不得出现 R-ID（会暴露考的是哪条复现）
+    if re.search(r"\bR-\d{2}\b", html):
+        errs.append("[N01] 卷面出现 R-ID，考生会看出考的是哪条错因；R-ID 只写进解析")
 
     # 外部依赖
     if re.search(r"<script[^>]+src=", html) or re.search(r"<link[^>]+href=[\"']https?:", html):
-        errs.append("存在外部脚本或样式引用，必须离线可用")
+        errs.append("[C05] 存在外部脚本或样式引用，必须离线可用")
     if re.search(r"@import\s+url\(\s*[\"']?https?:", html):
-        errs.append("样式里有 @import 外链，必须离线可用")
+        errs.append("[C05] 样式里有 @import 外链，必须离线可用")
 
     # 必备功能
     for kw, msg in [
@@ -146,7 +152,7 @@ def check_content(path: Path, html: str) -> list[str]:
         ("清空", "缺少「清空」按钮"),
     ]:
         if kw not in html:
-            warns.append(msg)
+            warns.append(f"[C06] {msg}")
 
     return errs, warns
 
@@ -197,22 +203,43 @@ def check_independence(analysis: Path, html: str) -> list[str]:
     if not missing:
         return []
     sample = re.sub(r"<[^>]+>", "", missing[0]).strip()[:28]
-    return [f"解析缺 {len(missing)} / {len(texts)} 处原题，不能独立学习（例：「{sample}」）"]
+    return [f"[A03] 解析缺 {len(missing)} / {len(texts)} 处原题，不能独立学习（例：「{sample}」）"]
+
+
+def check_card_count(analysis: Path, html: str) -> list[str]:
+    """[A04] 卡片数与题数不一致 → WARN（选择题可能合并成一张卡，需人工确认没漏批）。"""
+    quiz = analysis.with_name(analysis.name.replace("解析", ""))
+    if not quiz.is_file():
+        return []
+    qn = len(re.findall(r'data-q="', quiz.read_text(encoding="utf-8", errors="replace")))
+    cn = len(re.findall(r'<div class="card">', html))
+    if qn and cn != qn:
+        return [f"[A04] 解析卡片 {cn} 张 / 卷面 {qn} 题，数量不一致，确认是否漏批（选择题可合并）"]
+    return []
+
+
+def check_tree() -> list[str]:
+    """[L02] quiz/ 下只允许 .html。"""
+    errs = []
+    for p in QUIZ.rglob("*"):
+        if p.is_file() and p.suffix.lower() != ".html":
+            errs.append(f"[L02] quiz/ 下只允许 .html：{rel(p)}（md 等一律放 records/）")
+    return errs
 
 
 def check_analysis(html: str) -> list[str]:
     """解析报告：每张题卡必须带原题（stem / q-cn / para / orig 之一）+ 右侧结论栏。"""
     errs = []
     if "<aside" not in html:
-        errs.append("缺少右侧结论栏（<aside>）：必须有核心结论 / 缺陷 / 下一步")
+        errs.append("[A02] 缺少右侧结论栏（<aside>）：必须有核心结论 / 缺陷 / 下一步")
     markers = ('class="stem"', 'class="q-cn"', 'class="para"', 'class="orig"')
     starts = [m.start() for m in re.finditer(r'<div class="card">', html)]
     if not starts:
-        return ['解析里找不到题目卡片（<div class="card">），无法核对原题']
+        return ['[A01] 解析里找不到题目卡片（<div class="card">），无法核对原题']
     for i, s in enumerate(starts):
         e = starts[i + 1] if i + 1 < len(starts) else len(html)
         if not any(m in html[s:e] for m in markers):
-            errs.append(f'第 {i + 1} 张卡片缺少题干/原段（需含 stem / q-cn / para / orig 之一）')
+            errs.append(f'[A01] 第 {i + 1} 张卡片缺少题干/原段（需含 stem / q-cn / para / orig 之一）')
     return errs
 
 
@@ -226,10 +253,10 @@ def check(path: Path) -> bool:
     errs = check_location(path)
 
     if "解析" in path.stem:
-        print("  解析报告：路径 + 原题完整性 + 可独立学习")
+        print("  解析报告：路径 + 原题完整性 + 可独立学习 + 卡片数")
         errs += check_analysis(html)
         errs += check_independence(path, html)
-        warns = []
+        warns = check_card_count(path, html)
     else:
         e, warns = check_content(path, html)
         errs += e
@@ -253,8 +280,14 @@ def main() -> int:
     ap.add_argument("--all", action="store_true", help="检查 quiz/ 下全部卷")
     args = ap.parse_args()
 
+    ok = True
     if args.all:
         targets = sorted(QUIZ.rglob("*.html"))
+        tree_errs = check_tree()
+        for m in tree_errs:
+            print(f"  [FAIL] {m}")
+        if tree_errs:
+            ok = False
     elif args.files:
         targets = [Path(f).resolve() for f in args.files]
     else:
@@ -265,7 +298,6 @@ def main() -> int:
         print("没有找到要检查的文件")
         return 2
 
-    ok = True
     for p in targets:
         if not check(p):
             ok = False

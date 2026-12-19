@@ -201,8 +201,10 @@ def check_independence(analysis: Path, html: str) -> list[str]:
 
 
 def check_analysis(html: str) -> list[str]:
-    """解析报告：每张题卡必须带原题（stem / q-cn / para / orig 之一）。"""
+    """解析报告：每张题卡必须带原题（stem / q-cn / para / orig 之一）+ 右侧结论栏。"""
     errs = []
+    if "<aside" not in html:
+        errs.append("缺少右侧结论栏（<aside>）：必须有核心结论 / 缺陷 / 下一步")
     markers = ('class="stem"', 'class="q-cn"', 'class="para"', 'class="orig"')
     starts = [m.start() for m in re.finditer(r'<div class="card">', html)]
     if not starts:

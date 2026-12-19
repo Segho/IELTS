@@ -15,7 +15,19 @@
   body{background:var(--paper);color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
     font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;}
-  main{max-width:780px;margin:0 auto;padding:40px 22px 64px;}
+  .cols{max-width:1120px;margin:0 auto;padding:40px 22px 64px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:34px;align-items:start;}
+  main{min-width:0;}
+  aside{position:sticky;top:24px;display:flex;flex-direction:column;gap:16px;}
+  .box{background:#fff;border:1px solid var(--line);padding:14px 16px;}
+  .box h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 10px;font-weight:700;}
+  .box .in{font-size:13.5px;line-height:1.7;color:#3F3C36;}
+  .box .in p{margin:0 0 8px;}
+  .box .in p:last-child{margin-bottom:0;}
+  .kpi{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px dashed var(--line);}
+  .kpi:first-child{border-top:none;}
+  .kpi span:last-child{font-weight:700;color:var(--accent);}
+  .kpi span.bad{color:var(--red);}
+  @media (max-width:900px){ .cols{grid-template-columns:1fr;padding:26px 16px 48px;} aside{position:static;} }
   header{border-bottom:2px solid var(--ink);padding-bottom:20px;margin-bottom:22px;}
   .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px;}
   h1{font-size:28px;line-height:1.25;margin:0 0 10px;font-weight:700;}
@@ -47,6 +59,7 @@
 </style>
 </head>
 <body>
+<div class="cols">
 <main>
   <header>
     <div class="kicker">每日复现 · 2026-12-19 · 解析</div>
@@ -181,5 +194,64 @@
     下卷仍按 R-42 → R-41 → R-44 的顺序来，拆分词的形式直到 02、03 这种题一次写对为止。
   </div>
 </main>
+
+<aside>
+  <div class="box">
+    <h3>五条判定</h3>
+    <div class="in">
+      <div class="kpi"><span>R-42 分词</span><span class="bad">✗ 清零</span></div>
+      <div class="kpi"><span>R-41 过去完成</span><span class="bad">✗ 清零</span></div>
+      <div class="kpi"><span>R-33 被动</span><span>✓ +1</span></div>
+      <div class="kpi"><span>R-37 完成时滥用</span><span class="bad">✗ 清零</span></div>
+      <div class="kpi"><span>R-44 改写纪律</span><span class="bad">✗ 清零</span></div>
+      <div class="kpi"><span>附带复发</span><span class="bad">R-06 i 小写</span></div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3>12 题得分</h3>
+    <div class="in">
+      <div class="kpi"><span>对</span><span>6</span></div>
+      <div class="kpi"><span>半对</span><span>1（06）</span></div>
+      <div class="kpi"><span>错</span><span class="bad">5</span></div>
+      <div class="kpi"><span>到期条目正确率</span><span class="bad">1 / 5</span></div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3>两条真正的病</h3>
+    <div class="in">
+      <p><b>① 过去式与过去分词混为一栏。</b>02 写 <em>began / wrote</em>、03 写 <em>choosen / took</em>、04 写 <em>has already began</em>——同一根因三处。不是词没背，是两栏没分开。</p>
+      <p><b>② 改写时手会自动去动时态。</b><em>will → would</em>、<em>has broken → was broken</em>，与补丁卷 1 的 11、12 两题完全同形，说明这不是偶发。</p>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3>真的进步了</h3>
+    <div class="in">
+      <p><b>R-33 被动三题全对</b>：<em>was built</em>、<em>have not been published</em>（两处一起改对）、<em>has been solved</em>。补丁卷 1 里这条还是复发的。</p>
+      <p><b>10 题先圈时间状语</b>再判断，<em>last Monday → met</em> 干净，说明第 37 条的方法已经在用。</p>
+      <p><b>05</b> <em>told … the day before → had finished</em>，过去完成的判断层没问题。</p>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3>处理决定</h3>
+    <div class="in">
+      <p><b>① 不给补丁卷 2。</b>前置条件「先清 R-41、R-42」未满足，现在出卷只会在同一批形式上再错一遍。</p>
+      <p><b>② 下批 12-20</b> 仍取 5 条：R-42、R-41、R-44、R-37、R-06。</p>
+      <p><b>③ R-33</b> 连对 1，下次 12-22；若再过一次进 7 天间隔。</p>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3>下一卷怎么改</h3>
+    <div class="in">
+      <p>分词题从「写三个过去分词」改成<b>三栏表格填写</b>：原形 / 过去式 / 过去分词，同一行三格都写。让你自己把两栏摆出来，而不是只回忆其中一栏。</p>
+      <p>改写题加一栏强制自查：<b>「原句时态 = ____；改写后时态 = ____」</b>，两格不一致直接判错。</p>
+    </div>
+  </div>
+</aside>
+</div>
 </body>
 </html>

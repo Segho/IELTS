@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>句子类型 · 教程</title>
+<style>
+  :root{--paper:#F4F2ED;--ink:#1A1A18;--mute:#6B6B66;--line:#D8D5CC;--acc:#1F5C4A;--warn:#8A3B2E;--soft:#EDEAE2}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font:16px/1.75 "Georgia","Songti SC","SimSun",serif;padding:28px 18px 60px}
+  .wrap{max-width:720px;margin:0 auto}
+  .kicker{font:12px/1.4 "Helvetica Neue",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+  h1{font:600 30px/1.3 "Georgia","Songti SC",serif;letter-spacing:-.01em;margin-bottom:8px}
+  .sub{color:var(--mute);font-size:14px;margin-bottom:28px}
+  h2{font-size:19px;margin:36px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  h3{font-size:16px;margin:20px 0 8px;color:var(--acc)}
+  p{margin:10px 0}
+  .lede{border-left:3px solid var(--acc);padding:12px 16px;background:var(--soft);font-size:16px;margin:18px 0}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--soft);font-weight:600}
+  code{font-family:"SFMono-Regular",Consolas,monospace;font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:2px}
+  .ex{background:#fff;border:1px solid var(--line);padding:12px 14px;margin:10px 0;font-size:14.5px}
+  .ex .en{font-family:Consolas,monospace;color:var(--ink)}
+  .ex .zh{color:var(--mute);font-size:13.5px;margin-top:4px}
+  .bad{color:var(--warn)}
+  .good{color:var(--acc)}
+  .steps{counter-reset:s;list-style:none;margin:14px 0}
+  .steps li{position:relative;padding-left:34px;margin:12px 0}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border:1px solid var(--acc);color:var(--acc);font:12px/20px Consolas,monospace;text-align:center;border-radius:50%}
+  .note{font-size:13.5px;color:var(--mute);border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+  .selfcheck{background:#fff;border:1px solid var(--line);padding:14px 16px;margin:14px 0}
+  .selfcheck li{margin:8px 0 8px 18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">P3 · 句子类型 · 教程</div>
+  <h1>换说法，不换内容</h1>
+  <div class="sub">陈述改疑问、否定、祈使、感叹、间接引语——动的只有语序和助动词</div>
+
+  <div class="lede">
+    <strong>一句话核心：</strong>句子类型题只做三件事——<strong>调语序</strong>、<strong>补/借助动词</strong>、<strong>改人称与时间</strong>。
+    句子的时态、动词本身、意思都不许换。
+  </div>
+
+  <h2>一、三步判断</h2>
+  <ol class="steps">
+    <li><strong>先看谓语是什么。</strong>`be` 动词 / 助动词（have、will、can）/ 实义动词，三类处理方式完全不同。</li>
+    <li><strong>决定要不要借 do。</strong>谓语里已经有 be 或助动词 → 直接前置；只有实义动词 → 借 `do / does / did`，借完<strong>动词回原形</strong>。</li>
+    <li><strong>检查人称与时间。</strong>反义疑问看前后是否反向；间接引语看时态要不要后退、时间状语要不要换。</li>
+  </ol>
+
+  <h2>二、四类句子怎么变</h2>
+
+  <table>
+    <tr><th style="width:26%">类型</th><th>做法</th><th style="width:34%">例子</th></tr>
+    <tr><td>一般疑问</td><td>be / 助动词 / 情态提到主语前；没有就借 do</td><td>He <strong>is</strong> here. → <strong>Is</strong> he here?<br>He <strong>went</strong>. → <strong>Did</strong> he <strong>go</strong>?</td></tr>
+    <tr><td>特殊疑问</td><td>疑问词 + 一般疑问语序</td><td>Where <strong>did</strong> he <strong>go</strong>?</td></tr>
+    <tr><td>否定</td><td>not 放 be / 助动词 / 情态后面；实义动词借 do + not</td><td>He <strong>doesn't go</strong>. / He <strong>isn't</strong> here.</td></tr>
+    <tr><td>祈使</td><td>动词原形开头；否定 Don't 开头；建议 Let's</td><td><strong>Sit</strong> down. / <strong>Don't</strong> talk. / <strong>Let's</strong> go.</td></tr>
+  </table>
+
+  <div class="ex">
+    <div class="en">Who <strong>came</strong> first? <span style="color:#6B6B66">（wh- 作主语，不倒装、不借 do）</span></div>
+    <div class="en">Who <strong>did</strong> you <strong>see</strong>? <span style="color:#6B6B66">（wh- 作宾语，正常倒装）</span></div>
+  </div>
+
+  <h2>三、反义疑问：前后必须反着来</h2>
+
+  <table>
+    <tr><th style="width:40%">前半句</th><th>后半句</th></tr>
+    <tr><td>肯定</td><td>否定（isn't / didn't / won't）</td></tr>
+    <tr><td>否定（含 never / hardly / few）</td><td>肯定</td></tr>
+  </table>
+
+  <p>后半句的助动词<strong>跟前面谓语一致</strong>，主语换成代词。四条特殊形式必须单独记：</p>
+
+  <table>
+    <tr><th style="width:34%">前半句</th><th>后半句</th></tr>
+    <tr><td>I <strong>am</strong> late,</td><td><strong>aren't I</strong>?（不是 am not I）</td></tr>
+    <tr><td><strong>Let's</strong> start,</td><td><strong>shall we</strong>?</td></tr>
+    <tr><td><strong>Sit</strong> down,</td><td><strong>will you</strong>?</td></tr>
+    <tr><td>He <strong>has</strong> a car,（has 是「有」，实义）</td><td><strong>doesn't he</strong>?</td></tr>
+  </table>
+
+  <h2>四、感叹句：What 管名词，How 管形容词</h2>
+
+  <div class="ex">
+    <div class="en"><strong>What</strong> a beautiful day <strong>it is</strong>! <span style="color:#6B6B66">（单数可数，a 不能丢）</span></div>
+    <div class="en"><strong>What</strong> beautiful weather <strong>it is</strong>! <span style="color:#6B6B66">（不可数，不加 a）</span></div>
+    <div class="en"><strong>How</strong> beautiful the scenery <strong>is</strong>! <span style="color:#6B6B66">（How + 形容词）</span></div>
+  </div>
+
+  <p class="note">公式：`What + (a/an) + 形容词 + 名词 + 主谓` ／ `How + 形容词/副词 + 主谓`。主语和谓语可以省，但考试里写全更稳。</p>
+
+  <h2>五、否定转移：写作里按「否定前置」</h2>
+
+  <div class="ex">
+    <div class="good">I <strong>don't think</strong> he is right.</div>
+    <div class="bad">✗ I think he isn't right.（口语可听，但雅思写作按上句）</div>
+  </div>
+
+  <p>常见触发词：<code>think / believe / suppose / expect / imagine</code>。主语是 I / we 时把否定提到主句。</p>
+
+  <h2>六、间接引语：三步改写</h2>
+
+  <table>
+    <tr><th style="width:22%">改什么</th><th>规则</th><th style="width:34%">例子</th></tr>
+    <tr><td>时态后退</td><td>一般现在→一般过去；一般过去→过去完成；will→would；can→could</td><td>am → was；will come → would come</td></tr>
+    <tr><td>人称</td><td>按「谁在转述」调整</td><td>"I am busy" → He said he was busy.</td></tr>
+    <tr><td>时间/地点</td><td>now→then；today→that day；tomorrow→the next day；here→there</td><td>yesterday → the day before</td></tr>
+  </table>
+
+  <h3>疑问句变间接引语：语序必须还原成陈述</h3>
+  <div class="ex">
+    <div class="en">She asked, "Where <strong>do</strong> you <strong>live</strong>?"</div>
+    <div class="good">She asked where I <strong>lived</strong>. <span style="color:#6B6B66">（不再倒装，也不再需要 do）</span></div>
+    <div class="bad">✗ She asked where <strong>did I live</strong>.</div>
+  </div>
+  <div class="ex">
+    <div class="en">He asked, "Are you ready?"</div>
+    <div class="good">He asked <strong>if / whether</strong> I <strong>was</strong> ready. <span style="color:#6B6B66">（一般疑问用 if/whether 引导）</span></div>
+  </div>
+
+  <h2>七、六个高频错误</h2>
+
+  <table>
+    <tr><th style="width:38%">错误</th><th>原因</th><th style="width:22%">正确</th></tr>
+    <tr><td class="bad">Do he like tea?</td><td>三单要 does，且 like 回原形</td><td class="good">Does he like tea?</td></tr>
+    <tr><td class="bad">Did you went there?</td><td>借了 did，动词必须回原形</td><td class="good">Did you go there?</td></tr>
+    <tr><td class="bad">He is a teacher, is he?</td><td>前后没有反向</td><td class="good">…, isn't he?</td></tr>
+    <tr><td class="bad">Let's go, will we?</td><td>Let's 的后半句固定 shall we</td><td class="good">…, shall we?</td></tr>
+    <tr><td class="bad">What beautiful day!</td><td>单数可数名词前漏 a</td><td class="good">What a beautiful day!</td></tr>
+    <tr><td class="bad">She asked where did I live.</td><td>间接引语没还原陈述语序</td><td class="good">… where I lived.</td></tr>
+  </table>
+
+  <h2>八、一页速查</h2>
+
+  <table>
+    <tr><th style="width:24%">要变成</th><th>看谓语</th><th>动作</th></tr>
+    <tr><td>一般疑问</td><td>be / 助动词 / 情态</td><td>提到主语前</td></tr>
+    <tr><td>一般疑问</td><td>实义动词</td><td>借 Do/Does/Did + 原形</td></tr>
+    <tr><td>否定</td><td>be / 助动词 / 情态</td><td>后面加 not</td></tr>
+    <tr><td>否定</td><td>实义动词</td><td>don't / doesn't / didn't + 原形</td></tr>
+    <tr><td>特殊疑问</td><td>—</td><td>疑问词 + 一般疑问语序（wh- 作主语除外）</td></tr>
+    <tr><td>反义疑问</td><td>—</td><td>前后反向；am → aren't I；Let's → shall we；祈使 → will you</td></tr>
+    <tr><td>感叹</td><td>名词为核心</td><td>What (+a/an) + adj + n + 主谓</td></tr>
+    <tr><td>感叹</td><td>形容词为核心</td><td>How + adj/adv + 主谓</td></tr>
+    <tr><td>间接引语</td><td>—</td><td>时态后退 + 人称调整 + 时间词替换 + 陈述语序</td></tr>
+  </table>
+
+  <h2>九、先写再看（不附答案）</h2>
+
+  <div class="selfcheck">
+    <ol>
+      <li>把 `He went to school by bus.` 改成一般疑问句，再改成否定句。</li>
+      <li>补反义疑问：`Let's take a break, ______?`</li>
+      <li>改间接引语：`She asked, "Where do you live?"`</li>
+    </ol>
+    <p class="note">写在本子上，写完再对卷子前的知识：第 1 题注意借 did 后动词还原；第 2 题看特殊形式表；第 3 题注意语序与 do 的消失。</p>
+  </div>
+</div>
+</body>
+</html>

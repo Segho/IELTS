@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P3 · 句子类型 · 卷 1 · 解析</title>
+<style>
+  :root{
+    --paper:#F4F2ED; --ink:#1A1A18; --muted:#6B6862; --line:#D8D4CA;
+    --accent:#1F5C4A; --accent-soft:#E4EDE9; --red:#9B3A2E; --red-soft:#F5E7E4;
+    --amber:#8A5A2B; --amber-soft:#F6EEE1;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;}
+  .cols{max-width:1120px;margin:0 auto;padding:38px 22px 64px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;align-items:start;}
+  main{min-width:0;}
+  header{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:20px;}
+  .kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:8px;}
+  h1{font-size:27px;line-height:1.3;margin:0 0 10px;font-weight:700;}
+  .sub{color:var(--muted);font-size:14px;margin:0;}
+  h2{font-size:16px;margin:32px 0 6px;font-weight:700;padding-bottom:6px;border-bottom:1px solid var(--line);}
+  .card{border-top:1px solid var(--line);padding:16px 0 12px;}
+  .card-top{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+  .qno{font-family:Consolas,monospace;font-size:13px;color:var(--accent);font-weight:700;}
+  .tag{font-size:11px;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);padding:1px 6px;}
+  .verdict{margin-left:auto;font-size:11px;font-weight:700;padding:2px 8px;letter-spacing:.06em;}
+  .v-ok{background:var(--accent);color:#fff;}
+  .v-bad{background:var(--red);color:#fff;}
+  .v-half{background:var(--amber);color:#fff;}
+  .stem{background:#fff;border-left:3px solid var(--line);padding:9px 13px;margin-bottom:9px;font-size:15.5px;}
+  .para{background:#fff;border-left:3px solid var(--line);padding:11px 13px;margin-bottom:9px;font-size:14.5px;line-height:1.85;}
+  .ans{padding:9px 13px;font-size:14.5px;line-height:1.75;}
+  .ans.ok{background:var(--accent-soft);border-left:3px solid var(--accent);color:#20443A;}
+  .ans.bad{background:var(--red-soft);border-left:3px solid var(--red);color:#6E2A20;}
+  .ans.half{background:var(--amber-soft);border-left:3px solid var(--amber);color:#5E421F;}
+  .err{color:var(--red);text-decoration:line-through;}
+  .fix{color:var(--accent);font-weight:700;}
+  .exp{display:block;margin-top:6px;font-size:13.5px;color:#3F3C36;line-height:1.7;}
+  .exp b{color:var(--ink);}
+  .note{margin-top:24px;padding:14px 16px;background:var(--accent-soft);border-left:3px solid var(--accent);font-size:14px;color:#20443A;}
+  aside{position:sticky;top:22px;display:flex;flex-direction:column;gap:14px;}
+  .box{background:#fff;border:1px solid var(--line);padding:13px 15px;}
+  .box h3{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 9px;font-weight:700;}
+  .box .in{font-size:13.5px;line-height:1.7;color:#3F3C36;}
+  .box .in p{margin:0 0 7px;}
+  .box .in p:last-child{margin-bottom:0;}
+  .kpi{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px dashed var(--line);}
+  .kpi:first-child{border-top:none;}
+  .kpi span:last-child{font-weight:700;color:var(--accent);}
+  .kpi span.bad{color:var(--red);}
+  @media (max-width:900px){ .cols{grid-template-columns:1fr;padding:26px 16px 48px;} aside{position:static;} }
+</style>
+</head>
+<body>
+<div class="cols">
+<main>
+  <header>
+    <div class="kicker">P3 · 句子类型 · 卷 1 · 解析</div>
+    <h1>语序能跟上，助动词和形式跟不上</h1>
+    <p class="sub">19 题 · 约 6.5 / 19（34%）· 反义疑问与间接引语两处规则缺口最明显</p>
+  </header>
+
+  <h2>一、选择（2 / 5）</h2>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">01</span><span class="tag">R-49 新</span><span class="verdict v-bad">错</span></div>
+    <div class="stem">She rarely goes out at night, ______?</div>
+    <div class="ans bad">你选 <span class="err">B. doesn't she</span> → 正确 <span class="fix">A. does she</span>
+      <span class="exp"><b>rarely 是否定词</b>（同 never、hardly、few、little）。前半句已经是否定含义，后半句必须用肯定：does she。你按「前面没写 not 就算肯定」判断，漏掉了隐性否定。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">02</span><span class="tag">R-49</span><span class="verdict v-bad">错</span></div>
+    <div class="stem">I am the one who should apologize, ______?</div>
+    <div class="ans bad">你选 <span class="err">A. am I</span> → 正确 <span class="fix">C. aren't I</span>
+      <span class="exp">固定形式：<b>I am … , aren't I?</b> 不用 am not I（不合语法），也不用 am I（前后同向）。与 01 是同一个病：尾部助动词与前半句没有反向匹配。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">03</span><span class="tag">R-49（已对）</span><span class="verdict v-half">半对</span></div>
+    <div class="stem">Let's take a short break, ______?</div>
+    <div class="ans half">你选 <span class="fix">B. shall we</span> ✓，但理由写「感觉」
+      <span class="exp">答案对，理由给不出。<b>Let's → shall we 是固定搭配</b>，不是语感。下一轮同类题若换成祈使句（will you）或 <em>has</em> 作实义（doesn't he），靠感觉会翻车。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">04</span><span class="tag">否定转移</span><span class="verdict v-ok">对</span></div>
+    <div class="stem">I don't think he will agree, ______?</div>
+    <div class="ans ok">你选 <span class="fix">B. will he</span> ✓，理由「he will agree」
+      <span class="exp">判断正确：否定提前到主句后，尾部跟<b>从句</b>的谓语走，且前后反向。这是本卷最干净的一题。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">05</span><span class="tag">R-50 新</span><span class="verdict v-bad">错</span></div>
+    <div class="stem">______ is the population of this city?</div>
+    <div class="ans bad">你选 <span class="err">B. How much</span> → 正确 <span class="fix">C. What</span>
+      <span class="exp"><b>population 是「人口数」这个整体概念，问它用 What</b>：What is the population of…? 只有问不可数数量（钱、时间、水）才用 How much。你这题按「人口不能数」类比了 money。</span>
+    </div>
+  </div>
+
+  <h2>二、改写（1 / 5）</h2>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">06</span><span class="tag">一般疑问</span><span class="verdict v-bad">错</span></div>
+    <div class="stem">The students have finished the project.</div>
+    <div class="ans bad">你写 <span class="err">Have students finish the project</span> → 正确 <span class="fix">Have the students finished the project?</span>
+      <span class="exp">两处：① have 提前后，后面的动词仍是<b>过去分词 finished</b>，不能还原成 finish（只有借 do/does/did 时才还原）；② 漏冠词 <b>the</b>，句末缺问号。自查栏空着。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">07</span><span class="tag">否定转移</span><span class="verdict v-half">半对</span></div>
+    <div class="stem">I think she is right.</div>
+    <div class="ans half">你写 <span class="fix">I don't think she is right</span> ✓ ／ 又并列了 <span class="err">I think she is not right</span>
+      <span class="exp">第一句是标准答案，自查「主句谓语前」也对。第二句是口语可听、雅思写作不推荐的写法——<b>改写题只交一个答案</b>，并列两个等于没做决定。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">08</span><span class="tag">感叹句</span><span class="verdict v-half">半对</span></div>
+    <div class="stem">The view is very beautiful.</div>
+    <div class="ans half">你写 <span class="fix">How beautiful the view is</span> ✓　缺 What 句 → <span class="fix">What a beautiful view it is!</span>
+      <span class="exp">题目要求两种都写，只交了一种。自查「What 后面接什么」答了 be——<b>What 后面接名词短语</b>（a beautiful view），这正是 What 句写不出来的原因。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">09</span><span class="tag">R-50</span><span class="verdict v-bad">错</span></div>
+    <div class="stem">She bought <b>two books</b> yesterday.</div>
+    <div class="ans bad">你写 <span class="err">Did she buy two books yesterday</span> → 正确 <span class="fix">How many books did she buy yesterday?</span>
+      <span class="exp">「就加粗部分提问」要先<b>把内容换成疑问词</b>（two books → How many books），再加一般疑问语序。你只做了后半步，写出了原句的一般疑问句。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">10</span><span class="tag">R-48 新</span><span class="verdict v-bad">错</span></div>
+    <div class="stem">You must not be late again.</div>
+    <div class="ans bad">你写 <span class="err">Please don't late again</span> → 正确 <span class="fix">Don't be late again.</span>
+      <span class="exp"><b>late 是形容词，祈使句必须以动词开头</b>，所以 don't 后面要有 be：Don't be late. 自查栏空着。</span>
+    </div>
+  </div>
+
+  <h2>三、中译英（2.5 / 8）</h2>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">11</span><span class="tag">R-49 / R-37</span><span class="verdict v-bad">错</span></div>
+    <div class="stem">你昨天没去开会，是吗？</div>
+    <div class="ans bad">你写 <span class="err">You don't go to the meeting yesterday, is it?</span> → 正确 <span class="fix">You didn't go to the meeting yesterday, did you?</span>
+      <span class="exp">三处：① yesterday → 一般过去 didn't go；② 尾部助动词要跟主句一致 → did you；③ <b>is it 不能当万能尾巴</b>。自查「不确定 靠感觉」——这题恰好说明感觉不可靠。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">12</span><span class="tag">反义疑问（固定）</span><span class="verdict v-ok">对</span></div>
+    <div class="stem">我们七点在校门口见，好吗？</div>
+    <div class="ans ok">你写 <span class="fix">Let's meet at school at seven, shall we?</span> ✓
+      <span class="exp">Let's + shall we 用对了，位置也对。唯一可挑的是「校门口」更准是 at the school gate；不算语法错。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">13</span><span class="tag">R-37</span><span class="verdict v-bad">错</span></div>
+    <div class="stem">你为什么没有早点告诉我？</div>
+    <div class="ans bad">你写 <span class="err">Why don't you tell me that early</span> → 正确 <span class="fix">Why didn't you tell me earlier?</span>
+      <span class="exp">「没有早点」是过去没发生 → <b>didn't</b>；<em>that early</em> 应换成 earlier；句末缺问号。这是 R-37（明确过去用错时态）的第 N 次复发，只是在疑问句里。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">14</span><span class="tag">R-48</span><span class="verdict v-bad">错</span></div>
+    <div class="stem">别在图书馆里大声说话。</div>
+    <div class="ans bad">你写 <span class="err">Please don't loud at library</span> → 正确 <span class="fix">Don't talk loudly in the library.</span>
+      <span class="exp">同 10 题：loud 是形容词，祈使句要动词（talk）；loudly 是副词。另漏 <b>in the</b>。自查「否定祈使句吗」方向对，落笔时形式没跟上。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">15</span><span class="tag">R-47 新</span><span class="verdict v-bad">错</span></div>
+    <div class="stem">这里的风景多美啊！</div>
+    <div class="ans bad">你写 <span class="err">What a beautiful view is</span> → 正确 <span class="fix">What a beautiful view this is!</span> ／ <span class="fix">How beautiful the view is!</span>
+      <span class="exp">What 句的结构是 <b>What + a + 形容词 + 名词 + 主谓</b>，is 不能单独提前——它不是疑问句，不倒装。自查「动词啊」说明你在找动词，但没找到句子的主语 this。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">16</span><span class="tag">R-46 新</span><span class="verdict v-half">半对</span></div>
+    <div class="stem">他说他第二天会回来。</div>
+    <div class="ans half">你写 <span class="fix">He said that he would come</span> <span class="err">tomorrow</span> → 正确 <span class="fix">He said (that) he would come back the next day.</span>
+      <span class="exp">时态后退（will → would）抓对了，自查也写对。扣分在<b>时间状语没换</b>：转述时 tomorrow 要变 the next day（同理 today → that day，yesterday → the day before）。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">17</span><span class="tag">R-46</span><span class="verdict v-bad">错</span></div>
+    <div class="stem">她问我是否已经交了作业。</div>
+    <div class="ans bad">你写 <span class="err">She ask me whether I have hand in the assignment</span> → 正确 <span class="fix">She asked me whether I had handed in the homework.</span>
+      <span class="exp">四处：① ask → <b>asked</b>；② 主句过去 → 从句后退 <b>have handed → had handed</b>；③ hand in 是动词短语，过去分词是 <b>handed in</b>；④ 句末标点。自查「陈述语序 + whether」方向完全正确——语序这层你已经会了，错的全是时态和形式。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">18</span><span class="tag">否定转移</span><span class="verdict v-ok">对</span></div>
+    <div class="stem">我认为他不会同意这个计划。</div>
+    <div class="ans ok">你写 <span class="fix">I don't think he will agree with the project</span> ✓
+      <span class="exp">否定转移用对。搭配可再准一点：同意某个计划用 <b>agree to the plan</b>，agree with 多接人。不算语法错。</span>
+    </div>
+  </div>
+
+  <h2>四、段落改错（1.5 / 5）</h2>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">19</span><span class="tag">R-46 / R-47 / R-49</span><span class="verdict v-bad">错</span></div>
+    <div class="para">Last week our teacher asked us that we were ready for the exam. Nobody said a word, so she smiled and said, “Don't to be nervous.” Then she asked us why did we look so tired. One student explained that he had studied until midnight. “You are all working too hard, don't you?” she said. I think you don't need to worry about this exam.</div>
+    <div class="ans bad">你改对 1.5 处：<span class="fix">Don't be nervous</span> ✓（删了 to）、asked 后加了 if/whether 但没删 that（半对）
+      <span class="exp">
+      ① `asked us <span class="err">that</span> we were ready` → <span class="fix">asked us whether/if we were ready</span>（你写了 that whether/if，<b>that 必须删</b>）<br>
+      ② `Don't <span class="err">to</span> be nervous` → <span class="fix">Don't be nervous</span> ✓<br>
+      ③ `why <span class="err">did we look</span>` → <span class="fix">why we looked</span>（间接引语回到陈述语序，你原样抄回）<br>
+      ④ `…working too hard, <span class="err">don't you</span>?` → <span class="fix">aren't you?</span>（前半是 are working，助动词必须用 are）<br>
+      ⑤ `I think <span class="err">you don't need</span> to worry` → <span class="fix">I don't think you need to worry</span>（否定转移，你原样抄回）
+      </span>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>这卷暴露的规律：</b>你已经知道「该用什么句式」（04、07、12、18 都对，17 的自查也写对了语序），
+    但一旦要动助动词和动词形式，就开始漏：didn't、had handed、Don't be、aren't you。
+    <b>不是句子类型不会，是借来的助动词没人管。</b>
+  </div>
+</main>
+
+<aside>
+  <div class="box">
+    <h3>分项得分</h3>
+    <div class="in">
+      <div class="kpi"><span>一、选择</span><span>2 + 0.5 半 / 5</span></div>
+      <div class="kpi"><span>二、改写</span><span>0 + 1.5 半 / 5</span></div>
+      <div class="kpi"><span>三、中译英</span><span>2 + 0.5 半 / 8</span></div>
+      <div class="kpi"><span>四、段落改错</span><span>1.5 / 5</span></div>
+      <div class="kpi"><span>合计</span><span class="bad">6.5 / 19（34%）</span></div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3>门槛判定</h3>
+    <div class="in">
+      <p><b>P3 未通过。</b>门槛是单点连对 10、间接引语改写 5 题；本卷间接引语两题（16、17）只拿 0.5。</p>
+      <p>按 profile 3.2：<b>P3 至少再加 1 卷</b>，不出补丁，先补规则缺口再说。</p>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3>新错因（4 条）</h3>
+    <div class="in">
+      <div class="kpi"><span>R-46</span><span>间接引语句序 / 时间词</span></div>
+      <div class="kpi"><span>R-47</span><span>感叹句结构</span></div>
+      <div class="kpi"><span>R-48</span><span>祈使句缺 be</span></div>
+      <div class="kpi"><span>R-49</span><span>反义疑问反向 / 助动词</span></div>
+      <div class="kpi"><span>R-50</span><span>就划线部分提问</span></div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3>两条真正的病</h3>
+    <div class="in">
+      <p><b>① 借完助动词就不管了。</b>Did 后没还原（06 反而该保留 finished）、didn't 没出现（11、13）、aren't you 写成 don't you（19④）。</p>
+      <p><b>② 形容词当动词用。</b>Don't late / Don't loud——祈使句必须有动词，late、loud 是形容词。与 R-17（to responsible）同族。</p>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3>真的进步了</h3>
+    <div class="in">
+      <p><b>否定转移全对。</b>04、07、18 三题，加 19 里的判断方向，说明规则理解了。</p>
+      <p><b>Let's → shall we</b> 用对，位置也稳。</p>
+      <p><b>17 自查写对「陈述语序 + whether」</b>——语序这层已经通，缺的是时态与形式。</p>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3>下一卷怎么改</h3>
+    <div class="in">
+      <p>不再整套出 P3 卷 2，先出<b>一页专项</b>：反义疑问 10 题（含 rarely / hardly / Let's / I am / 祈使 5 种尾巴）+ 间接引语 8 题（陈述 / 疑问 / 时间词），单点连对 10 才算过。</p>
+      <p>下一卷的所有题<b>都必须带「你用的助动词是 ___」自查</b>，把 ① 号病卡在落笔前。</p>
+    </div>
+  </div>
+</aside>
+</div>
+</body>
+</html>

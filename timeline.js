@@ -84,11 +84,11 @@ window.WORKBENCH = {
     },
     {
       date: "2026-12-21",
-      mastered: [],
-      exposed:  [],
+      mastered: ["过去完成缺失（R-41）修复", "完成时当万能过去（R-37）修复", "改语态不动时态（R-44）修复"],
+      exposed:  ["祈使句缺 be（R-48）未修复", "特殊疑问句 did+原形不会（R-50）", "he/she 性别混淆"],
       items: [
         { name: "反义疑问与间接引语-1", score: "待做", quiz: "quiz/X-补丁/反义疑问与间接引语/反义疑问与间接引语-1.html", analysis: null },
-        { name: "每日复现-20261221", score: "待做", quiz: "quiz/R-每日复现/每日复现-20261221.html", analysis: null }
+        { name: "每日复现-20261221", score: "6/10", quiz: "quiz/R-每日复现/每日复现-20261221.html", analysis: "quiz/R-每日复现/每日复现-20261221解析.html" }
       ]
     }
   ]

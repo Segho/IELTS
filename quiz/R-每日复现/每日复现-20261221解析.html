@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日复现 20261221 解析</title>
+<style>
+  :root{--paper:#F4F2ED;--ink:#1A1A18;--muted:#6B6862;--line:#D8D4CA;--accent:#1F5C4A;--accent-soft:#E4EDE9;--bad:#A33B32;--bad-soft:#F7E6E3;--ok:#2E6B4F;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:40px 22px 80px}
+  header{border-bottom:2px solid var(--ink);padding-bottom:20px}
+  .kicker{font:700 12px/1.4 -apple-system,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+  h1{font-size:26px;margin:0 0 10px}
+  .score{font-size:18px;font-weight:700;color:var(--accent);margin:8px 0 0}
+  h2{font-size:17px;margin:34px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .q{border-top:1px solid var(--line);padding:16px 0}
+  .qnum{font-weight:700;color:var(--accent);font-size:13px;margin-right:8px}
+  .stem{background:#fff;border-left:3px solid var(--line);padding:8px 12px;margin:8px 0;font-size:15px}
+  .row{margin:5px 0;font-size:15px}
+  .row .lab{display:inline-block;min-width:70px;color:var(--muted);font-size:13px}
+  .ok{color:var(--ok);font-weight:700}
+  .bad{color:var(--bad);font-weight:700}
+  .half{color:var(--bad);font-weight:700}
+  .uans{color:var(--bad)}
+  .cans{color:var(--ok)}
+  .why{margin:6px 0 0;font-size:14px;color:var(--muted)}
+  .box{padding:14px 16px;border-left:3px solid var(--line);background:#fff;margin:14px 0}
+  .box.good{border-color:var(--ok);background:var(--accent-soft)}
+  .box.bad{border-color:var(--bad);background:var(--bad-soft)}
+  .box h3{margin:0 0 8px;font-size:14px}
+  .box.good h3{color:var(--ok)} .box.bad h3{color:var(--bad)}
+  ul{margin:4px 0;padding-left:20px} li{margin:3px 0;font-size:14px}
+  .next{background:var(--accent-soft);border-left:3px solid var(--accent);padding:14px 16px;font-size:14px}
+  @media(max-width:480px){h1{font-size:22px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker">每日复现 · 20261221 · 解析</div>
+  <h1>旧账修复 3 条，卡在祈使句和特殊疑问句</h1>
+  <div class="score">总分 6 / 10</div>
+</header>
+
+<h2>一、改错与填空</h2>
+<div class="q">
+  <span class="qnum">01</span><span class="ok">✓ 对</span>
+  <div class="stem">When we got to the cinema, the film already started.</div>
+  <div class="row"><span class="lab">你的答案</span><span class="cans">…the film <b>had already started</b>.</span></div>
+  <div class="row"><span class="lab">判定</span>过去完成用对了。</div>
+</div>
+<div class="q">
+  <span class="qnum">02</span><span class="ok">✓ 对</span>
+  <div class="stem">By the time she arrived, the guests ______ (leave).</div>
+  <div class="row"><span class="lab">你的答案</span><span class="cans">had left</span></div>
+</div>
+<div class="q">
+  <span class="qnum">03</span><span class="ok">✓ 对</span>
+  <div class="stem">Last year he has moved to Shanghai.</div>
+  <div class="row"><span class="lab">你的答案</span><span class="cans">Last year he <b>moved</b> to Shanghai.</span></div>
+  <div class="why">有明确过去时间 <code>last year</code>，必须用一般过去，不能再现在完成。这题正是老问题 R-37，这次改对了。</div>
+</div>
+<div class="q">
+  <span class="qnum">04</span><span class="bad">✗ 错</span>
+  <div class="stem">Don't late for class again.</div>
+  <div class="row"><span class="lab">你的答案</span><span class="uans">不确定</span></div>
+  <div class="row"><span class="lab">正确答案</span><span class="cans">Don't <b>be</b> late for class again.</span></div>
+  <div class="why"><code>late</code> 是形容词，不能直接作动词。祈使句否定 = Don't + <b>be</b> + 形容词。这是 R-48，仍未掌握。</div>
+</div>
+
+<h2>二、改写</h2>
+<div class="q">
+  <span class="qnum">05</span><span class="ok">✓ 对</span>
+  <div class="stem">They will publish the book next month.（改被动，时态不变）</div>
+  <div class="row"><span class="lab">你的答案</span><span class="cans">The book <b>will be published</b> next month.</span></div>
+  <div class="why">时态没动（仍将来），语态改成被动。R-44 修复。</div>
+</div>
+<div class="q">
+  <span class="qnum">06</span><span class="ok">✓ 对</span>
+  <div class="stem">Someone has taken my umbrella.（改被动，时态不变）</div>
+  <div class="row"><span class="lab">你的答案</span><span class="cans">My umbrella <b>has been taken</b>.</span></div>
+</div>
+<div class="q">
+  <span class="qnum">07</span><span class="bad">✗ 错</span>
+  <div class="stem">She bought <u>two books</u> yesterday.（就划线部分提问）</div>
+  <div class="row"><span class="lab">你的答案</span><span class="uans">How many book does she bought yesterday</span></div>
+  <div class="row"><span class="lab">正确答案</span><span class="cans">How many books <b>did</b> she <b>buy</b> yesterday?</span></div>
+  <div class="why">三处错：① <code>book</code> 要复数 <code>books</code>（two books）；② 疑问词选对了 <code>How many</code>，但助动词应是过去 <code>did</code>（原句有 yesterday），不是 <code>does</code>；③ <code>did</code> 后接动词<b>原形</b> <code>buy</code>，不是 <code>bought</code>。</div>
+</div>
+
+<h2>三、中译英</h2>
+<div class="q">
+  <span class="qnum">08</span><span class="half">△ 半对</span>
+  <div class="stem">我到车站的时候，火车已经开走了。</div>
+  <div class="row"><span class="lab">你的答案</span><span class="uans">When i arrived the station, the train had left</span></div>
+  <div class="row"><span class="lab">参考答案</span><span class="cans">When I arrived <b>at</b> the station, the train had left.</span></div>
+  <div class="why">核心结构对：主句过去式 + 从句过去完成 <code>had left</code>。但两处小错：<code>i</code> 要大写 <code>I</code>；<code>arrived the station</code> 缺 <code>at</code>（arrive at + 地点）。</div>
+</div>
+<div class="q">
+  <span class="qnum">09</span><span class="bad">✗ 错</span>
+  <div class="stem">别在走廊里跑。</div>
+  <div class="row"><span class="lab">你的答案</span><span class="uans">Don't run at callage</span></div>
+  <div class="row"><span class="lab">参考答案</span><span class="cans">Don't run <b>in the corridor</b>.</span></div>
+  <div class="why">否定祈使句 <code>Don't run</code> 结构对了；但 <code>callage</code> 拼写错（应为 <code>corridor</code> / <code>hallway</code>），且介词用 <code>in</code> 不是 <code>at</code>。这题暴露的是词汇，不是语法。</div>
+</div>
+<div class="q">
+  <span class="qnum">10</span><span class="half">△ 半对</span>
+  <div class="stem">去年他搬到了上海。</div>
+  <div class="row"><span class="lab">你的答案</span><span class="uans">She moved to Shanghai last year</span></div>
+  <div class="row"><span class="lab">参考答案</span><span class="cans"><b>He</b> moved to Shanghai last year.</span></div>
+  <div class="why">结构对（过去式 <code>moved</code> + <code>last year</code> 位置对），但主语性别错：<b>他</b> 是 <code>He</code>，你写成 <code>She</code>。这是代词指称错，不是时态错。</div>
+</div>
+
+<h2>归因总结</h2>
+<div class="box good">
+  <h3>✓ 旧账修复 3 条（连对 +1）</h3>
+  <ul>
+    <li><b>R-41 过去完成缺失</b>：题 01、02、08 三处 had done 全对。</li>
+    <li><b>R-37 完成时当万能过去</b>：题 03、10 都改回一般过去。</li>
+    <li><b>R-44 改语态不动时态</b>：题 05、06 时态都没动。</li>
+  </ul>
+</div>
+<div class="box bad">
+  <h3>✗ 仍未修复 2 条（清零，1 天后再考）</h3>
+  <ul>
+    <li><b>R-48 祈使句缺 be</b>：题 04「不确定」，<code>Don't be late</code> 还是写不出。</li>
+    <li><b>R-50 划线提问</b>：题 07 疑问词 <code>How many</code> 对了，但 <code>did + 原形</code> 三处全错，说明特殊疑问句的形式没掌握。</li>
+  </ul>
+</div>
+<div class="box bad">
+  <h3>新暴露（次要，不单独排队）</h3>
+  <ul>
+    <li><b>特殊疑问句形式</b>：<code>did</code> 后要接动词原形（<code>did she buy</code>），不是 <code>does she bought</code>。</li>
+    <li><b>代词性别</b>：他 he / 她 she 混淆（题 10）。</li>
+    <li><b>拼写</b>：<code>corridor</code>、<code>i</code> 大写。</li>
+  </ul>
+</div>
+
+<h2>下一步</h2>
+<div class="next">
+  1. 明天复现优先 <b>R-48</b>（祈使句 be）和 <b>R-50</b>（特殊疑问句 did+原形）。<br>
+  2. P3 单点专项（反义疑问 + 间接引语）仍是主线，做完才出 P3 卷 2。<br>
+  3. 特殊疑问句形式是 R-50 的深层问题，建议单独补 10 句：给陈述句，改成 <code>did / does / do + 原形</code> 的问句。
+</div>
+</main>
+</body>
+</html>

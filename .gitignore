@@ -4,3 +4,6 @@
 
 # 教材与讲义 PDF：版权材料，不入库
 *.pdf
+
+# Trae HTML 分享包（工具自动生成，不入库）
+.trae-html-share-packages/

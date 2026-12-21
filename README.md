@@ -516,3 +516,30 @@ git config core.hooksPath .githooks
 出卷、出解析、更新 `profile.md` / `review.md`、更新规则文档，**全部自动 commit + push，不询问**。
 每次作答回来后，解析与记录必须在同一批提交里。
 
+
+---
+
+## 十二、学习工作台（2026-12-21 起）
+
+**工作台 = `工作台.html`（月历 + 今日待办 + 模块进度），数据由 `timeline.js` 驱动。**
+
+| 项 | 规定 |
+|---|---|
+| 位置 | 根目录 `工作台.html` + `timeline.js`（两个文件，都进 git） |
+| 数据文件 | `timeline.js`：`window.WORKBENCH = { today, current, todo, modules, timeline }` |
+| 每条记录 | `{ date, mastered[], exposed[], items[{ name, score, quiz, analysis }] }` |
+| 口径 | `mastered`（正面，掌握了什么）+ `exposed`（负面，暴露了什么）**都要** |
+| 链接 | 相对路径直指 `quiz/...html` 与 `...解析.html`；`analysis: null` 表示「未判/待判」，页面显示「待判」 |
+
+**维护规则（AI 必须执行）：**
+
+1. **每次判完一卷**，在写 `records/` + `profile.md` 的同一批提交里，同步更新 `timeline.js`：
+   - 该卷所在的日期 → 追加/更新 `items`（补上 `analysis` 链接、改 `score`）
+   - 从卷结论提炼 `mastered` / `exposed`，各 1–5 条
+2. **每次出卷但未判**，也把它挂到对应日期的 `items`（`analysis: null`、`score` 写「待做」/「未做」）。
+3. **顶部 `today / current / todo` 与 `modules` 状态**，随 `profile.md` 的 SYNC 一起更新。
+4. **日期以 `records/*.md` 内的「日期」字段为准**，git 提交时间只作交叉参考（历史卷反推不出更早日期时，归到首次提交日）。
+
+**为什么用 `timeline.js` 而不是 `timeline.json`**：页面是 `file://` 双击离线打开，`fetch` 本地 JSON 会被浏览器 CORS 拦截；`<script src>` 不受此限。
+
+**命名**：工作台是总入口页，放根目录，不进 `quiz/`（`quiz/` 只放 html 试卷，脚本 `L02` 会拦非 html）。

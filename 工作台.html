@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学习工作台</title>
+<style>
+  :root{--paper:#F4F2ED;--ink:#1A1A18;--muted:#6B6862;--line:#D8D4CA;--accent:#1F5C4A;--accent-soft:#E4EDE9;--bad:#A33B32;--bad-soft:#F7E6E3;--ok:#2E6B4F;--warn:#8A5A2B;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:36px 22px 80px}
+  header{border-bottom:2px solid var(--ink);padding-bottom:20px}
+  .kicker{font:700 12px/1.4 -apple-system,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+  h1{font-size:28px;margin:0 0 12px;letter-spacing:-.01em}
+  .status{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px;margin-top:8px}
+  .chip{display:inline-block;padding:3px 10px;border:1px solid var(--line);background:#fff;font-size:13px}
+  .chip.cur{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+  h2{font-size:17px;margin:34px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  /* 月历 */
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .cal .dow{text-align:center;font-size:12px;color:var(--muted);padding:4px 0;letter-spacing:.05em}
+  .cal .day{min-height:74px;border:1px solid var(--line);background:#fff;padding:6px 8px;cursor:pointer;position:relative;transition:border-color .12s}
+  .cal .day:hover{border-color:var(--accent)}
+  .cal .day.empty{background:transparent;border:none;cursor:default}
+  .cal .day .dn{font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .cal .day.has-data .dn{color:var(--ink);font-weight:700}
+  .cal .day .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);position:absolute;top:8px;right:8px}
+  .cal .day .cnt{position:absolute;bottom:6px;left:8px;font-size:11px;color:var(--accent);font-weight:700}
+  .cal .day.today{border:2px solid var(--accent)}
+  .cal .day.sel{border:2px solid var(--ink);background:var(--accent-soft)}
+  .cal .day .tag{margin-top:2px;font-size:10.5px;line-height:1.3;color:var(--muted);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  /* 详情 */
+  #detail{margin-top:8px}
+  .d-empty{color:var(--muted);font-size:14px;padding:20px 0}
+  .d-head{font-size:15px;font-weight:700;margin:6px 0 12px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:640px){.cols{grid-template-columns:1fr}}
+  .blk{padding:14px 16px;border-left:3px solid var(--line);background:#fff;font-size:14px}
+  .blk.good{border-color:var(--ok);background:var(--accent-soft)}
+  .blk.bad{border-color:var(--bad);background:var(--bad-soft)}
+  .blk h3{margin:0 0 8px;font-size:13px;color:var(--ok)}
+  .blk.bad h3{color:var(--bad)}
+  .blk ul{margin:0;padding-left:18px}
+  .blk li{margin:3px 0}
+  .items{margin-top:14px}
+  .item{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 12px;border:1px solid var(--line);background:#fff;margin-bottom:7px;font-size:14px}
+  .item .nm{font-weight:600}
+  .item .sc{color:var(--muted);font-variant-numeric:tabular-nums;margin-left:auto}
+  .item a{color:var(--accent);text-decoration:none;font-size:13px;margin-left:8px;border-bottom:1px solid transparent}
+  .item a:hover{border-bottom-color:var(--accent)}
+  .item a.na{color:#b8b4aa;cursor:not-allowed;pointer-events:none}
+  /* 模块进度 */
+  .mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+  .mod{border:1px solid var(--line);background:#fff;padding:9px 12px;font-size:13px;display:flex;flex-direction:column;gap:3px}
+  .mod .mid{font-weight:700;font-size:12px;color:var(--muted)}
+  .mod .mnm{font-size:13.5px}
+  .mod.passed{border-color:var(--ok);background:var(--accent-soft)}
+  .mod.passed .mid{color:var(--ok)}
+  .mod.failed{border-color:var(--bad);background:var(--bad-soft)}
+  .mod.failed .mid{color:var(--bad)}
+  .mod.active{border-color:var(--accent);border-width:2px}
+  .mod.active .mid{color:var(--accent)}
+  .legend{font-size:12px;color:var(--muted);margin-top:10px}
+  .legend span{margin-right:14px}
+  .dot-lg{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Learning Workbench · 学习工作台</div>
+    <h1>我的学习轨迹</h1>
+    <div class="status">
+      <span class="chip cur" id="cur">加载中…</span>
+      <span class="chip" id="updated"></span>
+    </div>
+    <div style="margin-top:12px;font-size:14px">
+      <b style="color:var(--accent)">今日待办</b>
+      <ul id="todo" style="margin:6px 0 0 18px;padding:0"></ul>
+    </div>
+  </header>
+
+  <h2>2026 年 12 月</h2>
+  <div class="cal" id="cal"></div>
+
+  <div id="detail"><div class="d-empty">点上面有标记的日期查看当天学了什么。</div></div>
+
+  <h2>模块进度</h2>
+  <div class="mods" id="mods"></div>
+  <div class="legend">
+    <span><i class="dot-lg" style="background:var(--ok)"></i>已通过</span>
+    <span><i class="dot-lg" style="background:var(--bad)"></i>已结案未通过</span>
+    <span><i class="dot-lg" style="background:var(--accent)"></i>进行中</span>
+    <span><i class="dot-lg" style="background:#b8b4aa"></i>未开始</span>
+  </div>
+
+  <p style="font-size:12.5px;color:var(--muted);margin-top:34px;border-top:1px dashed var(--line);padding-top:12px">
+    学习起点：2026-12-11 初次诊断（20 题，综合约 5.0）与语法讲解；12-14 起有卷面记录。
+    数据由 <code>timeline.js</code> 驱动，与 profile / records / quiz 同步维护。
+  </p>
+</div>
+
+<script src="timeline.js"></script>
+<script>
+(function(){
+  var WB = window.WORKBENCH;
+  var byDate = {};
+  WB.timeline.forEach(function(d){ byDate[d.date] = d; });
+
+  document.getElementById('cur').textContent = '当前：' + WB.current;
+  document.getElementById('updated').textContent = '更新 ' + WB.updated;
+  var todoEl = document.getElementById('todo');
+  WB.todo.forEach(function(t){ var li=document.createElement('li'); li.textContent=t; todoEl.appendChild(li); });
+
+  // 模块进度
+  var modsEl = document.getElementById('mods');
+  var statusTxt = {passed:'✓ 已通过', failed:'✗ 未通过', active:'▶ 进行中', todo:'未开始'};
+  WB.modules.forEach(function(m){
+    var d=document.createElement('div'); d.className='mod '+m.status;
+    d.innerHTML = '<span class="mid">'+m.id+'</span><span class="mnm">'+m.name+'</span><span style="font-size:11px;color:var(--muted)">'+statusTxt[m.status]+'</span>';
+    modsEl.appendChild(d);
+  });
+
+  // 月历：2026-12，1 号是周二(getDay()==2)
+  var cal = document.getElementById('cal');
+  var dows = ['日','一','二','三','四','五','六'];
+  dows.forEach(function(w){ var d=document.createElement('div'); d.className='dow'; d.textContent=w; cal.appendChild(d); });
+  var firstDow = new Date(2026,11,1).getDay();
+  for(var i=0;i<firstDow;i++){ var e=document.createElement('div'); e.className='day empty'; cal.appendChild(e); }
+  for(var day=1; day<=31; day++){
+    var iso = '2026-12-' + (day<10?'0'+day:day);
+    var cell = document.createElement('div');
+    cell.className = 'day';
+    var data = byDate[iso];
+    var dn = document.createElement('div'); dn.className='dn'; dn.textContent=day;
+    cell.appendChild(dn);
+    if(iso===WB.today) cell.classList.add('today');
+    if(data){
+      cell.classList.add('has-data');
+      var dot=document.createElement('span'); dot.className='dot'; cell.appendChild(dot);
+      var cnt=document.createElement('span'); cnt.className='cnt'; cnt.textContent=data.items.length+'卷'; cell.appendChild(cnt);
+      if(data.mastered[0]){ var tag=document.createElement('div'); tag.className='tag'; tag.textContent=data.mastered[0]; cell.appendChild(tag); }
+      cell.onclick = function(){ renderDetail(iso, data); };
+    }
+    cal.appendChild(cell);
+  }
+
+  function renderDetail(iso, data){
+    // 高亮选中
+    document.querySelectorAll('.cal .day').forEach(function(c){ c.classList.remove('sel'); });
+    var cells = document.querySelectorAll('.cal .day');
+    for(var i=0;i<cells.length;i++){
+      var d = cells[i].querySelector('.dn');
+      if(d && d.textContent == String(Number(iso.slice(8)))){ cells[i].classList.add('sel'); break; }
+    }
+    var el = document.getElementById('detail');
+    var h = '<div class="d-head">'+iso+'</div>';
+    h += '<div class="cols">';
+    h += '<div class="blk good"><h3>掌握了</h3><ul>' + (data.mastered.length? data.mastered.map(function(x){return '<li>'+x+'</li>';}).join('') : '<li style="color:var(--muted)">（暂无）</li>') + '</ul></div>';
+    h += '<div class="blk bad"><h3>暴露的错</h3><ul>' + (data.exposed.length? data.exposed.map(function(x){return '<li>'+x+'</li>';}).join('') : '<li style="color:var(--muted)">（暂无）</li>') + '</ul></div>';
+    h += '</div>';
+    h += '<div class="items">';
+    data.items.forEach(function(it){
+      h += '<div class="item"><span class="nm">'+it.name+'</span><span class="sc">'+it.score+'</span>';
+      h += '<a href="'+it.quiz+'" target="_blank">卷面</a>';
+      h += it.analysis ? '<a href="'+it.analysis+'" target="_blank">解析</a>' : '<a class="na">待判</a>';
+      h += '</div>';
+    });
+    h += '</div>';
+    el.innerHTML = h;
+  }
+
+  // 默认选中今天
+  if(byDate[WB.today]) renderDetail(WB.today, byDate[WB.today]);
+})();
+</script>
+</body>
+</html>

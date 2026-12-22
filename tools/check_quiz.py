@@ -154,6 +154,10 @@ def check_content(path: Path, html: str) -> list[str]:
         if kw not in html:
             warns.append(f"[C06] {msg}")
 
+    # 复制提示必须页内显示，禁止浏览器弹窗
+    if re.search(r"\balert\s*\(", html):
+        errs.append("[C07] 复制答案后不得使用 alert() 弹窗，改为页内提示（#toast）")
+
     return errs, warns
 
 

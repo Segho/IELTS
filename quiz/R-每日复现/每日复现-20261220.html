@@ -55,6 +55,8 @@
     .hint{padding-left:0;} .field,.stem{margin-left:0;}
     .bar{padding:12px 16px;}
   }
+  #toast{position:fixed;right:20px;bottom:82px;z-index:20;background:#1A1A18;color:#F4F2ED;font-size:13px;padding:8px 14px;opacity:0;transform:translateY(6px);transition:opacity .18s,transform .18s;pointer-events:none}
+  #toast.show{opacity:1;transform:translateY(0)}
 </style>
 </head>
 <body>
@@ -196,6 +198,7 @@
   </div>
 </main>
 
+<div id="toast">已复制，粘贴发送即可</div>
 <div class="bar"><div class="inner">
   <span id="progress">已答 0 / 11</span>
   <button class="btn ghost" onclick="resetAll()">清空</button>
@@ -257,11 +260,12 @@ function copyAll(){
   L.push('10. '+line('r1')+'　［'+(state.r1&&state.r1.c||'')+'］');
   L.push('11. '+line('r2')+'　［'+(state.r2&&state.r2.c||'')+'］');
   var txt=L.join('\n');
-  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ alert('已复制，粘贴发送即可'); }); }
-  else { var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); alert('已复制'); }
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ toast('已复制，粘贴发送即可'); }); }
+  else { var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('已复制'); }
 }
 function resetAll(){ if(confirm('清空全部作答？')){ localStorage.removeItem(KEY); location.reload(); } }
 count();
+function toast(msg){var t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show');},1800);}
 </script>
 </body>
 </html>

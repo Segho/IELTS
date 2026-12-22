@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P3 专项 · 反义疑问与间接引语 · 卷 1 · 解析</title>
+<style>
+  :root{--paper:#F4F2ED;--ink:#1A1A18;--muted:#6B6862;--line:#D8D4CA;--accent:#1F5C4A;--accent-soft:#E4EDE9;--red:#9B3A2E;--red-soft:#F5E7E4;--amber:#8A5A2B;--amber-soft:#F6EEE1;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+  .cols{max-width:1120px;margin:0 auto;padding:38px 22px 64px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;align-items:start}
+  header{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:20px}
+  .kicker{font:700 12px/1.4 sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  h1{font-size:27px;line-height:1.3;margin:0 0 10px}
+  .sub{color:var(--muted);font-size:14px;margin:0}
+  h2{font-size:16px;margin:32px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .card{border-top:1px solid var(--line);padding:16px 0 12px}
+  .card-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .qno{font-family:Consolas,monospace;font-size:13px;color:var(--accent);font-weight:700}
+  .tag{font-size:11px;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);padding:1px 6px}
+  .verdict{margin-left:auto;font-size:11px;font-weight:700;padding:2px 8px;color:#fff}
+  .v-ok{background:var(--accent)}.v-bad{background:var(--red)}.v-half{background:var(--amber)}
+  .stem{background:#fff;border-left:3px solid var(--line);padding:9px 13px;margin-bottom:9px;font-size:15.5px}
+  .ans{padding:9px 13px;font-size:14.5px;line-height:1.75}
+  .ans.ok{background:var(--accent-soft);border-left:3px solid var(--accent);color:#20443A}
+  .ans.bad{background:var(--red-soft);border-left:3px solid var(--red);color:#6E2A20}
+  .err{color:var(--red);text-decoration:line-through}
+  .fix{color:var(--accent);font-weight:700}
+  .exp{display:block;margin-top:6px;font-size:13.5px;color:#3F3C36}
+  .exp b{color:var(--ink)}
+  .note{margin-top:24px;padding:14px 16px;background:var(--accent-soft);border-left:3px solid var(--accent);font-size:14px;color:#20443A}
+  aside{position:sticky;top:22px;display:flex;flex-direction:column;gap:14px}
+  .box{background:#fff;border:1px solid var(--line);padding:13px 15px}
+  .box h3{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 9px}
+  .box .in{font-size:13.5px;line-height:1.7;color:#3F3C36}
+  .box .in p{margin:0 0 7px}.box .in p:last-child{margin-bottom:0}
+  .kpi{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px dashed var(--line)}
+  .kpi:first-child{border-top:none}
+  .kpi span:last-child{font-weight:700;color:var(--accent)}
+  .kpi span.bad{color:var(--red)}
+  @media (max-width:900px){.cols{grid-template-columns:1fr;padding:26px 16px 48px}aside{position:static}}
+</style>
+</head>
+<body>
+<div class="cols">
+<main>
+  <header>
+    <div class="kicker">P3 专项 · 反义疑问与间接引语 · 卷 1 · 解析</div>
+    <h1>尾巴进步明显，转述全线卡在「that」</h1>
+    <p class="sub">18 题 · 8 / 18（44%）· 补全 6/10（最长连对 3）· 改写 2/8</p>
+  </header>
+
+  <h2>一、补全（6 / 10，最长连对 3）</h2>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">01</span><span class="tag">隐性否定</span><span class="verdict v-ok">对</span></div>
+    <div class="stem">She rarely goes out at night, ______ ?</div>
+    <div class="ans ok"><span class="fix">does she</span> ✓
+      <span class="exp">上卷同样的题错了，这卷对了。<b>rarely 识别成否定</b>已经建立，不是靠运气。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">02</span><span class="tag">Let's 固定</span><span class="verdict v-ok">对</span></div>
+    <div class="stem">Let's start the meeting now, ______ ?</div>
+    <div class="ans ok"><span class="fix">shall we</span> ✓<span class="exp">固定尾巴稳定。</span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">03</span><span class="tag">R-52 新</span><span class="verdict v-bad">错</span></div>
+    <div class="stem">Nobody called me while I was away, ______ ?</div>
+    <div class="ans bad">你写 <span class="err">did anybody</span> → 正确 <span class="fix">did they</span>
+      <span class="exp">尾巴上必须用<b>代词</b>，而且指人的不定代词（nobody / everybody / somebody）用 <b>they</b>（正式也可单数 he）。`anybody` 不能当主语代词用——它只能出现在否定/疑问句里。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">04</span><span class="tag">隐性否定</span><span class="verdict v-ok">对</span></div>
+    <div class="stem">He hardly ever eats meat, ______ ?</div>
+    <div class="ans ok"><span class="fix">does he</span> ✓<span class="exp">hardly 同 rarely，处理一致。</span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">05</span><span class="tag">R-49</span><span class="verdict v-bad">错</span></div>
+    <div class="stem">I'm late again, ______ ?</div>
+    <div class="ans bad">你写 <span class="err">isn't i</span> → 正确 <span class="fix">aren't I</span>
+      <span class="exp">两处：① I'm = I am，尾巴的 AV 是 <b>are</b> 不是 is；② 人称代词 I 永远<b>大写</b>（R-06 复发）。这说明 05 题你只看了「am」，没调用上一卷讲过的固定形式。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">06</span><span class="tag">there be</span><span class="verdict v-ok">对</span></div>
+    <div class="stem">There are two books on the desk, ______ ?</div>
+    <div class="ans ok"><span class="fix">aren't there</span> ✓<span class="exp">there be 用 be 反向，对了。</span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">07</span><span class="tag">前否后肯</span><span class="verdict v-ok">对</span></div>
+    <div class="stem">You haven't finished the report, ______ ?</div>
+    <div class="ans ok"><span class="fix">have you</span> ✓<span class="exp">有 not 就反向，干净。</span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">08</span><span class="tag">情态</span><span class="verdict v-ok">对</span></div>
+    <div class="stem">He must leave before noon, ______ ?</div>
+    <div class="ans ok"><span class="fix">mustn't he</span> ✓<span class="exp">情态反向，对了。</span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">09</span><span class="tag">R-52</span><span class="verdict v-bad">错</span></div>
+    <div class="stem">Everyone knows the rule, ______ ?</div>
+    <div class="ans bad">你写 <span class="err">Doesn't it</span> → 正确 <span class="fix">doesn't he / don't they</span>
+      <span class="exp">everyone 指<b>人</b>，不能用 it；标准写法 doesn't he（正式）或 don't they（口语常见）。同 03：先看这个不定代词指人还是指物。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">10</span><span class="tag">R-49</span><span class="verdict v-bad">错</span></div>
+    <div class="stem">You'd rather stay at home tonight, ______ ?</div>
+    <div class="ans bad">你写 <span class="err">isn't it</span> → 正确 <span class="fix">wouldn't you</span>
+      <span class="exp">`'d rather` 是 <b>would rather</b> 的缩写，AV 是 would，主语是 you。写 isn't it 说明「缩写没展开」就落笔了——这正是教程里 AV 先行要防的错。</span>
+    </div>
+  </div>
+
+  <h2>二、改写（2 / 8）</h2>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">11</span><span class="tag">陈述</span><span class="verdict v-ok">对</span></div>
+    <div class="stem">He said, "I am tired."</div>
+    <div class="ans ok"><span class="fix">He said that he was tired.</span> ✓<span class="exp">时态后退 + 人称替换，标准。</span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">12</span><span class="tag">陈述</span><span class="verdict v-ok">对</span></div>
+    <div class="stem">She said, "I will call you tomorrow."</div>
+    <div class="ans ok"><span class="fix">She said that she would call me next day</span> ✓
+      <span class="exp">would + 时间词换了，两样都做到。更标准的写法是 <b>the next day</b>（加 the），但这次判定按「换过」算对。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">13</span><span class="tag">R-46</span><span class="verdict v-bad">错</span></div>
+    <div class="stem">Tom said, "I have finished my homework."</div>
+    <div class="ans bad">你写 <span class="err">he have finished</span> → 正确 <span class="fix">he had finished</span>
+      <span class="exp">自查「过去完成时」写对了，<b>手上写成了 have</b>。这是理解对、形式错的典型：had 才是过去完成，且第三人称 he 后面也不可能跟 have。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">14</span><span class="tag">R-51 新</span><span class="verdict v-bad">错</span></div>
+    <div class="stem">"Where do you live?" he asked.</div>
+    <div class="ans bad">你写 <span class="err">He asked that where did i live</span> → 正确 <span class="fix">He asked where I lived.</span>
+      <span class="exp">三处：① 特殊疑问句<b>不用 that</b>，直接跟疑问词；② 语序回陈述，<b>did 消失</b>；③ I 大写。你把「转述 = that」当成万能公式了。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">15</span><span class="tag">R-51</span><span class="verdict v-bad">错</span></div>
+    <div class="stem">"Do you like coffee?" she asked.</div>
+    <div class="ans bad">你写 <span class="err">She asked that did i like coffee</span> → 正确 <span class="fix">She asked if / whether I liked coffee.</span>
+      <span class="exp">一般疑问句的引导词只有 <b>if / whether</b>，不能 that；同时 did 消失、like → liked。自查栏你填的是 "that"，说明这一步是<b>主动选错</b>，不是漏写。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">16</span><span class="tag">R-51</span><span class="verdict v-bad">错</span></div>
+    <div class="stem">"Don't be late," the teacher said.</div>
+    <div class="ans bad">你写 <span class="err">told us that don't be late</span> → 正确 <span class="fix">The teacher told us not to be late.</span>
+      <span class="exp">祈使句转述用 <b>tell sb (not) to do</b>，不接 that 从句。自查写「what？」——这题是真空白，不是疏忽。三种转述对应三种结构，你目前只有「that + 陈述」这一种。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">17</span><span class="tag">R-46</span><span class="verdict v-bad">错</span></div>
+    <div class="stem">He said, "I saw her yesterday."</div>
+    <div class="ans bad">你写 <span class="err">he saw her yesterday</span> → 正确 <span class="fix">He said (that) he had seen her the day before.</span>
+      <span class="exp">一般过去 → <b>过去完成 had seen</b>；yesterday → <b>the day before</b>。自查栏空着——这题你只换了人称，两件关键事都没做。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top"><span class="qno">18</span><span class="tag">R-51</span><span class="verdict v-bad">错</span></div>
+    <div class="stem">"Can you help me?" he asked.</div>
+    <div class="ans bad">你写 <span class="err">He asked that Could i help him</span> → 正确 <span class="fix">He asked if / whether I could help him.</span>
+      <span class="exp">又是 that；而且人称和大小写都乱了（`Could i help him`）。正确做法：一般疑问用 <b>if / whether</b>，can → could，语序回陈述 → I could help him。自查你填的还是「that」，这是第四处同样的选择。</span>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>一句话结论：</b>你的反义疑问已经进入「会做但不定型」阶段——6/10 对，错的 4 题里有 2 题是<b>没展开缩写</b>（I'm、'd rather）、2 题是<b>代词没看指人还是指物</b>。
+    间接引语则停在「that + 抄句子」，whether/if 和 not to do 两种结构还没进你的手。
+  </div>
+</main>
+
+<aside>
+  <div class="box">
+    <h3>得分</h3>
+    <div class="in">
+      <div class="kpi"><span>一、补全</span><span>6 / 10（连对 3）</span></div>
+      <div class="kpi"><span>二、改写</span><span class="bad">2 / 8</span></div>
+      <div class="kpi"><span>合计</span><span class="bad">8 / 18（44%）</span></div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3>门槛判定</h3>
+    <div class="in">
+      <p>补全需<b>连对 10</b>：本卷最长连对 3 → 未过。</p>
+      <p>改写需 ≥6/8：本卷 2/8 → 未过。</p>
+      <p><b>专项未通过，加做第 2 卷。</b>但只补两类：缩写展开、引导词三选一。</p>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3>新错因（2 条）</h3>
+    <div class="in">
+      <div class="kpi"><span>R-51</span><span>转述全用 that</span></div>
+      <div class="kpi"><span>R-52</span><span>反义疑问代词错</span></div>
+      <p style="margin-top:7px">复发：R-46（13、17）、R-49（05、10）、R-06（05、14、15、18 的小写 i）。</p>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3>两条真正的病</h3>
+    <div class="in">
+      <p><b>① 转述只有一个模板。</b>14、15、16、18 四题，四种句子全写 that。whether/if、tell sb not to do 没进入输出。</p>
+      <p><b>② 不展开缩写就落笔。</b>I'm → isn't i；'d rather → isn't it；haven't → have you（这处对了）。缩写不展开，AV 就会抓错。</p>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3>真的进步了</h3>
+    <div class="in">
+      <p><b>隐性否定全对。</b>rarely、hardly 两题都反向正确，上卷同类题是错的。</p>
+      <p><b>前否后肯、must、there be</b> 三条规则稳定。</p>
+      <p><b>陈述句转述（11、12）</b>时态与时间词都动对了——基础模板是通的。</p>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3>下一卷怎么改</h3>
+    <div class="in">
+      <p>专项卷 2：补全 10 题，<b>每题先抄写缩写展开</b>（I'm → I am）再填尾巴；改写 8 题改成<b>「先选引导词」</b>：给出 that / if / to do 三选一，选错直接判错，再看句子。</p>
+      <p>另加 4 题只考「疑问句还原语序」：did 必须消失。</p>
+    </div>
+  </div>
+</aside>
+</div>
+</body>
+</html>

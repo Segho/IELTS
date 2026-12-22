@@ -35,6 +35,8 @@
   .btn.ghost{background:transparent;color:var(--ink)}
   .note{margin-top:34px;padding:16px 18px;background:var(--accent-soft);border-left:3px solid var(--accent);font-size:14px;color:#20443A}
   .warnbox{margin-top:16px;padding:14px 18px;background:var(--warn-soft);border-left:3px solid var(--warn);font-size:13.5px;color:#5E421F}
+  #toast{position:fixed;right:20px;bottom:82px;z-index:20;background:var(--ink);color:var(--paper);font-size:13px;padding:8px 14px;opacity:0;transform:translateY(6px);transition:opacity .18s,transform .18s;pointer-events:none}
+  #toast.show{opacity:1;transform:translateY(0)}
   @media (max-width:480px){h1{font-size:24px}main{padding:28px 16px 0}.hint{padding-left:0}.field,.stem{margin-left:0}}
 </style>
 </head>
@@ -198,6 +200,8 @@
 </div>
 </main>
 
+<div id="toast">已复制，粘贴发送即可</div>
+
 <div class="bar"><div class="inner">
   <span id="progress">已答 0 / 18</span>
   <button class="btn ghost" onclick="resetAll()">清空</button>
@@ -213,14 +217,15 @@ function count(){var n=0;IDS.forEach(function(id){var o=state[id]||{};if((o.t||'
 document.querySelectorAll('[data-w]').forEach(function(el){var id=el.getAttribute('data-w');state[id]=state[id]||{};if(state[id].t)el.value=state[id].t;el.addEventListener('input',function(){state[id].t=el.value;save();});});
 document.querySelectorAll('[data-c]').forEach(function(el){var id=el.getAttribute('data-c');state[id]=state[id]||{};if(state[id].c)el.value=state[id].c;el.addEventListener('input',function(){state[id].c=el.value;save();});});
 function pad(n){return n<10?('0'+n):(''+n);}
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show');},1800);}
 function copyAll(){
   var L=['P3 专项 · 反义疑问与间接引语 · 卷 1 作答','','一、补全'];
   for(var i=1;i<=10;i++){var o=state['a'+i]||{};L.push(pad(i)+'. '+(o.t||'')+'　［助动词：'+(o.c||'')+'］');}
   L.push('');L.push('二、改写');
   for(var j=1;j<=8;j++){var p=state['b'+j]||{};L.push(pad(10+j)+'. '+(p.t||'')+'　［'+(p.c||'')+'］');}
   var txt=L.join('\n');
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){alert('已复制，粘贴发送即可');});}
-  else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();alert('已复制');}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast('已复制，粘贴发送即可');});}
+  else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('已复制，粘贴发送即可');}
 }
 function resetAll(){if(confirm('清空全部作答？')){localStorage.removeItem(KEY);location.reload();}}
 count();

@@ -14,7 +14,7 @@
   h1{font-size:26px;margin:0 0 10px}
   .score{font-size:18px;font-weight:700;color:var(--accent);margin:8px 0 0}
   h2{font-size:17px;margin:34px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-  .q{border-top:1px solid var(--line);padding:16px 0}
+  .q,.card{border-top:1px solid var(--line);padding:16px 0}
   .qnum{font-weight:700;color:var(--accent);font-size:13px;margin-right:8px}
   .stem{background:#fff;border-left:3px solid var(--line);padding:8px 12px;margin:8px 0;font-size:15px}
   .row{margin:5px 0;font-size:15px}
@@ -33,6 +33,8 @@
   ul{margin:4px 0;padding-left:20px} li{margin:3px 0;font-size:14px}
   .next{background:var(--accent-soft);border-left:3px solid var(--accent);padding:14px 16px;font-size:14px}
   @media(max-width:480px){h1{font-size:22px}}
+  aside.side{max-width:760px;margin:0 auto;padding:0 22px 70px}
+  aside.side .box{margin:12px 0}
 </style>
 </head>
 <body>
@@ -44,24 +46,24 @@
 </header>
 
 <h2>一、改错与填空</h2>
-<div class="q">
+<div class="card">
   <span class="qnum">01</span><span class="ok">✓ 对</span>
   <div class="stem">When we got to the cinema, the film already started.</div>
   <div class="row"><span class="lab">你的答案</span><span class="cans">…the film <b>had already started</b>.</span></div>
   <div class="row"><span class="lab">判定</span>过去完成用对了。</div>
 </div>
-<div class="q">
+<div class="card">
   <span class="qnum">02</span><span class="ok">✓ 对</span>
   <div class="stem">By the time she arrived, the guests ______ (leave).</div>
   <div class="row"><span class="lab">你的答案</span><span class="cans">had left</span></div>
 </div>
-<div class="q">
+<div class="card">
   <span class="qnum">03</span><span class="ok">✓ 对</span>
   <div class="stem">Last year he has moved to Shanghai.</div>
   <div class="row"><span class="lab">你的答案</span><span class="cans">Last year he <b>moved</b> to Shanghai.</span></div>
   <div class="why">有明确过去时间 <code>last year</code>，必须用一般过去，不能再现在完成。这题正是老问题 R-37，这次改对了。</div>
 </div>
-<div class="q">
+<div class="card">
   <span class="qnum">04</span><span class="bad">✗ 错</span>
   <div class="stem">Don't late for class again.</div>
   <div class="row"><span class="lab">你的答案</span><span class="uans">不确定</span></div>
@@ -70,18 +72,18 @@
 </div>
 
 <h2>二、改写</h2>
-<div class="q">
+<div class="card">
   <span class="qnum">05</span><span class="ok">✓ 对</span>
   <div class="stem">They will publish the book next month.（改被动，时态不变）</div>
   <div class="row"><span class="lab">你的答案</span><span class="cans">The book <b>will be published</b> next month.</span></div>
   <div class="why">时态没动（仍将来），语态改成被动。R-44 修复。</div>
 </div>
-<div class="q">
+<div class="card">
   <span class="qnum">06</span><span class="ok">✓ 对</span>
   <div class="stem">Someone has taken my umbrella.（改被动，时态不变）</div>
   <div class="row"><span class="lab">你的答案</span><span class="cans">My umbrella <b>has been taken</b>.</span></div>
 </div>
-<div class="q">
+<div class="card">
   <span class="qnum">07</span><span class="bad">✗ 错</span>
   <div class="stem">She bought <u>two books</u> yesterday.（就划线部分提问）</div>
   <div class="row"><span class="lab">你的答案</span><span class="uans">How many book does she bought yesterday</span></div>
@@ -90,21 +92,21 @@
 </div>
 
 <h2>三、中译英</h2>
-<div class="q">
+<div class="card">
   <span class="qnum">08</span><span class="half">△ 半对</span>
   <div class="stem">我到车站的时候，火车已经开走了。</div>
   <div class="row"><span class="lab">你的答案</span><span class="uans">When i arrived the station, the train had left</span></div>
   <div class="row"><span class="lab">参考答案</span><span class="cans">When I arrived <b>at</b> the station, the train had left.</span></div>
   <div class="why">核心结构对：主句过去式 + 从句过去完成 <code>had left</code>。但两处小错：<code>i</code> 要大写 <code>I</code>；<code>arrived the station</code> 缺 <code>at</code>（arrive at + 地点）。</div>
 </div>
-<div class="q">
+<div class="card">
   <span class="qnum">09</span><span class="bad">✗ 错</span>
   <div class="stem">别在走廊里跑。</div>
   <div class="row"><span class="lab">你的答案</span><span class="uans">Don't run at callage</span></div>
   <div class="row"><span class="lab">参考答案</span><span class="cans">Don't run <b>in the corridor</b>.</span></div>
   <div class="why">否定祈使句 <code>Don't run</code> 结构对了；但 <code>callage</code> 拼写错（应为 <code>corridor</code> / <code>hallway</code>），且介词用 <code>in</code> 不是 <code>at</code>。这题暴露的是词汇，不是语法。</div>
 </div>
-<div class="q">
+<div class="card">
   <span class="qnum">10</span><span class="half">△ 半对</span>
   <div class="stem">去年他搬到了上海。</div>
   <div class="row"><span class="lab">你的答案</span><span class="uans">She moved to Shanghai last year</span></div>
@@ -144,5 +146,20 @@
   3. 特殊疑问句形式是 R-50 的深层问题，建议单独补 10 句：给陈述句，改成 <code>did / does / do + 原形</code> 的问句。
 </div>
 </main>
+
+<aside class="side">
+  <div class="box good">
+    <h3>核心结论</h3>
+    <p>6 / 10：R-41、R-37、R-44 各连对 +1；R-48、R-50 清零。旧账在修，形式层仍漏。</p>
+  </div>
+  <div class="box bad">
+    <h3>缺陷</h3>
+    <p>① 祈使句缺 be（<code>Don't late</code>）；② 特殊疑问借 did 后没还原原形（<code>does she bought</code>）。</p>
+  </div>
+  <div class="box">
+    <h3>下一步</h3>
+    <p>明天优先 R-48、R-50；主线仍是 P3 专项卷 2（缩写展开 + 引导词三选一）。</p>
+  </div>
+</aside>
 </body>
 </html>

@@ -256,7 +256,7 @@ function pad(n){return n<10?('0'+n):(''+n);}
 function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show');},1800);}
 function copyAll(){
   var L=['P3 · 句子类型 · 卷 2 作答','','一、选择'];
-  for(var i=1;i<=5;i++){var o=state['a'+i]||{};L.push(pad(i)+'. '+(o.t||'')+'　［'+(o.c||'')+'］');}
+  for(var i=1;i<=5;i++){var o=state['a'+i]||{};var sel=document.querySelector('input[name="a'+i+'"]:checked');var txt=sel?sel.parentNode.textContent.trim():'';L.push(pad(i)+'. '+(o.t||'')+(txt?'（'+txt.replace(/^[A-D]\.\s*/,'')+'）':''));}
   L.push('');L.push('二、改写');
   for(var j=1;j<=5;j++){var p=state['b'+j]||{};L.push(pad(5+j)+'. '+(p.t||'')+'　［'+(p.c||'')+'］');}
   L.push('');L.push('三、中译英');

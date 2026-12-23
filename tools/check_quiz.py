@@ -158,6 +158,10 @@ def check_content(path: Path, html: str) -> list[str]:
     if re.search(r"\balert\s*\(", html):
         errs.append("[C07] 复制答案后不得使用 alert() 弹窗，改为页内提示（#toast）")
 
+    # Tab 在填空间跳并自动聚焦
+    if ('<input' in html or '<textarea' in html) and 'data-tabfocus' not in html:
+        warns.append("[C08] 缺少 Tab 填空间跳/自动聚焦脚本（<body data-tabfocus=\"1\">）")
+
     return errs, warns
 
 

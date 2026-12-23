@@ -57,7 +57,7 @@
   #toast.show{opacity:1;transform:translateY(0)}
 </style>
 </head>
-<body>
+<body data-tabfocus="1">
 <main>
   <header>
     <div class="kicker">X-补丁 · 谓语形式 · 卷 1</div>
@@ -310,6 +310,27 @@ function pad(n){ return n<10?('0'+n):(''+n); }
 function resetAll(){ if(confirm('清空全部作答？')){ localStorage.removeItem(KEY); location.reload(); } }
 count();
 function toast(msg){var t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show');},1800);}
+
+/* Tab 在填空间跳：自动聚焦 + 滚动到该题 */
+(function(){
+  var F=[].slice.call(document.querySelectorAll('input[type=text],textarea,select'));
+  if(F.length<2)return;
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Tab'||e.ctrlKey||e.altKey||e.metaKey)return;
+    var i=F.indexOf(document.activeElement);
+    if(i===-1&&!e.shiftKey)return;
+    e.preventDefault();
+    var n=e.shiftKey?((i<=0?F.length:i)-1):((i+1)%F.length);
+    var el=F[n];
+    el.focus({preventScroll:true});
+    el.scrollIntoView({block:'center',behavior:'smooth'});
+    var box=el.closest('.q')||el;
+    box.style.outline='2px solid #1F5C4A';
+    box.style.outlineOffset='6px';
+    clearTimeout(box._tf);
+    box._tf=setTimeout(function(){box.style.outline='';box.style.outlineOffset='';},900);
+  });
+})();
 </script>
 </body>
 </html>

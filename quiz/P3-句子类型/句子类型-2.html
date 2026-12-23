@@ -23,7 +23,9 @@
   .qtext{margin:0;font-size:16.5px}
   .stem{margin-left:34px;background:#fff;border-left:3px solid var(--line);padding:9px 14px;margin-bottom:12px;font-size:15.5px}
   .opts{margin:0 0 12px 34px;font-size:15.5px}
-  .opts div{margin:4px 0}
+  .opts label{display:block;padding:8px 12px;border:1px solid var(--line);background:#fff;margin:6px 0;cursor:pointer}
+  .opts label.sel{border-color:var(--accent);background:var(--accent-soft)}
+  .opts input{margin-right:8px}
   input[type=text],textarea{font:inherit;font-size:15.5px;line-height:1.7;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:0;padding:10px 12px;width:100%}
   textarea{min-height:110px;resize:vertical}
   input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
@@ -67,60 +69,55 @@
     <div class="qhead"><span class="num">01</span><p class="qtext">补全尾巴</p></div>
     <div class="stem">Emma hardly ever eats out, ______ ?</div>
     <div class="opts">
-      <div>A. does she</div>
-      <div>B. doesn't she</div>
-      <div>C. is she</div>
-      <div>D. isn't she</div>
+      <label><input type="radio" name="a1" value="A" data-r="a1">A. does she</label>
+      <label><input type="radio" name="a1" value="B" data-r="a1">B. doesn't she</label>
+      <label><input type="radio" name="a1" value="C" data-r="a1">C. is she</label>
+      <label><input type="radio" name="a1" value="D" data-r="a1">D. isn't she</label>
     </div>
-    <div class="field"><span class="sub-lab">答案</span><input type="text" data-w="a1" placeholder="A / B / C / D"></div>
   </div>
 
   <div class="q" data-q="a2" data-topic="反义疑问">
     <div class="qhead"><span class="num">02</span><p class="qtext">补全尾巴</p></div>
     <div class="stem">Let's take the earlier train, ______ ?</div>
     <div class="opts">
-      <div>A. will we</div>
-      <div>B. shall we</div>
-      <div>C. don't we</div>
-      <div>D. do we</div>
+      <label><input type="radio" name="a2" value="A" data-r="a2">A. will we</label>
+      <label><input type="radio" name="a2" value="B" data-r="a2">B. shall we</label>
+      <label><input type="radio" name="a2" value="C" data-r="a2">C. don't we</label>
+      <label><input type="radio" name="a2" value="D" data-r="a2">D. do we</label>
     </div>
-    <div class="field"><span class="sub-lab">答案</span><input type="text" data-w="a2" placeholder="A / B / C / D"></div>
   </div>
 
   <div class="q" data-q="a3" data-topic="疑问句">
     <div class="qhead"><span class="num">03</span><p class="qtext">选择正确形式</p></div>
     <div class="stem">Who ______ the window last night?</div>
     <div class="opts">
-      <div>A. broke</div>
-      <div>B. did break</div>
-      <div>C. was broken</div>
-      <div>D. has broken</div>
+      <label><input type="radio" name="a3" value="A" data-r="a3">A. broke</label>
+      <label><input type="radio" name="a3" value="B" data-r="a3">B. did break</label>
+      <label><input type="radio" name="a3" value="C" data-r="a3">C. was broken</label>
+      <label><input type="radio" name="a3" value="D" data-r="a3">D. has broken</label>
     </div>
-    <div class="field"><span class="sub-lab">答案</span><input type="text" data-w="a3" placeholder="A / B / C / D"></div>
   </div>
 
   <div class="q" data-q="a4" data-topic="感叹句">
     <div class="qhead"><span class="num">04</span><p class="qtext">选择正确形式</p></div>
     <div class="stem">______ wonderful music they are playing!</div>
     <div class="opts">
-      <div>A. How</div>
-      <div>B. What</div>
-      <div>C. What a</div>
-      <div>D. How a</div>
+      <label><input type="radio" name="a4" value="A" data-r="a4">A. How</label>
+      <label><input type="radio" name="a4" value="B" data-r="a4">B. What</label>
+      <label><input type="radio" name="a4" value="C" data-r="a4">C. What a</label>
+      <label><input type="radio" name="a4" value="D" data-r="a4">D. How a</label>
     </div>
-    <div class="field"><span class="sub-lab">答案</span><input type="text" data-w="a4" placeholder="A / B / C / D"></div>
   </div>
 
   <div class="q" data-q="a5" data-topic="疑问句">
     <div class="qhead"><span class="num">05</span><p class="qtext">选择正确形式</p></div>
     <div class="stem">______ is the population of Canada?</div>
     <div class="opts">
-      <div>A. How many</div>
-      <div>B. How much</div>
-      <div>C. What</div>
-      <div>D. Which</div>
+      <label><input type="radio" name="a5" value="A" data-r="a5">A. How many</label>
+      <label><input type="radio" name="a5" value="B" data-r="a5">B. How much</label>
+      <label><input type="radio" name="a5" value="C" data-r="a5">C. What</label>
+      <label><input type="radio" name="a5" value="D" data-r="a5">D. Which</label>
     </div>
-    <div class="field"><span class="sub-lab">答案</span><input type="text" data-w="a5" placeholder="A / B / C / D"></div>
   </div>
 </section>
 
@@ -245,6 +242,16 @@ function save(){localStorage.setItem(KEY,JSON.stringify(state));count();}
 function count(){var n=0;IDS.forEach(function(id){var o=state[id]||{};if((o.t||'').trim()!=='')n++;});document.getElementById('progress').textContent='已答 '+n+' / '+IDS.length;}
 document.querySelectorAll('[data-w]').forEach(function(el){var id=el.getAttribute('data-w');state[id]=state[id]||{};if(state[id].t)el.value=state[id].t;el.addEventListener('input',function(){state[id].t=el.value;save();});});
 document.querySelectorAll('[data-c]').forEach(function(el){var id=el.getAttribute('data-c');state[id]=state[id]||{};if(state[id].c)el.value=state[id].c;el.addEventListener('input',function(){state[id].c=el.value;save();});});
+document.querySelectorAll('input[type=radio][data-r]').forEach(function(el){
+  var id=el.getAttribute('data-r');state[id]=state[id]||{};
+  if(state[id].t===el.value){el.checked=true;el.parentNode.classList.add('sel');}
+  el.addEventListener('change',function(){
+    state[id].t=el.value;
+    document.querySelectorAll('input[name="'+el.name+'"]').forEach(function(x){x.parentNode.classList.remove('sel');});
+    el.parentNode.classList.add('sel');
+    save();
+  });
+});
 function pad(n){return n<10?('0'+n):(''+n);}
 function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show');},1800);}
 function copyAll(){

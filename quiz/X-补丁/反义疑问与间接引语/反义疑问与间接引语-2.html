@@ -28,6 +28,10 @@
   .field{margin-left:34px;margin-bottom:10px}
   .sub-lab{font-size:11px;letter-spacing:.08em;color:var(--muted);font-weight:700;display:block;margin-bottom:5px}
   .field.chk .sub-lab{color:var(--accent)}
+  .opts{margin-left:34px;margin-bottom:10px}
+  .opts label{display:block;padding:8px 12px;border:1px solid var(--line);background:#fff;margin:6px 0;cursor:pointer;font-size:15px}
+  .opts label.sel{border-color:var(--accent);background:var(--accent-soft)}
+  .opts input{margin-right:8px}
   .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-left:34px;margin-bottom:10px}
   .pair .field{margin-left:0;margin-bottom:0}
   .bar{position:fixed;left:0;right:0;bottom:0;padding:14px 22px;background:rgba(244,242,237,.96);border-top:1px solid var(--line)}
@@ -161,56 +165,48 @@
   <div class="q" data-q="b1" data-topic="间接引语">
     <div class="qhead"><span class="num">11</span><p class="qtext">选出转述这句时用的引导词</p></div>
     <div class="stem">He said, "The train has left."</div>
-    <div class="field"><span class="sub-lab">引导词</span>
-      <select data-w="b1">
-        <option value="">— 请选择 —</option>
-        <option>that</option>
-        <option>if / whether</option>
-        <option>疑问词（when / where / why…）</option>
-        <option>to do（tell/ask sb to…）</option>
-      </select>
+    <div class="field"><span class="sub-lab">引导词</span></div>
+    <div class="opts">
+      <label><input type="radio" name="b1" value="that" data-r="b1">that</label>
+      <label><input type="radio" name="b1" value="if/whether" data-r="b1">if / whether</label>
+      <label><input type="radio" name="b1" value="疑问词" data-r="b1">疑问词（when / where / why…）</label>
+      <label><input type="radio" name="b1" value="to do" data-r="b1">to do（tell/ask sb to…）</label>
     </div>
   </div>
 
   <div class="q" data-q="b2" data-topic="间接引语">
     <div class="qhead"><span class="num">12</span><p class="qtext">选出转述这句时用的引导词</p></div>
     <div class="stem">She asked, "Have you seen my keys?"</div>
-    <div class="field"><span class="sub-lab">引导词</span>
-      <select data-w="b2">
-        <option value="">— 请选择 —</option>
-        <option>that</option>
-        <option>if / whether</option>
-        <option>疑问词（when / where / why…）</option>
-        <option>to do（tell/ask sb to…）</option>
-      </select>
+    <div class="field"><span class="sub-lab">引导词</span></div>
+    <div class="opts">
+      <label><input type="radio" name="b2" value="that" data-r="b2">that</label>
+      <label><input type="radio" name="b2" value="if/whether" data-r="b2">if / whether</label>
+      <label><input type="radio" name="b2" value="疑问词" data-r="b2">疑问词（when / where / why…）</label>
+      <label><input type="radio" name="b2" value="to do" data-r="b2">to do（tell/ask sb to…）</label>
     </div>
   </div>
 
   <div class="q" data-q="b3" data-topic="间接引语">
     <div class="qhead"><span class="num">13</span><p class="qtext">选出转述这句时用的引导词</p></div>
     <div class="stem">He asked, "When does the shop open?"</div>
-    <div class="field"><span class="sub-lab">引导词</span>
-      <select data-w="b3">
-        <option value="">— 请选择 —</option>
-        <option>that</option>
-        <option>if / whether</option>
-        <option>疑问词（when / where / why…）</option>
-        <option>to do（tell/ask sb to…）</option>
-      </select>
+    <div class="field"><span class="sub-lab">引导词</span></div>
+    <div class="opts">
+      <label><input type="radio" name="b3" value="that" data-r="b3">that</label>
+      <label><input type="radio" name="b3" value="if/whether" data-r="b3">if / whether</label>
+      <label><input type="radio" name="b3" value="疑问词" data-r="b3">疑问词（when / where / why…）</label>
+      <label><input type="radio" name="b3" value="to do" data-r="b3">to do（tell/ask sb to…）</label>
     </div>
   </div>
 
   <div class="q" data-q="b4" data-topic="间接引语">
     <div class="qhead"><span class="num">14</span><p class="qtext">选出转述这句时用的引导词</p></div>
     <div class="stem">The doctor said, "Drink more water."</div>
-    <div class="field"><span class="sub-lab">引导词</span>
-      <select data-w="b4">
-        <option value="">— 请选择 —</option>
-        <option>that</option>
-        <option>if / whether</option>
-        <option>疑问词（when / where / why…）</option>
-        <option>to do（tell/ask sb to…）</option>
-      </select>
+    <div class="field"><span class="sub-lab">引导词</span></div>
+    <div class="opts">
+      <label><input type="radio" name="b4" value="that" data-r="b4">that</label>
+      <label><input type="radio" name="b4" value="if/whether" data-r="b4">if / whether</label>
+      <label><input type="radio" name="b4" value="疑问词" data-r="b4">疑问词（when / where / why…）</label>
+      <label><input type="radio" name="b4" value="to do" data-r="b4">to do（tell/ask sb to…）</label>
     </div>
   </div>
 </section>
@@ -313,6 +309,16 @@ function save(){localStorage.setItem(KEY,JSON.stringify(state));count();}
 function count(){var n=0;IDS.forEach(function(id){var o=state[id]||{};if((o.t||'').trim()!=='')n++;});document.getElementById('progress').textContent='已答 '+n+' / '+IDS.length;}
 document.querySelectorAll('[data-w]').forEach(function(el){var id=el.getAttribute('data-w');state[id]=state[id]||{};if(state[id].t)el.value=state[id].t;var ev=el.tagName==='SELECT'?'change':'input';el.addEventListener(ev,function(){state[id].t=el.value;save();});});
 document.querySelectorAll('[data-c]').forEach(function(el){var id=el.getAttribute('data-c');state[id]=state[id]||{};if(state[id].c)el.value=state[id].c;el.addEventListener('input',function(){state[id].c=el.value;save();});});
+document.querySelectorAll('input[type=radio][data-r]').forEach(function(el){
+  var id=el.getAttribute('data-r');state[id]=state[id]||{};
+  if(state[id].t===el.value){el.checked=true;el.parentNode.classList.add('sel');}
+  el.addEventListener('change',function(){
+    state[id].t=el.value;
+    document.querySelectorAll('input[name="'+el.name+'"]').forEach(function(x){x.parentNode.classList.remove('sel');});
+    el.parentNode.classList.add('sel');
+    save();
+  });
+});
 function pad(n){return n<10?('0'+n):(''+n);}
 function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show');},1800);}
 function copyAll(){

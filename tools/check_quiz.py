@@ -162,6 +162,10 @@ def check_content(path: Path, html: str) -> list[str]:
     if ('<input' in html or '<textarea' in html) and 'data-tabfocus' not in html:
         warns.append("[C08] 缺少 Tab 填空间跳/自动聚焦脚本（<body data-tabfocus=\"1\">）")
 
+    # 选择题必须勾选，不让手打字母
+    if 'placeholder="A / B / C / D"' in html:
+        warns.append("[C09] 选择题仍在用手打字母的输入框，应改为单选项（radio）勾选")
+
     return errs, warns
 
 

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P3 · 句子类型 · 卷 2</title>
+<style>
+  :root{--paper:#F4F2ED;--ink:#1A1A18;--muted:#6B6862;--line:#D8D4CA;--accent:#1F5C4A;--accent-soft:#E4EDE9;--warn:#8A5A2B;--warn-soft:#F6EEE1;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:96px}
+  main{max-width:760px;margin:0 auto;padding:40px 22px 0}
+  header{border-bottom:2px solid var(--ink);padding-bottom:22px}
+  .kicker{font:700 12px/1.4 -apple-system,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+  h1{font-size:29px;margin:0 0 12px;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:14px;margin:0}
+  section{margin-top:42px}
+  h2{font-size:17px;margin:0 0 6px;display:flex;gap:12px;align-items:baseline}
+  .idx{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:0 0 26px;background:var(--ink);color:var(--paper);font-size:13px;line-height:1}
+  .hint{color:var(--muted);font-size:13.5px;margin:0 0 18px;padding-left:38px}
+  .q{border-top:1px solid var(--line);padding:20px 0 18px}
+  .qhead{display:flex;gap:12px;margin-bottom:12px}
+  .num{flex:0 0 22px;color:var(--accent);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;padding-top:2px}
+  .qtext{margin:0;font-size:16.5px}
+  .stem{margin-left:34px;background:#fff;border-left:3px solid var(--line);padding:9px 14px;margin-bottom:12px;font-size:15.5px}
+  .opts{margin:0 0 12px 34px;font-size:15.5px}
+  .opts div{margin:4px 0}
+  input[type=text],textarea{font:inherit;font-size:15.5px;line-height:1.7;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:0;padding:10px 12px;width:100%}
+  textarea{min-height:110px;resize:vertical}
+  input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
+  .field{margin-left:34px;margin-bottom:10px}
+  .sub-lab{font-size:11px;letter-spacing:.08em;color:var(--muted);font-weight:700;display:block;margin-bottom:5px}
+  .field.chk .sub-lab{color:var(--accent)}
+  .bar{position:fixed;left:0;right:0;bottom:0;padding:14px 22px;background:rgba(244,242,237,.96);border-top:1px solid var(--line)}
+  .bar .inner{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
+  #progress{font-size:13.5px;color:var(--muted);margin-right:auto;font-variant-numeric:tabular-nums}
+  .btn{font:inherit;font-size:14px;font-weight:600;padding:10px 18px;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--paper)}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .note{margin-top:34px;padding:16px 18px;background:var(--accent-soft);border-left:3px solid var(--accent);font-size:14px;color:#20443A}
+  .warnbox{margin-top:16px;padding:14px 18px;background:var(--warn-soft);border-left:3px solid var(--warn);font-size:13.5px;color:#5E421F}
+  #toast{position:fixed;right:20px;bottom:82px;z-index:20;background:var(--ink);color:var(--paper);font-size:13px;padding:8px 14px;opacity:0;transform:translateY(6px);transition:opacity .18s,transform .18s;pointer-events:none}
+  #toast.show{opacity:1;transform:translateY(0)}
+  @media (max-width:480px){h1{font-size:24px}main{padding:28px 16px 0}.hint{padding-left:0}.field,.stem,.opts{margin-left:0}}
+</style>
+</head>
+<body data-tabfocus="1">
+<main>
+<header>
+  <div class="kicker">P3 · 句子类型 · 卷 2</div>
+  <h1>换说法，不换内容</h1>
+  <p class="sub">17 题 · 选择 5 + 改写 5 + 中译英 6 + 段落改错 1 · 约 25 分钟</p>
+</header>
+
+<div class="note">
+  <b>范围：</b>反义疑问、疑问语序、否定转移、祈使句、感叹句、间接引语。
+  改写与中译英下面有一栏「结构自查」，写你用的结构（例：疑问词＋陈述语序 / told sb not to do）。
+</div>
+
+<div class="warnbox">
+  <b>规则：</b>不查词典、不用工具、不问 AI。不会写「不会」，不要猜。
+</div>
+
+<section>
+  <h2><span class="idx">一</span>选择（5 题）</h2>
+  <p class="hint">每题只有一个正确项。</p>
+
+  <div class="q" data-q="a1" data-topic="反义疑问">
+    <div class="qhead"><span class="num">01</span><p class="qtext">补全尾巴</p></div>
+    <div class="stem">Emma hardly ever eats out, ______ ?</div>
+    <div class="opts">
+      <div>A. does she</div>
+      <div>B. doesn't she</div>
+      <div>C. is she</div>
+      <div>D. isn't she</div>
+    </div>
+    <div class="field"><span class="sub-lab">答案</span><input type="text" data-w="a1" placeholder="A / B / C / D"></div>
+  </div>
+
+  <div class="q" data-q="a2" data-topic="反义疑问">
+    <div class="qhead"><span class="num">02</span><p class="qtext">补全尾巴</p></div>
+    <div class="stem">Let's take the earlier train, ______ ?</div>
+    <div class="opts">
+      <div>A. will we</div>
+      <div>B. shall we</div>
+      <div>C. don't we</div>
+      <div>D. do we</div>
+    </div>
+    <div class="field"><span class="sub-lab">答案</span><input type="text" data-w="a2" placeholder="A / B / C / D"></div>
+  </div>
+
+  <div class="q" data-q="a3" data-topic="疑问句">
+    <div class="qhead"><span class="num">03</span><p class="qtext">选择正确形式</p></div>
+    <div class="stem">Who ______ the window last night?</div>
+    <div class="opts">
+      <div>A. broke</div>
+      <div>B. did break</div>
+      <div>C. was broken</div>
+      <div>D. has broken</div>
+    </div>
+    <div class="field"><span class="sub-lab">答案</span><input type="text" data-w="a3" placeholder="A / B / C / D"></div>
+  </div>
+
+  <div class="q" data-q="a4" data-topic="感叹句">
+    <div class="qhead"><span class="num">04</span><p class="qtext">选择正确形式</p></div>
+    <div class="stem">______ wonderful music they are playing!</div>
+    <div class="opts">
+      <div>A. How</div>
+      <div>B. What</div>
+      <div>C. What a</div>
+      <div>D. How a</div>
+    </div>
+    <div class="field"><span class="sub-lab">答案</span><input type="text" data-w="a4" placeholder="A / B / C / D"></div>
+  </div>
+
+  <div class="q" data-q="a5" data-topic="疑问句">
+    <div class="qhead"><span class="num">05</span><p class="qtext">选择正确形式</p></div>
+    <div class="stem">______ is the population of Canada?</div>
+    <div class="opts">
+      <div>A. How many</div>
+      <div>B. How much</div>
+      <div>C. What</div>
+      <div>D. Which</div>
+    </div>
+    <div class="field"><span class="sub-lab">答案</span><input type="text" data-w="a5" placeholder="A / B / C / D"></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="idx">二</span>改写（5 题）</h2>
+  <p class="hint">按括号要求改写，写出完整句子，句末标点不要漏。</p>
+
+  <div class="q" data-q="b1" data-topic="否定转移">
+    <div class="qhead"><span class="num">06</span><p class="qtext">改成否定句（保持原意）</p></div>
+    <div class="stem">I believe he will come to the meeting.</div>
+    <div class="field"><span class="sub-lab">改写后</span><textarea data-w="b1"></textarea></div>
+    <div class="field chk"><span class="sub-lab">结构自查</span><input type="text" data-c="b1"></div>
+  </div>
+
+  <div class="q" data-q="b2" data-topic="感叹句">
+    <div class="qhead"><span class="num">07</span><p class="qtext">改成感叹句（What 与 How 各一句）</p></div>
+    <div class="stem">The soup is very delicious.</div>
+    <div class="field"><span class="sub-lab">改写后</span><textarea data-w="b2"></textarea></div>
+    <div class="field chk"><span class="sub-lab">结构自查</span><input type="text" data-c="b2"></div>
+  </div>
+
+  <div class="q" data-q="b3" data-topic="祈使句">
+    <div class="qhead"><span class="num">08</span><p class="qtext">改成祈使句</p></div>
+    <div class="stem">You must not smoke in this area.</div>
+    <div class="field"><span class="sub-lab">改写后</span><textarea data-w="b3"></textarea></div>
+    <div class="field chk"><span class="sub-lab">结构自查</span><input type="text" data-c="b3"></div>
+  </div>
+
+  <div class="q" data-q="b4" data-topic="感叹句">
+    <div class="qhead"><span class="num">09</span><p class="qtext">改成感叹句（How 开头）</p></div>
+    <div class="stem">The story is very interesting.</div>
+    <div class="field"><span class="sub-lab">改写后</span><textarea data-w="b4"></textarea></div>
+    <div class="field chk"><span class="sub-lab">结构自查</span><input type="text" data-c="b4"></div>
+  </div>
+
+  <div class="q" data-q="b5" data-topic="疑问句">
+    <div class="qhead"><span class="num">10</span><p class="qtext">改成一般疑问句</p></div>
+    <div class="stem">He went to the library yesterday.</div>
+    <div class="field"><span class="sub-lab">改写后</span><textarea data-w="b5"></textarea></div>
+    <div class="field chk"><span class="sub-lab">结构自查</span><input type="text" data-c="b5"></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="idx">三</span>中译英（6 题）</h2>
+  <p class="hint">写出完整英文句子；括号里标出你用的结构。</p>
+
+  <div class="q" data-q="c1" data-topic="反义疑问">
+    <div class="qhead"><span class="num">11</span><p class="qtext">翻译</p></div>
+    <div class="stem">他昨天没来上课，是吗？</div>
+    <div class="field"><span class="sub-lab">英文</span><textarea data-w="c1"></textarea></div>
+    <div class="field chk"><span class="sub-lab">结构自查</span><input type="text" data-c="c1"></div>
+  </div>
+
+  <div class="q" data-q="c2" data-topic="疑问句">
+    <div class="qhead"><span class="num">12</span><p class="qtext">翻译</p></div>
+    <div class="stem">你为什么没有早点告诉我？</div>
+    <div class="field"><span class="sub-lab">英文</span><textarea data-w="c2"></textarea></div>
+    <div class="field chk"><span class="sub-lab">结构自查</span><input type="text" data-c="c2"></div>
+  </div>
+
+  <div class="q" data-q="c3" data-topic="间接引语">
+    <div class="qhead"><span class="num">13</span><p class="qtext">翻译</p></div>
+    <div class="stem">她问我是否已经交了作业。</div>
+    <div class="field"><span class="sub-lab">英文</span><textarea data-w="c3"></textarea></div>
+    <div class="field chk"><span class="sub-lab">结构自查</span><input type="text" data-c="c3"></div>
+  </div>
+
+  <div class="q" data-q="c4" data-topic="间接引语">
+    <div class="qhead"><span class="num">14</span><p class="qtext">翻译</p></div>
+    <div class="stem">老师让我们不要在走廊里跑。</div>
+    <div class="field"><span class="sub-lab">英文</span><textarea data-w="c4"></textarea></div>
+    <div class="field chk"><span class="sub-lab">结构自查</span><input type="text" data-c="c4"></div>
+  </div>
+
+  <div class="q" data-q="c5" data-topic="疑问句">
+    <div class="qhead"><span class="num">15</span><p class="qtext">翻译</p></div>
+    <div class="stem">谁打破了窗户？</div>
+    <div class="field"><span class="sub-lab">英文</span><textarea data-w="c5"></textarea></div>
+    <div class="field chk"><span class="sub-lab">结构自查</span><input type="text" data-c="c5"></div>
+  </div>
+
+  <div class="q" data-q="c6" data-topic="感叹句">
+    <div class="qhead"><span class="num">16</span><p class="qtext">翻译</p></div>
+    <div class="stem">这里的风景真美啊！</div>
+    <div class="field"><span class="sub-lab">英文</span><textarea data-w="c6"></textarea></div>
+    <div class="field chk"><span class="sub-lab">结构自查</span><input type="text" data-c="c6"></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="idx">四</span>段落改错（1 题）</h2>
+  <p class="hint">每行最多一处错，共 5 处；把整段改后版本写进框里。</p>
+
+  <div class="q" data-q="d1" data-topic="间接引语">
+    <div class="qhead"><span class="num">17</span><p class="qtext">改正下面段落中的错误</p></div>
+    <div class="stem">Last week our teacher asked us that we were ready for the trip. Nobody said a word, so she smiled and said, “Don't to worry.” Then she asked us why did we look so nervous. “You are all working too hard, don't you?” she said. I think you don't need to bring any food.</div>
+    <div class="field"><span class="sub-lab">修改后</span><textarea data-w="d1" style="min-height:170px"></textarea></div>
+    <div class="field chk"><span class="sub-lab">找到几处</span><input type="text" data-c="d1"></div>
+  </div>
+</section>
+
+<div class="note">
+  <b>门槛：</b>选择 ≥4/5；改写 ≥4/5；中译英 ≥4/6；段落改错至少改对 4 处。
+  判分同时看「结构自查」——结构写错即使句子碰对也不计。
+</div>
+</main>
+
+<div id="toast">已复制，粘贴发送即可</div>
+
+<div class="bar"><div class="inner">
+  <span id="progress">已答 0 / 17</span>
+  <button class="btn ghost" onclick="resetAll()">清空</button>
+  <button class="btn" onclick="copyAll()">复制答案</button>
+</div></div>
+
+<script>
+var KEY='p3_jz2';
+var state=JSON.parse(localStorage.getItem(KEY)||'{}');
+var IDS=['a1','a2','a3','a4','a5','b1','b2','b3','b4','b5','c1','c2','c3','c4','c5','c6','d1'];
+function save(){localStorage.setItem(KEY,JSON.stringify(state));count();}
+function count(){var n=0;IDS.forEach(function(id){var o=state[id]||{};if((o.t||'').trim()!=='')n++;});document.getElementById('progress').textContent='已答 '+n+' / '+IDS.length;}
+document.querySelectorAll('[data-w]').forEach(function(el){var id=el.getAttribute('data-w');state[id]=state[id]||{};if(state[id].t)el.value=state[id].t;el.addEventListener('input',function(){state[id].t=el.value;save();});});
+document.querySelectorAll('[data-c]').forEach(function(el){var id=el.getAttribute('data-c');state[id]=state[id]||{};if(state[id].c)el.value=state[id].c;el.addEventListener('input',function(){state[id].c=el.value;save();});});
+function pad(n){return n<10?('0'+n):(''+n);}
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show');},1800);}
+function copyAll(){
+  var L=['P3 · 句子类型 · 卷 2 作答','','一、选择'];
+  for(var i=1;i<=5;i++){var o=state['a'+i]||{};L.push(pad(i)+'. '+(o.t||'')+'　［'+(o.c||'')+'］');}
+  L.push('');L.push('二、改写');
+  for(var j=1;j<=5;j++){var p=state['b'+j]||{};L.push(pad(5+j)+'. '+(p.t||'')+'　［'+(p.c||'')+'］');}
+  L.push('');L.push('三、中译英');
+  for(var k=1;k<=6;k++){var q=state['c'+k]||{};L.push(pad(10+k)+'. '+(q.t||'')+'　［'+(q.c||'')+'］');}
+  L.push('');L.push('四、段落改错');
+  var d=state['d1']||{};L.push('17. '+(d.t||'')+'　［找到几处：'+(d.c||'')+'］');
+  var txt=L.join('\n');
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast('已复制，粘贴发送即可');});}
+  else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('已复制，粘贴发送即可');}
+}
+function resetAll(){if(confirm('清空全部作答？')){localStorage.removeItem(KEY);location.reload();}}
+count();
+/* Tab 在填空间跳：自动聚焦 + 滚动到该题 */
+(function(){
+  var F=[].slice.call(document.querySelectorAll('input[type=text],textarea,select'));
+  if(F.length<2)return;
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Tab'||e.ctrlKey||e.altKey||e.metaKey)return;
+    var i=F.indexOf(document.activeElement);
+    if(i===-1&&!e.shiftKey)return;
+    e.preventDefault();
+    var n=e.shiftKey?((i<=0?F.length:i)-1):((i+1)%F.length);
+    var el=F[n];
+    el.focus({preventScroll:true});
+    el.scrollIntoView({block:'center',behavior:'smooth'});
+    var box=el.closest('.q')||el;
+    box.style.outline='2px solid #1F5C4A';
+    box.style.outlineOffset='6px';
+    clearTimeout(box._tf);
+    box._tf=setTimeout(function(){box.style.outline='';box.style.outlineOffset='';},900);
+  });
+})();
+</script>
+</body>
+</html>
